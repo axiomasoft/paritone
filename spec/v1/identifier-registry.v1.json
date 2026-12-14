@@ -1,0 +1,12 @@
+{
+  "ten_":"Tenant / .axlic.accountId", "acc_":"GL Account", "pac_":"Portal Account",
+  "inst_":"Instance", "org_":"Organization", "usr_":"User", "act_":"Actor",
+  "pyr_":"Payer", "bil_":"Billing reference", "lse_":"SeatLease",
+  "nod_":"Node", "sau_":"SeatAudit", "ail_":"AI Reservation Lease",
+  "dom_":"Domain", "op_":"DeployOperation", "pord_":"Portal/Billing Order",
+  "cns_":"Consent", "prj_":"Project", "ctr_":"Contract", "csg_":"ent_contract_stage",
+  "ord_":"ent_sales_order", "arm_":"Enterprise reservation",
+  "thr_":"Thread", "msg_":"Message", "tcl_":"ToolCall", "uid_":"UserDirective",
+  "mref_":"MetricLedger", "fms_":"FormSession", "onb_":"Onboarding", "ext_":"Extension",
+  "vnd_":"Vendor", "lst_":"Listing", "rel_":"Release", "dlv_":"Delivery", "evt_":"Event"
+}

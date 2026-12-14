@@ -1,0 +1,21 @@
+[
+  ["0",{"minor":"0","currency":"JPY"},"{\"currency\":\"JPY\",\"minor\":\"0\"}"],
+  ["1250050",{"minor":"1250050","currency":"RUB"},"{\"currency\":\"RUB\",\"minor\":\"1250050\"}"],
+  ["-1",{"minor":"-1","currency":"USD"},"{\"currency\":\"USD\",\"minor\":\"-1\"}"],
+  ["9007199254740993",{"minor":"9007199254740993","currency":"EUR"},"{\"currency\":\"EUR\",\"minor\":\"9007199254740993\"}"],
+  ["9223372036854775807",{"minor":"9223372036854775807","currency":"KWD"},"{\"currency\":\"KWD\",\"minor\":\"9223372036854775807\"}"],
+  ["-9223372036854775808",{"minor":"-9223372036854775808","currency":"USD"},"{\"currency\":\"USD\",\"minor\":\"-9223372036854775808\"}"],
+  ["10",{"minor":"9223372036854775808","currency":"USD"},{"error_code":"INVALID_MONEY","status":422,"type":"urn:paritone:problem:INVALID_MONEY","title":"INVALID MONEY"}],
+  ["11",{"minor":"-9223372036854775809","currency":"USD"},{"error_code":"INVALID_MONEY","status":422,"type":"urn:paritone:problem:INVALID_MONEY","title":"INVALID MONEY"}],
+  ["12",{"minor":"01","currency":"USD"},{"error_code":"INVALID_MONEY","status":422,"type":"urn:paritone:problem:INVALID_MONEY","title":"INVALID MONEY"}],
+  ["13",{"minor":"-0","currency":"USD"},{"error_code":"INVALID_MONEY","status":422,"type":"urn:paritone:problem:INVALID_MONEY","title":"INVALID MONEY"}],
+  ["14",{"minor":"+1","currency":"USD"},{"error_code":"INVALID_MONEY","status":422,"type":"urn:paritone:problem:INVALID_MONEY","title":"INVALID MONEY"}],
+  ["15",{"minor":"1.00","currency":"USD"},{"error_code":"INVALID_MONEY","status":422,"type":"urn:paritone:problem:INVALID_MONEY","title":"INVALID MONEY"}],
+  ["16",{"minor":"1e2","currency":"USD"},{"error_code":"INVALID_MONEY","status":422,"type":"urn:paritone:problem:INVALID_MONEY","title":"INVALID MONEY"}],
+  ["17",{"minor":" 1","currency":"USD"},{"error_code":"INVALID_MONEY","status":422,"type":"urn:paritone:problem:INVALID_MONEY","title":"INVALID MONEY"}],
+  ["18",{"minor":1,"currency":"USD"},{"error_code":"INVALID_MONEY","status":422,"type":"urn:paritone:problem:INVALID_MONEY","title":"INVALID MONEY"}],
+  ["19",{"minor":null,"currency":"USD"},{"error_code":"INVALID_MONEY","status":422,"type":"urn:paritone:problem:INVALID_MONEY","title":"INVALID MONEY"}],
+  ["missing",{"currency":"USD"},{"error_code":"INVALID_MONEY","status":422,"type":"urn:paritone:problem:INVALID_MONEY","title":"INVALID MONEY"}],
+  ["extra",{"minor":"1","currency":"EUR","scale":2},{"error_code":"INVALID_MONEY","status":422,"type":"urn:paritone:problem:INVALID_MONEY","title":"INVALID MONEY"}],
+  ["unknown",{"minor":"1","currency":"ZZZ"},{"error_code":"INVALID_MONEY","status":422,"type":"urn:paritone:problem:INVALID_MONEY","title":"INVALID MONEY"}]
+]

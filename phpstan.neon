@@ -1,0 +1,4 @@
+parameters:
+    level: max
+    paths: [php/core/src, migrate-php/src]
+    tmpDir: .conformance-cache/phpstan

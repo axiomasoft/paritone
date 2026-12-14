@@ -1,0 +1,1 @@
+CREATE TABLE __SCHEMA__.demo_items(id integer PRIMARY KEY);

@@ -1,0 +1,17 @@
+[package]
+name = "paritone-conformance"
+version = "0.1.0"
+edition = "2024"
+publish = false
+
+[dependencies]
+axioma-core = { path = "erp-sdk/crates/axioma-core" }
+axioma-licensing = { path = "erp-sdk/crates/axioma-licensing" }
+ed25519-dalek = "3"
+serde_json_canonicalizer = "=0.4.1"
+serde_json = "1"
+base64 = "0.22"
+hex = "0.4"
+anyhow = "1"
+jsonschema = { version = "0.29", default-features = false }
+serde = "1"

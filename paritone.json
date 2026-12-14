@@ -1,0 +1,16 @@
+{
+  "$schema": "schemas/paritone.schema.json",
+  "package": "axiomasoft/paritone",
+  "version": "v1",
+  "fixtures": {
+    "WireMoney": 19,
+    "PrefixedUlid": 19,
+    "Rfc8785Jcs": 22,
+    "Iso4217": 16,
+    "RoundingMode": 24,
+    "Ed25519": 28,
+    "TenantGuc": 3,
+    "EventEnvelope": 6,
+    "EnvelopeSequence": 1
+  }
+}

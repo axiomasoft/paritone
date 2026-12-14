@@ -1,0 +1,15 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "type":"object","additionalProperties":false,
+  "required":["clock","id_seed","initialState","commands","expectedResults","expectedNormalizedState","expectedEvents","expectedErrorCodes"],
+  "properties":{
+    "clock":{"type":"string","format":"date-time"},"id_seed":{"type":"string","minLength":1},
+    "initialState":{"$ref":"#/$defs/state"},"expectedNormalizedState":{"$ref":"#/$defs/state"},
+    "commands":{"type":"array","minItems":1,"items":{"$ref":"#/$defs/state"}},
+    "expectedResults":{"type":"array","items":{"enum":["advance","noop","reject"]}},
+    "expectedEvents":{"type":"array","items":{"type":"object","required":["id","at","seq"]}},
+    "expectedErrorCodes":{"type":"array","items":{"type":"string"}}
+  },
+  "$defs":{"state":{"type":"object","required":["seq","sha256"],"additionalProperties":false,
+    "properties":{"seq":{"type":"integer","minimum":0},"sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"}}}}
+}

@@ -1,0 +1,14 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "type":"object", "additionalProperties":false,
+  "required":["event_id","tenant_id","occurred_at","schema_version","idempotency_key","trace_id","payload_jcs_sha256"],
+  "properties":{
+    "event_id":{"type":"string","pattern":"^evt_[0-7][0-9A-HJKMNP-TV-Z]{25}$"},
+    "tenant_id":{"type":"string","pattern":"^ten_[0-7][0-9A-HJKMNP-TV-Z]{25}$"},
+    "occurred_at":{"type":"string","format":"date-time","pattern":"^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z$"},
+    "schema_version":{"const":1},
+    "idempotency_key":{"type":"string","minLength":1},
+    "trace_id":{"type":"string","pattern":"^[0-9a-f]{32}$"},
+    "payload_jcs_sha256":{"type":"string","pattern":"^[0-9a-f]{64}$"}
+  }
+}

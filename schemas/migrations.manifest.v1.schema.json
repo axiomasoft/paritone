@@ -1,0 +1,25 @@
+{
+  "$schema":"https://json-schema.org/draft/2020-12/schema",
+  "type":"object","additionalProperties":false,
+  "required":["format","package_name","schema_namespace","dialect","owned_prefixes","owner_runtime","min_reader_version","min_writer_version","migrations"],
+  "properties":{
+    "format":{"const":"paritone-migrations.v1"},
+    "package_name":{"type":"string","pattern":"^[a-z][a-z0-9_/-]*$"},
+    "schema_namespace":{"type":"string","pattern":"^[a-z][a-z0-9_]{0,62}$"},
+    "dialect":{"enum":["pg19","sqlite3mc"]},
+    "owned_prefixes":{"type":"array","minItems":1,"uniqueItems":true,
+      "items":{"type":"string","pattern":"^[a-z][a-z0-9_]*_$","not":{"pattern":"^(pg|ax|sql)_"}}},
+    "owner_runtime":{"enum":["php","rust","shared_read"]},
+    "min_reader_version":{"type":"string","minLength":1},"min_writer_version":{"type":"string","minLength":1},
+    "migrations":{"type":"array","minItems":1,"description":"Strictly increasing numeric order",
+      "items":{"type":"object","additionalProperties":false,"required":["version","file","sha256"],
+        "properties":{
+          "version":{"type":"integer","minimum":1,"maximum":9007199254740991},
+          "file":{"type":"string","pattern":"^[a-zA-Z0-9_-]+[.]sql$"},
+          "sha256":{"$ref":"#/$defs/hash","description":"Template SHA-256 before __SCHEMA__ replacement"},
+          "baseline":{"$ref":"#/$defs/hash","description":"Expected live PG fingerprint for adoption"},
+          "concurrently":{"type":"boolean"}
+        },"not":{"required":["baseline","concurrently"]}}}
+  },
+  "$defs":{"hash":{"type":"string","pattern":"^[a-f0-9]{64}$"}}
+}

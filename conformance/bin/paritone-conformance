@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+set -euo pipefail
+cd "$(dirname "$0")/../.."
+if [[ $1 != run || $# -gt 2 || ${2:---offline} != --offline ]]; then
+  echo 'usage: paritone-conformance run [--offline]' >&2
+  exit 2
+fi
+sdk=${ERP_SDK_DIR:-../erp-sdk}
+if [[ ! -d $sdk && -d ../packages/erp-sdk ]]; then sdk=../packages/erp-sdk; fi
+if [[ ! -d conformance/erp-sdk || -L conformance/erp-sdk ]]; then
+    ln -sfn "$(realpath -e "$sdk")" conformance/erp-sdk
+fi
+exec cargo run --quiet --manifest-path conformance/Cargo.toml "${@:2}"

@@ -1,0 +1,21 @@
+[
+  ["ten","ten_01ARZ3NDEKTSV4RRFFQ69G5FAV","Tenant / .axlic.accountId"],
+  ["acc","acc_01ARZ3NDEKTSV4RRFFQ69G5FAV","GL Account"],
+  ["pac","pac_01ARZ3NDEKTSV4RRFFQ69G5FAV","Portal Account"],
+  ["lse","lse_01ARZ3NDEKTSV4RRFFQ69G5FAV","SeatLease"],
+  ["ail","ail_01ARZ3NDEKTSV4RRFFQ69G5FAV","AI Reservation Lease"],
+  ["ord","ord_01ARZ3NDEKTSV4RRFFQ69G5FAV","ent_sales_order"],
+  ["pord","pord_01ARZ3NDEKTSV4RRFFQ69G5FAV","Portal/Billing Order"],
+  ["op","op_01ARZ3NDEKTSV4RRFFQ69G5FAV","DeployOperation"],
+  ["inst","inst_01ARZ3NDEKTSV4RRFFQ69G5FAV","Instance"],
+  ["org","org_01ARZ3NDEKTSV4RRFFQ69G5FAV","Organization"],
+  ["usr","usr_01ARZ3NDEKTSV4RRFFQ69G5FAV","User"],
+  ["0","xyz_01ARZ3NDEKTSV4RRFFQ69G5FAV",{"error_code":"INVALID_ULID","status":422,"type":"urn:paritone:problem:INVALID_ULID","title":"INVALID ULID"}],
+  ["1","TEN_01ARZ3NDEKTSV4RRFFQ69G5FAV",{"error_code":"INVALID_ULID","status":422,"type":"urn:paritone:problem:INVALID_ULID","title":"INVALID ULID"}],
+  ["2","ten_81ARZ3NDEKTSV4RRFFQ69G5FAV",{"error_code":"INVALID_ULID","status":422,"type":"urn:paritone:problem:INVALID_ULID","title":"INVALID ULID"}],
+  ["3","ten_01ARZ3NDEKTSV4RRFFQ69G5FA",{"error_code":"INVALID_ULID","status":422,"type":"urn:paritone:problem:INVALID_ULID","title":"INVALID ULID"}],
+  ["4","ten_01arz3ndektsv4rrffq69g5fav",{"error_code":"INVALID_ULID","status":422,"type":"urn:paritone:problem:INVALID_ULID","title":"INVALID ULID"}],
+  ["5","ten_01ARZ3NDEKTSV4RRFFQ69G5FAO",{"error_code":"INVALID_ULID","status":422,"type":"urn:paritone:problem:INVALID_ULID","title":"INVALID ULID"}],
+  ["6","ten_01ARZ3NDEKTSV4RRFFQ69G5FAVA",{"error_code":"INVALID_ULID","status":422,"type":"urn:paritone:problem:INVALID_ULID","title":"INVALID ULID"}],
+  ["7","01ARZ3NDEKTSV4RRFFQ69G5FAV",{"error_code":"INVALID_ULID","status":422,"type":"urn:paritone:problem:INVALID_ULID","title":"INVALID ULID"}]
+]

@@ -1,0 +1,18 @@
+[
+  ["USD","USD",2],
+  ["RUB","RUB",2],
+  ["JPY","JPY",0],
+  ["KWD","KWD",3],
+  ["TND","TND",3],
+  ["VND","VND",0],
+  ["CLF","CLF",4],
+  ["XAF","XAF",0],
+  ["EUR","EUR",2],
+  ["ZZZ","ZZZ",{"error_code":"INVALID_CURRENCY","status":422,"type":"urn:paritone:problem:INVALID_CURRENCY","title":"INVALID CURRENCY"}],
+  ["usd","usd",{"error_code":"INVALID_CURRENCY","status":422,"type":"urn:paritone:problem:INVALID_CURRENCY","title":"INVALID CURRENCY"}],
+  ["US","US",{"error_code":"INVALID_CURRENCY","status":422,"type":"urn:paritone:problem:INVALID_CURRENCY","title":"INVALID CURRENCY"}],
+  ["XXX","XXX",{"error_code":"INVALID_CURRENCY","status":422,"type":"urn:paritone:problem:INVALID_CURRENCY","title":"INVALID CURRENCY"}],
+  ["US1","US1",{"error_code":"INVALID_CURRENCY","status":422,"type":"urn:paritone:problem:INVALID_CURRENCY","title":"INVALID CURRENCY"}],
+  ["EUR ","EUR ",{"error_code":"INVALID_CURRENCY","status":422,"type":"urn:paritone:problem:INVALID_CURRENCY","title":"INVALID CURRENCY"}],
+  ["BYR","BYR",{"error_code":"INVALID_CURRENCY","status":422,"type":"urn:paritone:problem:INVALID_CURRENCY","title":"INVALID CURRENCY"}]
+]

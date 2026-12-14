@@ -1,0 +1,19 @@
+{
+  "name": "axiomasoft/paritone-php",
+  "description": "Paritone Core contracts for PHP",
+  "license": "proprietary",
+  "require": {
+    "php": "^8.4",
+    "ext-sodium": "*",
+    "ext-mbstring": "*"
+  },
+  "autoload": {
+    "psr-4": {
+      "Paritone\\Core\\": "src/"
+    }
+  },
+  "require-dev": {
+    "phpstan/phpstan": "^2.1",
+    "phpunit/phpunit": "^12.0"
+  }
+}
