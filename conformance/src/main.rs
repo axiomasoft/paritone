@@ -1,6 +1,6 @@
 #![forbid(unsafe_code)]
 
-use anyhow::{Context, Result, ensure};
+use anyhow::{Context, Result, bail, ensure};
 use axioma_core::{
     CurrencyCode, PrefixedUlid, WireMoney, canonicalize_jcs_value, div_rounded, jcs_sha256_hex,
     scan_json_strict,
@@ -12,15 +12,77 @@ use base64::{Engine, engine::general_purpose::STANDARD};
 use serde::Deserialize;
 use serde_json::{Value as Json, json};
 use std::io::{BufRead, BufReader, Write};
+use std::path::Path;
 use std::process::{Command, Stdio};
 
-fn read(path: &str) -> Result<Json> {
-    let bytes = std::fs::read(path).with_context(|| path.to_string())?;
+mod pg19;
+
+#[derive(Debug, PartialEq, Eq)]
+enum Mode {
+    Offline,
+    Pg19 { packages: Vec<String> },
+}
+
+fn parse_csv_packages(csv: &str, out: &mut Vec<String>) -> Result<()> {
+    for part in csv.split(',') {
+        let trimmed = part.trim();
+        ensure!(!trimmed.is_empty(), "empty package name in --packages");
+        if !out.iter().any(|p| p == trimmed) {
+            out.push(trimmed.to_string());
+        }
+    }
+    ensure!(!out.is_empty(), "{}", pg19::usage());
+    Ok(())
+}
+
+fn parse_args<I: IntoIterator<Item = String>>(args: I) -> Result<Mode> {
+    let mut iter = args.into_iter().skip(1);
+    let Some(cmd) = iter.next() else {
+        return Ok(Mode::Offline);
+    };
+    ensure!(cmd == "run", "{}", pg19::usage());
+
+    let mut saw_pg19 = false;
+    let mut packages = Vec::new();
+    let mut saw_packages_flag = false;
+
+    while let Some(arg) = iter.next() {
+        match arg.as_str() {
+            "--offline" => {}
+            "--pg19" => saw_pg19 = true,
+            "--packages" => {
+                ensure!(!saw_packages_flag, "{}", pg19::usage());
+                saw_packages_flag = true;
+                let val = iter.next().with_context(|| pg19::usage())?;
+                ensure!(!val.starts_with('-'), "{}", pg19::usage());
+                parse_csv_packages(&val, &mut packages)?;
+            }
+            _ if arg.starts_with("--packages=") => {
+                ensure!(!saw_packages_flag, "{}", pg19::usage());
+                saw_packages_flag = true;
+                let val = &arg["--packages=".len()..];
+                parse_csv_packages(val, &mut packages)?;
+            }
+            _ => bail!("{}", pg19::usage()),
+        }
+    }
+
+    if saw_pg19 {
+        ensure!(!packages.is_empty(), "{}", pg19::usage());
+        Ok(Mode::Pg19 { packages })
+    } else {
+        ensure!(!saw_packages_flag, "{}", pg19::usage());
+        Ok(Mode::Offline)
+    }
+}
+
+fn read(path: &Path) -> Result<Json> {
+    let bytes = std::fs::read(path).with_context(|| path.display().to_string())?;
     scan_json_strict(&bytes)?;
     Ok(serde_json::from_slice(&bytes)?)
 }
 
-fn sequence(input: &Json) -> Result<Json> {
+pub(crate) fn sequence(input: &Json) -> Result<Json> {
     let mut state = &input["initialState"];
     let (mut results, mut events, mut errors) = (Vec::new(), Vec::new(), Vec::new());
     for command in input["commands"].as_array().context("commands")? {
@@ -74,9 +136,9 @@ fn round(v: &Json) -> Option<Json> {
     Some(json!(result))
 }
 
-fn adapt(kind: &str, v: &Json) -> Result<Json> {
+fn adapt(root: &Path, kind: &str, v: &Json) -> Result<Json> {
     let s = v.as_str().unwrap_or_default();
-    let iso = || read("spec/v1/iso4217-active.json");
+    let iso = || read(&root.join("spec/v1/iso4217-active.json"));
     let (result, code) = match kind {
         "EnvelopeSequence" => return sequence(v),
         "WireMoney" => {
@@ -102,11 +164,13 @@ fn adapt(kind: &str, v: &Json) -> Result<Json> {
         "Rfc8785Jcs" => (canonical(s), "INVALID_JSON"),
         "Ed25519" => (verify(v), "INVALID_SIGNATURE"),
         "TenantGuc" => (
-            read("spec/v1/tenant-guc.v1.json")?.get(s).map(|p| json!(p)),
+            read(&root.join("spec/v1/tenant-guc.v1.json"))?
+                .get(s)
+                .map(|p| json!(p)),
             "INVALID_PROFILE",
         ),
         "PrefixedUlid" => {
-            let registry = read("spec/v1/identifier-registry.v1.json")?;
+            let registry = read(&root.join("spec/v1/identifier-registry.v1.json"))?;
             // SDK prefixes start at three letters. Check the op_ suffix through the same parser.
             let parsed = match s.strip_prefix("op_") {
                 Some(body) => PrefixedUlid::parse(&format!("opr_{body}")),
@@ -118,7 +182,7 @@ fn adapt(kind: &str, v: &Json) -> Result<Json> {
         "EventEnvelope" => {
             let valid = jsonschema::options()
                 .should_validate_formats(true)
-                .build(&read("spec/v1/event-envelope.v1.json")?)?
+                .build(&read(&root.join("spec/v1/event-envelope.v1.json"))?)?
                 .is_valid(v);
             (valid.then(|| json!(true)), "INVALID_EVENT")
         }
@@ -128,18 +192,20 @@ fn adapt(kind: &str, v: &Json) -> Result<Json> {
         return Ok(result);
     }
     Ok(
-        json!({"status":read("spec/v1/errors.json")?[code],"error_code":code,
+        json!({"status":read(&root.join("spec/v1/errors.json"))?[code],"error_code":code,
         "type":format!("urn:paritone:problem:{code}"),"title":code.replace('_'," ")}),
     )
 }
 
-fn main() -> Result<()> {
-    let manifest = read("paritone.json")?;
+fn run_offline(root: &Path) -> Result<()> {
+    let manifest = read(&root.join("paritone.json"))?;
     ensure!(jsonschema::is_valid(
-        &read("schemas/paritone.schema.json")?,
+        &read(&root.join("schemas/paritone.schema.json"))?,
         &manifest
     ));
-    jsonschema::validator_for(&read("schemas/migrations.manifest.v1.schema.json")?)?;
+    jsonschema::validator_for(&read(
+        &root.join("schemas/migrations.manifest.v1.schema.json"),
+    )?)?;
     for required in [
         "WireMoney",
         "PrefixedUlid",
@@ -156,9 +222,10 @@ fn main() -> Result<()> {
             "missing {required}"
         );
     }
-    let behavior = jsonschema::validator_for(&read("schemas/behavior.schema.json")?)?;
+    let behavior = jsonschema::validator_for(&read(&root.join("schemas/behavior.schema.json"))?)?;
     let mut php = Command::new("php")
-        .arg("conformance/adapter.php")
+        .arg(root.join("conformance/adapter.php"))
+        .current_dir(root)
         .stdin(Stdio::piped())
         .stdout(Stdio::piped())
         .spawn()?;
@@ -169,7 +236,7 @@ fn main() -> Result<()> {
     for (kind, count) in manifest["fixtures"].as_object().context("fixtures")? {
         let scenario = kind == "EnvelopeSequence";
         let dir = if scenario { "behavior" } else { "wire" };
-        let file = read(&format!("fixtures/v1/{dir}/{kind}.json"))?;
+        let file = read(&root.join(format!("fixtures/v1/{dir}/{kind}.json")))?;
         let rows = file.as_array().context("rows")?;
         ensure!(count == rows.len(), "{kind} count mismatch");
         for row in rows {
@@ -194,7 +261,7 @@ fn main() -> Result<()> {
             let request = serde_json_canonicalizer::to_string(&(kind, &input))?;
             writeln!(writer, "{request}")?;
             let response = lines.next().context("PHP stopped")??;
-            let rust = adapt(kind, &input)?;
+            let rust = adapt(root, kind, &input)?;
             let digest = jcs_sha256_hex(&golden)?;
             ensure!(
                 response == canonicalize_jcs_value(&golden)?
@@ -209,4 +276,215 @@ fn main() -> Result<()> {
     ensure!(php.wait()?.success() && lines.next().is_none());
     println!("{total} cases: PHP === Golden === Rust");
     Ok(())
+}
+
+fn main() -> Result<()> {
+    let mode = match parse_args(std::env::args()) {
+        Ok(mode) => mode,
+        Err(err) => {
+            eprintln!("{err}");
+            std::process::exit(2);
+        }
+    };
+    let root = pg19::resolve_paritone_root()?;
+    match mode {
+        Mode::Offline => run_offline(&root),
+        Mode::Pg19 { packages } => pg19::run_pg19(&root, &packages),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    use sha2::{Digest, Sha256};
+
+    fn args(items: &[&str]) -> Vec<String> {
+        items.iter().map(|s| (*s).to_string()).collect()
+    }
+
+    fn sha256_hex(s: &str) -> String {
+        hex::encode(Sha256::digest(s.as_bytes()))
+    }
+
+    fn write_sample_pkg(root: &Path, prefix: &str, pkg_name: &str, with_behavior: bool) {
+        let sql_dir = root.join("migrations/pg19");
+        std::fs::create_dir_all(&sql_dir).unwrap();
+        let sql = format!("CREATE TABLE {prefix}items (id integer PRIMARY KEY);");
+        std::fs::write(sql_dir.join("001_init.sql"), &sql).unwrap();
+        let manifest = json!({
+            "format": "paritone-migrations.v1",
+            "package_name": pkg_name,
+            "schema_namespace": "public",
+            "dialect": "pg19",
+            "owned_prefixes": [prefix],
+            "owner_runtime": "php",
+            "min_reader_version": "0.1.0",
+            "min_writer_version": "0.1.0",
+            "migrations": [{
+                "version": 1,
+                "file": "001_init.sql",
+                "sha256": sha256_hex(&sql)
+            }]
+        });
+        std::fs::write(
+            root.join("migrations/manifest.json"),
+            serde_json::to_string_pretty(&manifest).unwrap(),
+        )
+        .unwrap();
+        if with_behavior {
+            let beh = root.join("spec/v1/behavior");
+            std::fs::create_dir_all(&beh).unwrap();
+            let scenario = json!({
+                "clock": "2026-12-01T00:00:00Z",
+                "id_seed": "res",
+                "initialState": {"held": "0"},
+                "commands": [{"op": "reserve"}, {"op": "fail"}],
+                "expectedResults": ["succeeded", "reject"],
+                "expectedNormalizedState": {"held": "10"},
+                "expectedEvents": [{"type": "reservation.held"}],
+                "expectedErrorCodes": ["INSUFFICIENT_QUOTA"]
+            });
+            std::fs::write(
+                beh.join("reserve.json"),
+                serde_json::to_string(&scenario).unwrap(),
+            )
+            .unwrap();
+            let pj = json!({
+                "package": pkg_name,
+                "version": "v1",
+                "migrations": "migrations/manifest.json",
+                "fixtures": {"reserve": 1}
+            });
+            std::fs::write(
+                root.join("paritone.json"),
+                serde_json::to_string(&pj).unwrap(),
+            )
+            .unwrap();
+        }
+    }
+
+    #[test]
+    fn cli_parses_offline_and_pg19_modes() {
+        assert_eq!(parse_args(args(&["bin"])).unwrap(), Mode::Offline);
+        assert_eq!(parse_args(args(&["bin", "run"])).unwrap(), Mode::Offline);
+        assert_eq!(
+            parse_args(args(&["bin", "run", "--offline"])).unwrap(),
+            Mode::Offline
+        );
+        assert_eq!(
+            parse_args(args(&["bin", "run", "--pg19", "--packages", "tariffler"])).unwrap(),
+            Mode::Pg19 {
+                packages: vec!["tariffler".into()]
+            }
+        );
+        assert_eq!(
+            parse_args(args(&[
+                "bin",
+                "run",
+                "--packages=tariffler, billium-rust",
+                "--pg19"
+            ]))
+            .unwrap(),
+            Mode::Pg19 {
+                packages: vec!["tariffler".into(), "billium-rust".into()]
+            }
+        );
+        for bad in [
+            vec!["bin", "bad"],
+            vec!["bin", "run", "--pg19"],
+            vec!["bin", "run", "--packages", "tariffler"],
+            vec!["bin", "run", "--pg19", "--packages"],
+            vec!["bin", "run", "--pg19", "--packages", ""],
+            vec!["bin", "run", "--pg19", "--packages", "a,"],
+            vec!["bin", "run", "--unknown"],
+        ] {
+            assert!(parse_args(bad.into_iter().map(String::from).collect::<Vec<_>>()).is_err());
+        }
+    }
+
+    #[test]
+    fn locates_packages_by_override_pwd_worktree_and_sibling() {
+        let tmp = tempfile::tempdir().unwrap();
+        let workspace = tmp.path();
+        let paritone = workspace.join("paritone");
+        let sibling = workspace.join("tariffler");
+        let worktree = workspace.join("W1-M1c-tariffler");
+        let override_dir = workspace.join("custom");
+        for d in [&paritone, &sibling, &worktree, &override_dir] {
+            std::fs::create_dir_all(d).unwrap();
+        }
+        std::fs::write(
+            worktree.join("paritone.json"),
+            r#"{"package":"axiomasoft/tariffler","version":"v1","fixtures":{"reserve":1}}"#,
+        )
+        .unwrap();
+
+        assert_eq!(
+            pg19::locate_package_dir("tariffler", 1, &worktree, &paritone, Some(&override_dir))
+                .unwrap(),
+            override_dir
+        );
+        assert_eq!(
+            pg19::locate_package_dir("tariffler", 1, &worktree, &paritone, None).unwrap(),
+            worktree
+        );
+        assert_eq!(
+            pg19::locate_package_dir("tariffler", 1, &paritone, &paritone, None).unwrap(),
+            sibling
+        );
+        assert!(pg19::locate_package_dir("missing-pkg", 1, &paritone, &paritone, None).is_err());
+    }
+
+    #[test]
+    fn validates_package_manifest_prefixes_and_behavior_specs() {
+        let paritone_root = pg19::resolve_paritone_root().unwrap();
+        let tmp = tempfile::tempdir().unwrap();
+        let pkg_a = tmp.path().join("pkg-a");
+        let pkg_b = tmp.path().join("pkg-b");
+        write_sample_pkg(&pkg_a, "trf_", "axiomasoft/pkg-a", true);
+        write_sample_pkg(&pkg_b, "trf_sub_", "axiomasoft/pkg-b", false);
+
+        let mut prefixes = Vec::new();
+        let validated =
+            pg19::validate_package("pkg-a", &pkg_a, &paritone_root, &mut prefixes).unwrap();
+        assert_eq!(validated.step_count, 1);
+        assert_eq!(validated.behavior_count, 1);
+        assert_eq!(prefixes, vec!["trf_"]);
+
+        let err = pg19::validate_package("pkg-b", &pkg_b, &paritone_root, &mut prefixes)
+            .err()
+            .unwrap();
+        assert!(err.to_string().contains("PREFIX_COLLISION"), "{err}");
+
+        // Reject malformed behavior spec (error code count mismatch).
+        let bad_beh = json!({
+            "clock": "2026-12-01T00:00:00Z",
+            "id_seed": "res",
+            "initialState": {"held": "0"},
+            "commands": [{"op": "reserve"}],
+            "expectedResults": ["succeeded"],
+            "expectedNormalizedState": {"held": "10"},
+            "expectedEvents": [],
+            "expectedErrorCodes": ["UNEXPECTED"]
+        });
+        std::fs::write(
+            pkg_a.join("spec/v1/behavior/reserve.json"),
+            serde_json::to_string(&bad_beh).unwrap(),
+        )
+        .unwrap();
+        let mut p2 = Vec::new();
+        assert!(pg19::validate_package("pkg-a", &pkg_a, &paritone_root, &mut p2).is_err());
+    }
+
+    #[test]
+    fn extracts_restricted_roles_from_sql() {
+        let sql = vec![
+            "SELECT 1 FROM pg_roles WHERE rolname = 'billium_app';".to_string(),
+            "GRANT SELECT ON foo TO billium_app; GRANT ALL ON bar TO PUBLIC;".to_string(),
+        ];
+        assert_eq!(
+            pg19::extract_restricted_roles(&sql).unwrap(),
+            vec!["billium_app".to_string()]
+        );
+    }
 }
