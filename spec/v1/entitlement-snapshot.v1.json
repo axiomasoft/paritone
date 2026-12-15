@@ -1,0 +1,140 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.axioma.dev/licensing/entitlement-snapshot.v1.json",
+  "title": "Tariffler Signed Entitlement Snapshot v1 (entitlement.snapshot.v1)",
+  "description": "Canonical wire format for Plane C SignedSnapshot exported by Tariffler and consumed by AxlicIssuerService. Verified via PureEdDSA Ed25519 over the exact UTF-8 byte stream of RFC 8785 JCS canonicalization of the 'payload' object.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "tarifflerKeyId",
+    "payload",
+    "signatureEd25519"
+  ],
+  "properties": {
+    "tarifflerKeyId": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9_-]{2,63}$"
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "accountId",
+        "assignmentRevisionId",
+        "policyEpoch",
+        "fundingMode",
+        "activeSlots",
+        "quotas"
+      ],
+      "properties": {
+        "schema": {
+          "const": "entitlement.snapshot.v1"
+        },
+        "productCode": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]{1,31}$"
+        },
+        "accountId": {
+          "type": "string",
+          "pattern": "^([a-z]{2,4}_)?[0-7][0-9A-HJKMNP-TV-Z]{25}$"
+        },
+        "assignmentRevisionId": {
+          "type": "string",
+          "pattern": "^(trf_rev_[0-9A-HJKMNP-TV-Z]{26}|[a-z]{2,4}_[0-7][0-9A-HJKMNP-TV-Z]{25})$"
+        },
+        "policyEpoch": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "fundingMode": {
+          "enum": [
+            "direct",
+            "self_pay",
+            "hybrid_partner_sponsored"
+          ]
+        },
+        "activeSlots": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*:[a-z0-9_:-]+$"
+          }
+        },
+        "slotPaidThrough": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "patternProperties": {
+            "^[a-z][a-z0-9_]*:[a-z0-9_:-]+$": {
+              "type": "string",
+              "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"
+            }
+          }
+        },
+        "airgapLocalAiEd25519Pub": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "pattern": "^[A-Za-z0-9+/]{43}=$"
+        },
+        "quotas": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": [
+            "maxActiveOrgs",
+            "maxConcurrentSeats",
+            "maxStorageBytes",
+            "monthlyAiCreditsMinor"
+          ],
+          "properties": {
+            "maxActiveOrgs": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100000
+            },
+            "maxConcurrentSeats": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100000
+            },
+            "maxStorageBytes": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,18})$"
+            },
+            "monthlyAiCreditsMinor": {
+              "type": "string",
+              "pattern": "^(0|[1-9][0-9]{0,18})$"
+            },
+            "productLimits": {
+              "type": "object",
+              "additionalProperties": {
+                "oneOf": [
+                  {
+                    "type": "integer",
+                    "minimum": 0,
+                    "maximum": 9007199254740991
+                  },
+                  {
+                    "type": "string",
+                    "pattern": "^(0|[1-9][0-9]{0,18})$"
+                  }
+                ]
+              }
+            }
+          }
+        }
+      }
+    },
+    "signatureEd25519": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9+/]{86}==$"
+    }
+  }
+}

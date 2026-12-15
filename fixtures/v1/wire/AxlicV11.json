@@ -1,0 +1,555 @@
+[
+    [
+        "valid_airesto",
+        {
+            "expectedProductCode": "airesto",
+            "trustedKeys": {
+                "axioma-lic-ed25519-2026-q4": "F9Hg7VbhXvAxW3kvhHR79vCTn16ZQqgtNS7CN2biCnE="
+            },
+            "envelope": {
+                "envelopeVersion": 1,
+                "keyId": "axioma-lic-ed25519-2026-q4",
+                "payload": {
+                    "schema": "axioma.entitlement.envelope.v1.1",
+                    "productCode": "airesto",
+                    "envelopeId": "ext_01JEC9P0A4B8C2D6E1F5G9H3JM",
+                    "envelopeSeq": 1,
+                    "accountId": "ten_01JEC9M4R8W2X7K5N3P6Q1V8YZ",
+                    "issuedAt": "2026-12-15T10:00:00Z",
+                    "planeAInstance": {
+                        "contour": "smb_team",
+                        "instanceId": "inst_01JEC9Q7K1M4N8P2R6S9T3V5WX",
+                        "leaseMode": "monthly_cloud_slice",
+                        "expiresAt": "2027-12-15T23:59:59Z",
+                        "graceDays": 14,
+                        "warnBeforeDays": 14,
+                        "monotonicClockAnchorEpochSec": 1797328800,
+                        "hwBinding": null
+                    },
+                    "planeBRegcontent": {
+                        "channels": [],
+                        "updatesUntil": "2027-12-15T23:59:59Z",
+                        "lawWatchDeltasEnabled": false,
+                        "deliveryChannel": "airesto_fiscal_cloud",
+                        "tksSubmissionOrgsQuota": 0,
+                        "stalePackReadWriteAllowed": true
+                    },
+                    "planeCTariffler": {
+                        "assignmentRevisionId": "trf_rev_01JEC9N8Z1A2B3C4D5E6F7G8H9",
+                        "tarifflerPolicyEpoch": 7,
+                        "fundingMode": "direct",
+                        "activeSlots": [
+                            "airesto:pos",
+                            "airesto:kitchen"
+                        ],
+                        "airgapLocalAiEd25519Pub": null,
+                        "quotas": {
+                            "maxActiveOrgs": 3,
+                            "maxConcurrentSeats": 12,
+                            "maxStorageBytes": "10737418240",
+                            "monthlyAiCreditsMinor": "500000",
+                            "productLimits": {
+                                "maxVenues": 3,
+                                "maxDevices": 15
+                            }
+                        }
+                    }
+                },
+                "signatureEd25519": "9UMrzCJsK9vFl7GcVfyRaD2OsGBFOozYjSI/ygN7F+M3NqCg0WthEWaGrqL8J1GKoNudgANTYGWF0t0HUVF4Dw=="
+            }
+        },
+        {
+            "envelopeSeq": 1,
+            "keyId": "axioma-lic-ed25519-2026-q4",
+            "payloadSha256": "5f1106811707502ed99894dfb55c401efb899e9010b5def2a60335a8da3eff58",
+            "productCode": "airesto"
+        }
+    ],
+    [
+        "valid_axioma_onprem",
+        {
+            "expectedProductCode": "axioma",
+            "trustedKeys": {
+                "axioma-lic-ed25519-2026-q4": "F9Hg7VbhXvAxW3kvhHR79vCTn16ZQqgtNS7CN2biCnE="
+            },
+            "envelope": {
+                "envelopeVersion": 1,
+                "keyId": "axioma-lic-ed25519-2026-q4",
+                "payload": {
+                    "schema": "axioma.entitlement.envelope.v1.1",
+                    "productCode": "axioma",
+                    "envelopeId": "ext_01JEC9P0A4B8C2D6E1F5G9H3JK",
+                    "envelopeSeq": 5,
+                    "accountId": "ten_01JEC9Q7K1M4N8P2R6S9T3V5WX",
+                    "issuedAt": "2026-12-15T10:00:00Z",
+                    "planeAInstance": {
+                        "contour": "onprem_enterprise",
+                        "instanceId": "inst_01JEC9Q7K1M4N8P2R6S9T3V5WX",
+                        "leaseMode": "annual_subscription",
+                        "expiresAt": "2027-12-15T23:59:59Z",
+                        "paidThroughPeriod": "2027-12",
+                        "graceDays": 14,
+                        "warnBeforeDays": 14,
+                        "monotonicClockAnchorEpochSec": 1797328800,
+                        "hwBinding": {
+                            "installSaltHex": "9f86d081884c7d659a2feaa0c55ad015",
+                            "thresholdK": 3,
+                            "totalN": 5,
+                            "traitDigests": [
+                                "os_machine_id:sha256:9f867d75b99dac5910637772fe33ab4eb9936501a28f7363a5a8f2257e8aa053",
+                                "smbios_uuid:sha256:fa224747238eaed025103740eaf82a51d3da4e6c4c8c54553c3f2058ac407963",
+                                "cpu_topology:sha256:3a5e55179105221b1d016bf92d5f32f54b1f3e8fa70a4f1f1d926b009c5b3f3d",
+                                "boot_volume_uuid:sha256:764be05e143f104258aa97ae67a90d06664721afb3bcca82fdb971b0b79a95b1",
+                                "primary_nic_pcie:sha256:47a1169885a6bb27ec2b6fb556bf9078dd3060c07a9dd6f5de36afb1e76054f5"
+                            ]
+                        }
+                    },
+                    "planeBRegcontent": {
+                        "channels": [
+                            "ru-federal-2026+"
+                        ],
+                        "updatesUntil": "2027-12-15T23:59:59Z",
+                        "lawWatchDeltasEnabled": true,
+                        "deliveryChannel": "offline_xml_pdf417_only",
+                        "tksSubmissionOrgsQuota": 10,
+                        "stalePackReadWriteAllowed": true
+                    },
+                    "planeCTariffler": {
+                        "assignmentRevisionId": "trf_rev_01JEC9R2T5V8W1X4Y7Z0A3B6C9",
+                        "tarifflerPolicyEpoch": 4,
+                        "fundingMode": "direct",
+                        "activeSlots": [
+                            "app:accounting",
+                            "conf:trade_warehouse"
+                        ],
+                        "slotPaidThrough": {
+                            "conf:trade_warehouse": "2027-12"
+                        },
+                        "airgapLocalAiEd25519Pub": "F+f/1VMF/CdnWY6flYpC7QEVLwKNaEO6vS8RIaugFV0=",
+                        "quotas": {
+                            "maxActiveOrgs": 10,
+                            "maxConcurrentSeats": 25,
+                            "maxStorageBytes": "107374182400",
+                            "monthlyAiCreditsMinor": "0"
+                        }
+                    }
+                },
+                "signatureEd25519": "71xuB68nn8KgnCbL4AHI4S/HdpXdfNeslb5I16SHPPCq668GPwVyVcb/jyPJQTgl8d4YcfNE/78rEoZaAz3zBg=="
+            }
+        },
+        {
+            "envelopeSeq": 5,
+            "keyId": "axioma-lic-ed25519-2026-q4",
+            "payloadSha256": "1eb7b64ea1d0e13b4602ae5e3e3d74ad0891531a35859c3bad02e309d89c24f1",
+            "productCode": "axioma"
+        }
+    ],
+    [
+        "product_mismatch",
+        {
+            "expectedProductCode": "airesto",
+            "trustedKeys": {
+                "axioma-lic-ed25519-2026-q4": "F9Hg7VbhXvAxW3kvhHR79vCTn16ZQqgtNS7CN2biCnE="
+            },
+            "envelope": {
+                "envelopeVersion": 1,
+                "keyId": "axioma-lic-ed25519-2026-q4",
+                "payload": {
+                    "schema": "axioma.entitlement.envelope.v1.1",
+                    "productCode": "axioma",
+                    "envelopeId": "ext_01JEC9P0A4B8C2D6E1F5G9H3JK",
+                    "envelopeSeq": 5,
+                    "accountId": "ten_01JEC9Q7K1M4N8P2R6S9T3V5WX",
+                    "issuedAt": "2026-12-15T10:00:00Z",
+                    "planeAInstance": {
+                        "contour": "onprem_enterprise",
+                        "instanceId": "inst_01JEC9Q7K1M4N8P2R6S9T3V5WX",
+                        "leaseMode": "annual_subscription",
+                        "expiresAt": "2027-12-15T23:59:59Z",
+                        "paidThroughPeriod": "2027-12",
+                        "graceDays": 14,
+                        "warnBeforeDays": 14,
+                        "monotonicClockAnchorEpochSec": 1797328800,
+                        "hwBinding": {
+                            "installSaltHex": "9f86d081884c7d659a2feaa0c55ad015",
+                            "thresholdK": 3,
+                            "totalN": 5,
+                            "traitDigests": [
+                                "os_machine_id:sha256:9f867d75b99dac5910637772fe33ab4eb9936501a28f7363a5a8f2257e8aa053",
+                                "smbios_uuid:sha256:fa224747238eaed025103740eaf82a51d3da4e6c4c8c54553c3f2058ac407963",
+                                "cpu_topology:sha256:3a5e55179105221b1d016bf92d5f32f54b1f3e8fa70a4f1f1d926b009c5b3f3d",
+                                "boot_volume_uuid:sha256:764be05e143f104258aa97ae67a90d06664721afb3bcca82fdb971b0b79a95b1",
+                                "primary_nic_pcie:sha256:47a1169885a6bb27ec2b6fb556bf9078dd3060c07a9dd6f5de36afb1e76054f5"
+                            ]
+                        }
+                    },
+                    "planeBRegcontent": {
+                        "channels": [
+                            "ru-federal-2026+"
+                        ],
+                        "updatesUntil": "2027-12-15T23:59:59Z",
+                        "lawWatchDeltasEnabled": true,
+                        "deliveryChannel": "offline_xml_pdf417_only",
+                        "tksSubmissionOrgsQuota": 10,
+                        "stalePackReadWriteAllowed": true
+                    },
+                    "planeCTariffler": {
+                        "assignmentRevisionId": "trf_rev_01JEC9R2T5V8W1X4Y7Z0A3B6C9",
+                        "tarifflerPolicyEpoch": 4,
+                        "fundingMode": "direct",
+                        "activeSlots": [
+                            "app:accounting",
+                            "conf:trade_warehouse"
+                        ],
+                        "slotPaidThrough": {
+                            "conf:trade_warehouse": "2027-12"
+                        },
+                        "airgapLocalAiEd25519Pub": "F+f/1VMF/CdnWY6flYpC7QEVLwKNaEO6vS8RIaugFV0=",
+                        "quotas": {
+                            "maxActiveOrgs": 10,
+                            "maxConcurrentSeats": 25,
+                            "maxStorageBytes": "107374182400",
+                            "monthlyAiCreditsMinor": "0"
+                        }
+                    }
+                },
+                "signatureEd25519": "71xuB68nn8KgnCbL4AHI4S/HdpXdfNeslb5I16SHPPCq668GPwVyVcb/jyPJQTgl8d4YcfNE/78rEoZaAz3zBg=="
+            }
+        },
+        {
+            "error_code": "PRODUCT_MISMATCH",
+            "status": 403,
+            "type": "urn:paritone:problem:PRODUCT_MISMATCH",
+            "title": "PRODUCT MISMATCH"
+        }
+    ],
+    [
+        "tampered_payload",
+        {
+            "expectedProductCode": "airesto",
+            "trustedKeys": {
+                "axioma-lic-ed25519-2026-q4": "F9Hg7VbhXvAxW3kvhHR79vCTn16ZQqgtNS7CN2biCnE="
+            },
+            "envelope": {
+                "envelopeVersion": 1,
+                "keyId": "axioma-lic-ed25519-2026-q4",
+                "payload": {
+                    "schema": "axioma.entitlement.envelope.v1.1",
+                    "productCode": "airesto",
+                    "envelopeId": "ext_01JEC9P0A4B8C2D6E1F5G9H3JM",
+                    "envelopeSeq": 1,
+                    "accountId": "ten_01JEC9M4R8W2X7K5N3P6Q1V8YZ",
+                    "issuedAt": "2026-12-15T10:00:00Z",
+                    "planeAInstance": {
+                        "contour": "smb_team",
+                        "instanceId": "inst_01JEC9Q7K1M4N8P2R6S9T3V5WX",
+                        "leaseMode": "monthly_cloud_slice",
+                        "expiresAt": "2027-12-15T23:59:59Z",
+                        "graceDays": 14,
+                        "warnBeforeDays": 14,
+                        "monotonicClockAnchorEpochSec": 1797328800,
+                        "hwBinding": null
+                    },
+                    "planeBRegcontent": {
+                        "channels": [],
+                        "updatesUntil": "2027-12-15T23:59:59Z",
+                        "lawWatchDeltasEnabled": false,
+                        "deliveryChannel": "airesto_fiscal_cloud",
+                        "tksSubmissionOrgsQuota": 0,
+                        "stalePackReadWriteAllowed": true
+                    },
+                    "planeCTariffler": {
+                        "assignmentRevisionId": "trf_rev_01JEC9N8Z1A2B3C4D5E6F7G8H9",
+                        "tarifflerPolicyEpoch": 8,
+                        "fundingMode": "direct",
+                        "activeSlots": [
+                            "airesto:pos",
+                            "airesto:kitchen"
+                        ],
+                        "airgapLocalAiEd25519Pub": null,
+                        "quotas": {
+                            "maxActiveOrgs": 3,
+                            "maxConcurrentSeats": 12,
+                            "maxStorageBytes": "10737418240",
+                            "monthlyAiCreditsMinor": "500000",
+                            "productLimits": {
+                                "maxVenues": 3,
+                                "maxDevices": 15
+                            }
+                        }
+                    }
+                },
+                "signatureEd25519": "9UMrzCJsK9vFl7GcVfyRaD2OsGBFOozYjSI/ygN7F+M3NqCg0WthEWaGrqL8J1GKoNudgANTYGWF0t0HUVF4Dw=="
+            }
+        },
+        {
+            "error_code": "INVALID_SIGNATURE",
+            "status": 403,
+            "type": "urn:paritone:problem:INVALID_SIGNATURE",
+            "title": "INVALID SIGNATURE"
+        }
+    ],
+    [
+        "untrusted_key",
+        {
+            "expectedProductCode": "airesto",
+            "trustedKeys": {
+                "other-key": "F9Hg7VbhXvAxW3kvhHR79vCTn16ZQqgtNS7CN2biCnE="
+            },
+            "envelope": {
+                "envelopeVersion": 1,
+                "keyId": "axioma-lic-ed25519-2026-q4",
+                "payload": {
+                    "schema": "axioma.entitlement.envelope.v1.1",
+                    "productCode": "airesto",
+                    "envelopeId": "ext_01JEC9P0A4B8C2D6E1F5G9H3JM",
+                    "envelopeSeq": 1,
+                    "accountId": "ten_01JEC9M4R8W2X7K5N3P6Q1V8YZ",
+                    "issuedAt": "2026-12-15T10:00:00Z",
+                    "planeAInstance": {
+                        "contour": "smb_team",
+                        "instanceId": "inst_01JEC9Q7K1M4N8P2R6S9T3V5WX",
+                        "leaseMode": "monthly_cloud_slice",
+                        "expiresAt": "2027-12-15T23:59:59Z",
+                        "graceDays": 14,
+                        "warnBeforeDays": 14,
+                        "monotonicClockAnchorEpochSec": 1797328800,
+                        "hwBinding": null
+                    },
+                    "planeBRegcontent": {
+                        "channels": [],
+                        "updatesUntil": "2027-12-15T23:59:59Z",
+                        "lawWatchDeltasEnabled": false,
+                        "deliveryChannel": "airesto_fiscal_cloud",
+                        "tksSubmissionOrgsQuota": 0,
+                        "stalePackReadWriteAllowed": true
+                    },
+                    "planeCTariffler": {
+                        "assignmentRevisionId": "trf_rev_01JEC9N8Z1A2B3C4D5E6F7G8H9",
+                        "tarifflerPolicyEpoch": 7,
+                        "fundingMode": "direct",
+                        "activeSlots": [
+                            "airesto:pos",
+                            "airesto:kitchen"
+                        ],
+                        "airgapLocalAiEd25519Pub": null,
+                        "quotas": {
+                            "maxActiveOrgs": 3,
+                            "maxConcurrentSeats": 12,
+                            "maxStorageBytes": "10737418240",
+                            "monthlyAiCreditsMinor": "500000",
+                            "productLimits": {
+                                "maxVenues": 3,
+                                "maxDevices": 15
+                            }
+                        }
+                    }
+                },
+                "signatureEd25519": "9UMrzCJsK9vFl7GcVfyRaD2OsGBFOozYjSI/ygN7F+M3NqCg0WthEWaGrqL8J1GKoNudgANTYGWF0t0HUVF4Dw=="
+            }
+        },
+        {
+            "error_code": "INVALID_SIGNATURE",
+            "status": 403,
+            "type": "urn:paritone:problem:INVALID_SIGNATURE",
+            "title": "INVALID SIGNATURE"
+        }
+    ],
+    [
+        "small_order_signature",
+        {
+            "expectedProductCode": "airesto",
+            "trustedKeys": {
+                "axioma-lic-ed25519-2026-q4": "F9Hg7VbhXvAxW3kvhHR79vCTn16ZQqgtNS7CN2biCnE="
+            },
+            "envelope": {
+                "envelopeVersion": 1,
+                "keyId": "axioma-lic-ed25519-2026-q4",
+                "payload": {
+                    "schema": "axioma.entitlement.envelope.v1.1",
+                    "productCode": "airesto",
+                    "envelopeId": "ext_01JEC9P0A4B8C2D6E1F5G9H3JM",
+                    "envelopeSeq": 1,
+                    "accountId": "ten_01JEC9M4R8W2X7K5N3P6Q1V8YZ",
+                    "issuedAt": "2026-12-15T10:00:00Z",
+                    "planeAInstance": {
+                        "contour": "smb_team",
+                        "instanceId": "inst_01JEC9Q7K1M4N8P2R6S9T3V5WX",
+                        "leaseMode": "monthly_cloud_slice",
+                        "expiresAt": "2027-12-15T23:59:59Z",
+                        "graceDays": 14,
+                        "warnBeforeDays": 14,
+                        "monotonicClockAnchorEpochSec": 1797328800,
+                        "hwBinding": null
+                    },
+                    "planeBRegcontent": {
+                        "channels": [],
+                        "updatesUntil": "2027-12-15T23:59:59Z",
+                        "lawWatchDeltasEnabled": false,
+                        "deliveryChannel": "airesto_fiscal_cloud",
+                        "tksSubmissionOrgsQuota": 0,
+                        "stalePackReadWriteAllowed": true
+                    },
+                    "planeCTariffler": {
+                        "assignmentRevisionId": "trf_rev_01JEC9N8Z1A2B3C4D5E6F7G8H9",
+                        "tarifflerPolicyEpoch": 7,
+                        "fundingMode": "direct",
+                        "activeSlots": [
+                            "airesto:pos",
+                            "airesto:kitchen"
+                        ],
+                        "airgapLocalAiEd25519Pub": null,
+                        "quotas": {
+                            "maxActiveOrgs": 3,
+                            "maxConcurrentSeats": 12,
+                            "maxStorageBytes": "10737418240",
+                            "monthlyAiCreditsMinor": "500000",
+                            "productLimits": {
+                                "maxVenues": 3,
+                                "maxDevices": 15
+                            }
+                        }
+                    }
+                },
+                "signatureEd25519": "AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=="
+            }
+        },
+        {
+            "error_code": "INVALID_SIGNATURE",
+            "status": 403,
+            "type": "urn:paritone:problem:INVALID_SIGNATURE",
+            "title": "INVALID SIGNATURE"
+        }
+    ],
+    [
+        "missing_product_code",
+        {
+            "expectedProductCode": "airesto",
+            "trustedKeys": {
+                "axioma-lic-ed25519-2026-q4": "F9Hg7VbhXvAxW3kvhHR79vCTn16ZQqgtNS7CN2biCnE="
+            },
+            "envelope": {
+                "envelopeVersion": 1,
+                "keyId": "axioma-lic-ed25519-2026-q4",
+                "payload": {
+                    "schema": "axioma.entitlement.envelope.v1.1",
+                    "envelopeId": "ext_01JEC9P0A4B8C2D6E1F5G9H3JM",
+                    "envelopeSeq": 1,
+                    "accountId": "ten_01JEC9M4R8W2X7K5N3P6Q1V8YZ",
+                    "issuedAt": "2026-12-15T10:00:00Z",
+                    "planeAInstance": {
+                        "contour": "smb_team",
+                        "instanceId": "inst_01JEC9Q7K1M4N8P2R6S9T3V5WX",
+                        "leaseMode": "monthly_cloud_slice",
+                        "expiresAt": "2027-12-15T23:59:59Z",
+                        "graceDays": 14,
+                        "warnBeforeDays": 14,
+                        "monotonicClockAnchorEpochSec": 1797328800,
+                        "hwBinding": null
+                    },
+                    "planeBRegcontent": {
+                        "channels": [],
+                        "updatesUntil": "2027-12-15T23:59:59Z",
+                        "lawWatchDeltasEnabled": false,
+                        "deliveryChannel": "airesto_fiscal_cloud",
+                        "tksSubmissionOrgsQuota": 0,
+                        "stalePackReadWriteAllowed": true
+                    },
+                    "planeCTariffler": {
+                        "assignmentRevisionId": "trf_rev_01JEC9N8Z1A2B3C4D5E6F7G8H9",
+                        "tarifflerPolicyEpoch": 7,
+                        "fundingMode": "direct",
+                        "activeSlots": [
+                            "airesto:pos",
+                            "airesto:kitchen"
+                        ],
+                        "airgapLocalAiEd25519Pub": null,
+                        "quotas": {
+                            "maxActiveOrgs": 3,
+                            "maxConcurrentSeats": 12,
+                            "maxStorageBytes": "10737418240",
+                            "monthlyAiCreditsMinor": "500000",
+                            "productLimits": {
+                                "maxVenues": 3,
+                                "maxDevices": 15
+                            }
+                        }
+                    }
+                },
+                "signatureEd25519": "9UMrzCJsK9vFl7GcVfyRaD2OsGBFOozYjSI/ygN7F+M3NqCg0WthEWaGrqL8J1GKoNudgANTYGWF0t0HUVF4Dw=="
+            }
+        },
+        {
+            "error_code": "INVALID_AXLIC",
+            "status": 422,
+            "type": "urn:paritone:problem:INVALID_AXLIC",
+            "title": "INVALID AXLIC"
+        }
+    ],
+    [
+        "wrong_payload_schema",
+        {
+            "expectedProductCode": "airesto",
+            "trustedKeys": {
+                "axioma-lic-ed25519-2026-q4": "F9Hg7VbhXvAxW3kvhHR79vCTn16ZQqgtNS7CN2biCnE="
+            },
+            "envelope": {
+                "envelopeVersion": 1,
+                "keyId": "axioma-lic-ed25519-2026-q4",
+                "payload": {
+                    "schema": "axioma.entitlement.envelope.v1",
+                    "productCode": "airesto",
+                    "envelopeId": "ext_01JEC9P0A4B8C2D6E1F5G9H3JM",
+                    "envelopeSeq": 1,
+                    "accountId": "ten_01JEC9M4R8W2X7K5N3P6Q1V8YZ",
+                    "issuedAt": "2026-12-15T10:00:00Z",
+                    "planeAInstance": {
+                        "contour": "smb_team",
+                        "instanceId": "inst_01JEC9Q7K1M4N8P2R6S9T3V5WX",
+                        "leaseMode": "monthly_cloud_slice",
+                        "expiresAt": "2027-12-15T23:59:59Z",
+                        "graceDays": 14,
+                        "warnBeforeDays": 14,
+                        "monotonicClockAnchorEpochSec": 1797328800,
+                        "hwBinding": null
+                    },
+                    "planeBRegcontent": {
+                        "channels": [],
+                        "updatesUntil": "2027-12-15T23:59:59Z",
+                        "lawWatchDeltasEnabled": false,
+                        "deliveryChannel": "airesto_fiscal_cloud",
+                        "tksSubmissionOrgsQuota": 0,
+                        "stalePackReadWriteAllowed": true
+                    },
+                    "planeCTariffler": {
+                        "assignmentRevisionId": "trf_rev_01JEC9N8Z1A2B3C4D5E6F7G8H9",
+                        "tarifflerPolicyEpoch": 7,
+                        "fundingMode": "direct",
+                        "activeSlots": [
+                            "airesto:pos",
+                            "airesto:kitchen"
+                        ],
+                        "airgapLocalAiEd25519Pub": null,
+                        "quotas": {
+                            "maxActiveOrgs": 3,
+                            "maxConcurrentSeats": 12,
+                            "maxStorageBytes": "10737418240",
+                            "monthlyAiCreditsMinor": "500000",
+                            "productLimits": {
+                                "maxVenues": 3,
+                                "maxDevices": 15
+                            }
+                        }
+                    }
+                },
+                "signatureEd25519": "0JZx+sYkGoekqwoa4o4yqtAAiZGyA3CJsdt08hSJVaR6h5OAUyZcP5c7Q+77/DN6IYdrvzyRvHxf4ogLd5n8Aw=="
+            }
+        },
+        {
+            "error_code": "INVALID_AXLIC",
+            "status": 422,
+            "type": "urn:paritone:problem:INVALID_AXLIC",
+            "title": "INVALID AXLIC"
+        }
+    ]
+]

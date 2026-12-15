@@ -4,13 +4,14 @@
   "version": "v1",
   "fixtures": {
     "WireMoney": 19,
-    "PrefixedUlid": 19,
+    "PrefixedUlid": 22,
     "Rfc8785Jcs": 22,
     "Iso4217": 16,
     "RoundingMode": 24,
     "Ed25519": 28,
-    "TenantGuc": 3,
+    "TenantGuc": 4,
     "EventEnvelope": 6,
+    "AxlicV11": 8,
     "EnvelopeSequence": 1
   }
 }

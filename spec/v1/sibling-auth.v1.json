@@ -1,0 +1,49 @@
+{
+  "spec": "axioma.sibling-auth.v1",
+  "header": {
+    "canonical": "X-Axioma-Sibling-Token",
+    "transition_aliases": [
+      "X-Sibling-Token"
+    ],
+    "conflict_rule": "Reject with 401 when canonical and transition alias headers are both present with differing values"
+  },
+  "jws": {
+    "format": "compact",
+    "alg": "EdDSA",
+    "crv": "Ed25519",
+    "typ": "axioma.sibling+jwt",
+    "required_header_fields": [
+      "alg",
+      "crv",
+      "kid",
+      "typ"
+    ]
+  },
+  "limits": {
+    "max_token_ttl_sec": 45,
+    "clock_skew_sec": 5,
+    "jti_retention_sec": 60
+  },
+  "actor_kinds": [
+    "human",
+    "ai",
+    "service"
+  ],
+  "required_claims": [
+    "iss",
+    "aud",
+    "jti",
+    "iat",
+    "exp",
+    "account_id",
+    "company_id",
+    "subject_id",
+    "active_role_id",
+    "sibling_policy_epoch",
+    "actor_kind"
+  ],
+  "epoch_precondition_claims": [
+    "target_policy_epoch",
+    "target_epoch_min"
+  ]
+}

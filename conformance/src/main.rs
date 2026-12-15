@@ -2,15 +2,17 @@
 
 use anyhow::{Context, Result, bail, ensure};
 use axioma_core::{
-    CurrencyCode, PrefixedUlid, WireMoney, canonicalize_jcs_value, div_rounded, jcs_sha256_hex,
-    scan_json_strict,
+    CurrencyCode, PrefixedUlid, WireMoney, canonicalize_jcs_bytes, canonicalize_jcs_value,
+    div_rounded, jcs_sha256_hex, scan_json_strict,
 };
 use axioma_licensing::{
     EnvelopeSeqOutcome as Outcome, decode_ed25519_verifying_key_b64, evaluate_envelope_seq,
 };
+use axioma_paritone_migrate::validate_prefixes;
 use base64::{Engine, engine::general_purpose::STANDARD};
 use serde::Deserialize;
 use serde_json::{Value as Json, json};
+use std::collections::BTreeSet;
 use std::io::{BufRead, BufReader, Write};
 use std::path::Path;
 use std::process::{Command, Stdio};
@@ -136,11 +138,201 @@ fn round(v: &Json) -> Option<Json> {
     Some(json!(result))
 }
 
+fn problem_json(root: &Path, code: &str) -> Result<Json> {
+    Ok(json!({
+        "status": read(&root.join("spec/v1/errors.json"))?[code],
+        "error_code": code,
+        "type": format!("urn:paritone:problem:{code}"),
+        "title": code.replace('_', " "),
+    }))
+}
+
+fn is_valid_product_code(code: &str) -> bool {
+    let bytes = code.as_bytes();
+    (2..=32).contains(&bytes.len())
+        && bytes[0].is_ascii_lowercase()
+        && bytes[1..]
+            .iter()
+            .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || *b == b'_' || *b == b'-')
+}
+
+fn verify_axlic_v11(root: &Path, v: &Json) -> Result<std::result::Result<Json, &'static str>> {
+    let Some(expected_product) = v.get("expectedProductCode").and_then(Json::as_str) else {
+        return Ok(Err("INVALID_AXLIC"));
+    };
+    if !is_valid_product_code(expected_product) {
+        return Ok(Err("INVALID_AXLIC"));
+    }
+    let Some(envelope) = v.get("envelope") else {
+        return Ok(Err("INVALID_AXLIC"));
+    };
+    let Some(trusted_keys) = v.get("trustedKeys").and_then(Json::as_object) else {
+        return Ok(Err("INVALID_AXLIC"));
+    };
+
+    let validator = jsonschema::options()
+        .should_validate_formats(true)
+        .build(&read(&root.join("schemas/axlic.v1.1.schema.json"))?)?;
+    if !validator.is_valid(envelope) {
+        return Ok(Err("INVALID_AXLIC"));
+    }
+
+    let key_id = envelope["keyId"].as_str().context("keyId")?;
+    let sig_b64 = envelope["signatureEd25519"]
+        .as_str()
+        .context("signatureEd25519")?;
+    let payload = &envelope["payload"];
+
+    let Some(key_b64) = trusted_keys.get(key_id).and_then(Json::as_str) else {
+        return Ok(Err("INVALID_SIGNATURE"));
+    };
+    let Ok(verifying_key) = decode_ed25519_verifying_key_b64(key_b64) else {
+        return Ok(Err("INVALID_SIGNATURE"));
+    };
+    let Ok(sig_bytes) = STANDARD.decode(sig_b64) else {
+        return Ok(Err("INVALID_SIGNATURE"));
+    };
+    let Ok(signature) = ed25519_dalek::Signature::from_slice(&sig_bytes) else {
+        return Ok(Err("INVALID_SIGNATURE"));
+    };
+    let payload_jcs = canonicalize_jcs_bytes(payload)?;
+    if verifying_key
+        .verify_strict(&payload_jcs, &signature)
+        .is_err()
+    {
+        return Ok(Err("INVALID_SIGNATURE"));
+    }
+
+    let product_code = payload["productCode"].as_str().context("productCode")?;
+    if product_code != expected_product {
+        return Ok(Err("PRODUCT_MISMATCH"));
+    }
+
+    Ok(Ok(json!({
+        "envelopeSeq": payload["envelopeSeq"],
+        "keyId": key_id,
+        "payloadSha256": jcs_sha256_hex(payload)?,
+        "productCode": product_code,
+    })))
+}
+
+fn validate_identifier_registry(registry: &Json) -> Result<()> {
+    let obj = registry
+        .as_object()
+        .context("identifier-registry.v1.json must be a JSON object")?;
+    ensure!(
+        !obj.is_empty(),
+        "identifier-registry.v1.json must not be empty"
+    );
+
+    let mut prefixes = Vec::with_capacity(obj.len());
+    let mut seen_lower = BTreeSet::new();
+    let mut seen_domains = BTreeSet::new();
+
+    for (prefix, domain_val) in obj {
+        let Some(stem) = prefix.strip_suffix('_') else {
+            bail!("INVALID_PREFIX: '{prefix}' must end with '_'");
+        };
+        let valid_stem = stem == "op"
+            || ((3..=4).contains(&stem.len()) && stem.bytes().all(|b| b.is_ascii_lowercase()));
+        ensure!(
+            valid_stem,
+            "INVALID_PREFIX: '{prefix}' must be 3-4 lowercase ASCII letters + '_' (or 'op_')"
+        );
+        ensure!(
+            seen_lower.insert(prefix.to_ascii_lowercase()),
+            "PREFIX_COLLISION: duplicate prefix '{prefix}'"
+        );
+        let domain = domain_val
+            .as_str()
+            .map(str::trim)
+            .filter(|d| !d.is_empty())
+            .with_context(|| format!("invalid domain label for prefix '{prefix}'"))?;
+        ensure!(
+            seen_domains.insert(domain.to_string()),
+            "PREFIX_COLLISION: duplicate domain label '{domain}' for '{prefix}'"
+        );
+        prefixes.push(prefix.clone());
+    }
+
+    validate_prefixes(&prefixes, &[])?;
+    Ok(())
+}
+
+fn validate_tenant_guc_spec(guc: &Json) -> Result<()> {
+    let obj = guc
+        .as_object()
+        .context("tenant-guc.v1.json must be a JSON object")?;
+    for required_profile in ["axioma", "billium", "airesto"] {
+        ensure!(
+            obj.contains_key(required_profile),
+            "tenant-guc.v1.json missing product GUC profile '{required_profile}'"
+        );
+    }
+    for (profile, vars_val) in obj {
+        ensure!(
+            !profile.is_empty()
+                && profile
+                    .bytes()
+                    .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || b == b'_'),
+            "invalid tenant-guc profile '{profile}'"
+        );
+        let vars = vars_val
+            .as_array()
+            .with_context(|| format!("tenant-guc profile '{profile}' must be an array"))?;
+        ensure!(
+            !vars.is_empty(),
+            "tenant-guc profile '{profile}' must not be empty"
+        );
+        let prefix = format!("{profile}.");
+        let mut seen = BTreeSet::new();
+        for item in vars {
+            let s = item
+                .as_str()
+                .with_context(|| format!("non-string GUC in '{profile}'"))?;
+            ensure!(
+                s.starts_with(&prefix) && s.len() > prefix.len(),
+                "GUC '{s}' in profile '{profile}' must start with '{prefix}'"
+            );
+            ensure!(
+                seen.insert(s.to_string()),
+                "duplicate GUC '{s}' in profile '{profile}'"
+            );
+        }
+    }
+    Ok(())
+}
+
+fn validate_sibling_auth_spec(sibling: &Json) -> Result<()> {
+    ensure!(
+        sibling["spec"].as_str() == Some("axioma.sibling-auth.v1"),
+        "sibling-auth.v1.json missing spec marker"
+    );
+    ensure!(
+        sibling["header"]["canonical"].as_str() == Some("X-Axioma-Sibling-Token"),
+        "sibling-auth.v1.json canonical header must be X-Axioma-Sibling-Token"
+    );
+    let aliases = sibling["header"]["transition_aliases"]
+        .as_array()
+        .context("sibling-auth.v1.json header.transition_aliases must be an array")?;
+    ensure!(
+        aliases
+            .iter()
+            .any(|a| a.as_str() == Some("X-Sibling-Token")),
+        "sibling-auth.v1.json must document transition alias X-Sibling-Token"
+    );
+    Ok(())
+}
+
 fn adapt(root: &Path, kind: &str, v: &Json) -> Result<Json> {
     let s = v.as_str().unwrap_or_default();
     let iso = || read(&root.join("spec/v1/iso4217-active.json"));
     let (result, code) = match kind {
         "EnvelopeSequence" => return sequence(v),
+        "AxlicV11" => match verify_axlic_v11(root, v)? {
+            Ok(summary) => return Ok(summary),
+            Err(err_code) => return problem_json(root, err_code),
+        },
         "WireMoney" => {
             let currencies = iso()?;
             let money = WireMoney::deserialize(v)
@@ -191,10 +383,7 @@ fn adapt(root: &Path, kind: &str, v: &Json) -> Result<Json> {
     if let Some(result) = result {
         return Ok(result);
     }
-    Ok(
-        json!({"status":read(&root.join("spec/v1/errors.json"))?[code],"error_code":code,
-        "type":format!("urn:paritone:problem:{code}"),"title":code.replace('_'," ")}),
-    )
+    problem_json(root, code)
 }
 
 fn run_offline(root: &Path) -> Result<()> {
@@ -206,6 +395,15 @@ fn run_offline(root: &Path) -> Result<()> {
     jsonschema::validator_for(&read(
         &root.join("schemas/migrations.manifest.v1.schema.json"),
     )?)?;
+    jsonschema::options()
+        .should_validate_formats(true)
+        .build(&read(&root.join("schemas/axlic.v1.1.schema.json"))?)?;
+    jsonschema::options()
+        .should_validate_formats(true)
+        .build(&read(&root.join("spec/v1/entitlement-snapshot.v1.json"))?)?;
+    validate_identifier_registry(&read(&root.join("spec/v1/identifier-registry.v1.json"))?)?;
+    validate_tenant_guc_spec(&read(&root.join("spec/v1/tenant-guc.v1.json"))?)?;
+    validate_sibling_auth_spec(&read(&root.join("spec/v1/sibling-auth.v1.json"))?)?;
     for required in [
         "WireMoney",
         "PrefixedUlid",
@@ -215,6 +413,7 @@ fn run_offline(root: &Path) -> Result<()> {
         "Ed25519",
         "TenantGuc",
         "EventEnvelope",
+        "AxlicV11",
         "EnvelopeSequence",
     ] {
         ensure!(
@@ -486,5 +685,53 @@ mod tests {
             pg19::extract_restricted_roles(&sql).unwrap(),
             vec!["billium_app".to_string()]
         );
+    }
+
+    #[test]
+    fn validates_identifier_registry_and_rejects_collisions() {
+        let root = pg19::resolve_paritone_root().unwrap();
+        let registry = read(&root.join("spec/v1/identifier-registry.v1.json")).unwrap();
+        validate_identifier_registry(&registry).unwrap();
+
+        for required in [
+            "ses_", "brd_", "ven_", "slr_", "mnu_", "rcp_", "req_", "rord_", "rln_", "prtn_",
+            "rsv_", "bsh_", "gac_", "tbl_", "vst_", "bkg_", "ktk_", "lot_", "pob_", "pat_", "pop_",
+            "fjb_", "shf_", "wrk_", "dev_", "win_", "hld_", "dsp_", "mem_", "cpn_", "pts_", "acg_",
+        ] {
+            assert!(
+                registry.get(required).and_then(Json::as_str).is_some(),
+                "missing registered prefix {required}"
+            );
+        }
+
+        // Prefix collision (reserved prefix / duplicate domain / invalid length)
+        let reserved = json!({"pg_x_": "Bad"});
+        assert!(validate_identifier_registry(&reserved).is_err());
+
+        let dup_domain = json!({"ses_": "Session", "ven_": "Session"});
+        assert!(
+            validate_identifier_registry(&dup_domain)
+                .unwrap_err()
+                .to_string()
+                .contains("PREFIX_COLLISION")
+        );
+
+        let too_short = json!({"ab_": "Short"});
+        assert!(
+            validate_identifier_registry(&too_short)
+                .unwrap_err()
+                .to_string()
+                .contains("INVALID_PREFIX")
+        );
+
+        let guc = read(&root.join("spec/v1/tenant-guc.v1.json")).unwrap();
+        validate_tenant_guc_spec(&guc).unwrap();
+        assert_eq!(
+            guc["airesto"],
+            json!(["airesto.venue_id", "airesto.seller_id"])
+        );
+
+        let sibling = read(&root.join("spec/v1/sibling-auth.v1.json")).unwrap();
+        validate_sibling_auth_spec(&sibling).unwrap();
     }
 }

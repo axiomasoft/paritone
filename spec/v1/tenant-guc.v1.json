@@ -1,4 +1,5 @@
 {
   "axioma":["axioma.tenant_id","axioma.org_id","axioma.actor_id","axioma.active_persona","axioma.visible_direction_ids","axioma.read_sensitive","axioma.sandbox","axioma.placement_epoch","axioma.authz_valid_until","axioma.module_epochs"],
-  "billium":["billium.tenant_id","billium.installation_ref","billium.seller_ref","billium.environment","billium.observation_scope","billium.intent_owner_namespace"]
+  "billium":["billium.tenant_id","billium.installation_ref","billium.seller_ref","billium.environment","billium.observation_scope","billium.intent_owner_namespace"],
+  "airesto":["airesto.venue_id","airesto.seller_id"]
 }
