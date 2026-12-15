@@ -11,7 +11,7 @@
     "Ed25519": 28,
     "TenantGuc": 4,
     "EventEnvelope": 6,
-    "AxlicV11": 8,
+    "AxlicV11": 33,
     "EnvelopeSequence": 1
   }
 }

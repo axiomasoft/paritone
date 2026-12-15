@@ -40,11 +40,10 @@ while (($line = fgets(STDIN)) !== false) {
             'EventEnvelope' => Wire::event($v) ?: throw new DomainException('INVALID_EVENT'),
             'Ed25519' => Ed25519::verify(...array_map(sodium_hex2bin(...), $v)) ?: throw new DomainException('INVALID_SIGNATURE'),
             'AxlicV11' => (static function (array $v): array {
-                if (!is_array($v['envelope'] ?? null) || !is_array($v['trustedKeys'] ?? null) || !is_string($v['expectedProductCode'] ?? null)) {
+                if (!is_string($v['envelopeJson'] ?? null) || !is_array($v['trustedKeys'] ?? null) || !is_string($v['expectedProductCode'] ?? null)) {
                     throw new DomainException('INVALID_AXLIC');
                 }
-                $raw = json_encode($v['envelope'], JSON_THROW_ON_ERROR);
-                $res = Axlic::verify($raw, $v['trustedKeys'], $v['expectedProductCode']);
+                $res = Axlic::verify($v['envelopeJson'], $v['trustedKeys'], $v['expectedProductCode']);
                 return [
                     'envelopeSeq' => $res['envelopeSeq'],
                     'keyId' => $res['keyId'],

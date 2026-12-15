@@ -11,14 +11,17 @@
   "vnd_":"Vendor", "lst_":"Listing", "rel_":"Release", "dlv_":"Delivery", "evt_":"Event",
   "ses_":"Session",
   "brd_":"aiResto Brand", "ven_":"aiResto Venue", "slr_":"aiResto Seller",
-  "mnu_":"aiResto Menu", "rcp_":"aiResto Recipe", "req_":"aiResto Requisition",
-  "rord_":"aiResto Restaurant Order", "rln_":"aiResto Order Line", "prtn_":"aiResto Partition",
-  "rsv_":"aiResto Reservation", "bsh_":"aiResto Baking Sheet", "gac_":"aiResto Guest Account",
+  "mnu_":"aiResto Menu", "rcp_":"aiResto Recipe", "req_":"aiResto OrderRequest",
+  "rord_":"aiResto Restaurant Order", "rln_":"aiResto Order Line", "prtn_":"aiResto OrderPortion",
+  "rsv_":"aiResto Reservation", "bsh_":"aiResto BillShare", "gac_":"aiResto Guest Account",
+  "ggr_":"aiResto GuestAccessGrant", "wpr_":"aiResto WorkplaceProfile",
   "tbl_":"aiResto Table", "vst_":"aiResto Visit", "bkg_":"aiResto Booking",
   "ktk_":"aiResto Kitchen Ticket", "lot_":"aiResto Inventory Lot", "pob_":"aiResto Payout Batch",
   "pat_":"aiResto Payment Attempt", "pop_":"aiResto Payout", "fjb_":"aiResto Fiscal Job",
-  "shf_":"aiResto Shift", "wrk_":"aiResto Worker", "dev_":"aiResto Device",
+  "pyo_":"aiResto PaymentObligation", "pyp_":"aiResto PaymentOperation", "dis_":"aiResto Bank Dispute",
+  "bday_":"aiResto BusinessDay", "fshf_":"aiResto FiscalShift", "drws_":"aiResto DrawerSession",
+  "shf_":"aiResto ShiftCloseSnapshot", "wrk_":"aiResto Worker", "dev_":"aiResto Device",
   "win_":"aiResto Window", "hld_":"aiResto Hold", "dsp_":"aiResto Dispatch",
   "mem_":"aiResto Member", "cpn_":"aiResto Coupon", "pts_":"aiResto Loyalty Points",
-  "acg_":"aiResto Access Group"
+  "acg_":"aiResto Access Group", "abr_":"aiResto AccountingBridgeRecord"
 }

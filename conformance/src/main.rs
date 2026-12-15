@@ -2,11 +2,12 @@
 
 use anyhow::{Context, Result, bail, ensure};
 use axioma_core::{
-    CurrencyCode, PrefixedUlid, WireMoney, canonicalize_jcs_bytes, canonicalize_jcs_value,
-    div_rounded, jcs_sha256_hex, scan_json_strict,
+    CurrencyCode, PrefixedUlid, WireMoney, canonicalize_jcs_value, div_rounded, jcs_sha256_hex,
+    scan_json_strict,
 };
 use axioma_licensing::{
-    EnvelopeSeqOutcome as Outcome, decode_ed25519_verifying_key_b64, evaluate_envelope_seq,
+    EnvelopeSeqOutcome as Outcome, TrustedKeyRing, decode_ed25519_verifying_key_b64,
+    evaluate_envelope_seq, parse_and_verify_axlic_for_product,
 };
 use axioma_paritone_migrate::validate_prefixes;
 use base64::{Engine, engine::general_purpose::STANDARD};
@@ -147,73 +148,59 @@ fn problem_json(root: &Path, code: &str) -> Result<Json> {
     }))
 }
 
-fn is_valid_product_code(code: &str) -> bool {
-    let bytes = code.as_bytes();
-    (2..=32).contains(&bytes.len())
-        && bytes[0].is_ascii_lowercase()
-        && bytes[1..]
-            .iter()
-            .all(|b| b.is_ascii_lowercase() || b.is_ascii_digit() || *b == b'_' || *b == b'-')
-}
-
-fn verify_axlic_v11(root: &Path, v: &Json) -> Result<std::result::Result<Json, &'static str>> {
-    let Some(expected_product) = v.get("expectedProductCode").and_then(Json::as_str) else {
-        return Ok(Err("INVALID_AXLIC"));
+fn verify_axlic_v11(root: &Path, v: &Json, schema: &jsonschema::Validator) -> Result<Json> {
+    static PRODUCT: std::sync::LazyLock<regex::Regex> = std::sync::LazyLock::new(|| {
+        regex::Regex::new("^[a-z][a-z0-9_-]{1,31}$").expect("product code pattern")
+    });
+    let (Some(raw), Some(product), Some(keys)) = (
+        v["envelopeJson"].as_str(),
+        v["expectedProductCode"]
+            .as_str()
+            .filter(|s| PRODUCT.is_match(s)),
+        v["trustedKeys"].as_object(),
+    ) else {
+        return problem_json(root, "INVALID_AXLIC");
     };
-    if !is_valid_product_code(expected_product) {
-        return Ok(Err("INVALID_AXLIC"));
+    let mut ring = TrustedKeyRing::empty();
+    for (id, value) in keys {
+        if let Some(raw_key) = value.as_str()
+            && let Ok(key) = decode_ed25519_verifying_key_b64(raw_key)
+        {
+            ring.insert(id, key);
+        }
     }
-    let Some(envelope) = v.get("envelope") else {
-        return Ok(Err("INVALID_AXLIC"));
-    };
-    let Some(trusted_keys) = v.get("trustedKeys").and_then(Json::as_object) else {
-        return Ok(Err("INVALID_AXLIC"));
-    };
-
-    let validator = jsonschema::options()
-        .should_validate_formats(true)
-        .build(&read(&root.join("schemas/axlic.v1.1.schema.json"))?)?;
-    if !validator.is_valid(envelope) {
-        return Ok(Err("INVALID_AXLIC"));
+    // The SDK also supports legacy envelopes. Supply Paritone's strict v1.1 profile.
+    match parse_and_verify_axlic_for_product(raw, &ring, Some(schema), product) {
+        Ok(verified) => Ok(json!({
+            "envelopeSeq": verified.envelope.payload.envelope_seq,
+            "keyId": verified.envelope.key_id,
+            "payloadSha256": verified.payload_sha256_hex,
+            "productCode": verified.envelope.payload.product_code,
+        })),
+        Err(err) => {
+            const TAMPER: &str = "axioma.license.clock_rollback_detected";
+            let reason = err.violations.first().map(|v| v.code.as_str());
+            let code = match (err.status, err.code.as_str(), reason) {
+                (403, "axioma.license.product_mismatch", Some("PRODUCT_MISMATCH")) => {
+                    "PRODUCT_MISMATCH"
+                }
+                (403, TAMPER, Some("INVALID_SIGNATURE")) => "INVALID_SIGNATURE",
+                (403, TAMPER, Some("TAMPER_FAIL_CLOSED")) => "INVALID_AXLIC",
+                (400, "axioma.validation.invalid_payload", None)
+                | (422, "axioma.validation.unsafe_integer", None) => {
+                    if scan_json_strict(raw.as_bytes()).is_err()
+                        || serde_json::from_str::<Json>(raw).is_err()
+                    {
+                        "INVALID_JSON"
+                    } else {
+                        "INVALID_AXLIC"
+                    }
+                }
+                _ => return Err(err.into()),
+            };
+            problem_json(root, code)
+        }
     }
-
-    let key_id = envelope["keyId"].as_str().context("keyId")?;
-    let sig_b64 = envelope["signatureEd25519"]
-        .as_str()
-        .context("signatureEd25519")?;
-    let payload = &envelope["payload"];
-
-    let Some(key_b64) = trusted_keys.get(key_id).and_then(Json::as_str) else {
-        return Ok(Err("INVALID_SIGNATURE"));
-    };
-    let Ok(verifying_key) = decode_ed25519_verifying_key_b64(key_b64) else {
-        return Ok(Err("INVALID_SIGNATURE"));
-    };
-    let Ok(sig_bytes) = STANDARD.decode(sig_b64) else {
-        return Ok(Err("INVALID_SIGNATURE"));
-    };
-    let Ok(signature) = ed25519_dalek::Signature::from_slice(&sig_bytes) else {
-        return Ok(Err("INVALID_SIGNATURE"));
-    };
-    let payload_jcs = canonicalize_jcs_bytes(payload)?;
-    if verifying_key
-        .verify_strict(&payload_jcs, &signature)
-        .is_err()
-    {
-        return Ok(Err("INVALID_SIGNATURE"));
-    }
-
-    let product_code = payload["productCode"].as_str().context("productCode")?;
-    if product_code != expected_product {
-        return Ok(Err("PRODUCT_MISMATCH"));
-    }
-
-    Ok(Ok(json!({
-        "envelopeSeq": payload["envelopeSeq"],
-        "keyId": key_id,
-        "payloadSha256": jcs_sha256_hex(payload)?,
-        "productCode": product_code,
-    })))
 }
 
 fn validate_identifier_registry(registry: &Json) -> Result<()> {
@@ -324,15 +311,12 @@ fn validate_sibling_auth_spec(sibling: &Json) -> Result<()> {
     Ok(())
 }
 
-fn adapt(root: &Path, kind: &str, v: &Json) -> Result<Json> {
+fn adapt(root: &Path, kind: &str, v: &Json, axlic: &jsonschema::Validator) -> Result<Json> {
     let s = v.as_str().unwrap_or_default();
     let iso = || read(&root.join("spec/v1/iso4217-active.json"));
     let (result, code) = match kind {
         "EnvelopeSequence" => return sequence(v),
-        "AxlicV11" => match verify_axlic_v11(root, v)? {
-            Ok(summary) => return Ok(summary),
-            Err(err_code) => return problem_json(root, err_code),
-        },
+        "AxlicV11" => return verify_axlic_v11(root, v, axlic),
         "WireMoney" => {
             let currencies = iso()?;
             let money = WireMoney::deserialize(v)
@@ -395,7 +379,7 @@ fn run_offline(root: &Path) -> Result<()> {
     jsonschema::validator_for(&read(
         &root.join("schemas/migrations.manifest.v1.schema.json"),
     )?)?;
-    jsonschema::options()
+    let axlic = jsonschema::options()
         .should_validate_formats(true)
         .build(&read(&root.join("schemas/axlic.v1.1.schema.json"))?)?;
     jsonschema::options()
@@ -460,7 +444,7 @@ fn run_offline(root: &Path) -> Result<()> {
             let request = serde_json_canonicalizer::to_string(&(kind, &input))?;
             writeln!(writer, "{request}")?;
             let response = lines.next().context("PHP stopped")??;
-            let rust = adapt(root, kind, &input)?;
+            let rust = adapt(root, kind, &input, &axlic)?;
             let digest = jcs_sha256_hex(&golden)?;
             ensure!(
                 response == canonicalize_jcs_value(&golden)?
@@ -694,14 +678,28 @@ mod tests {
         validate_identifier_registry(&registry).unwrap();
 
         for required in [
-            "ses_", "brd_", "ven_", "slr_", "mnu_", "rcp_", "req_", "rord_", "rln_", "prtn_",
-            "rsv_", "bsh_", "gac_", "tbl_", "vst_", "bkg_", "ktk_", "lot_", "pob_", "pat_", "pop_",
-            "fjb_", "shf_", "wrk_", "dev_", "win_", "hld_", "dsp_", "mem_", "cpn_", "pts_", "acg_",
+            "ses_", "brd_", "ven_", "slr_", "mnu_", "rcp_", "rord_", "rln_", "rsv_", "tbl_",
+            "vst_", "bkg_", "ktk_", "lot_", "pat_", "fjb_", "dev_", "win_", "hld_", "dsp_", "mem_",
+            "cpn_", "pts_",
         ] {
             assert!(
-                registry.get(required).and_then(Json::as_str).is_some(),
+                registry[required].is_string(),
                 "missing registered prefix {required}"
             );
+        }
+
+        let expected = json!({
+            "gac_": "aiResto Guest Account", "ggr_": "aiResto GuestAccessGrant",
+            "wrk_": "aiResto Worker", "wpr_": "aiResto WorkplaceProfile",
+            "acg_": "aiResto Access Group", "abr_": "aiResto AccountingBridgeRecord",
+            "req_": "aiResto OrderRequest", "prtn_": "aiResto OrderPortion", "bsh_": "aiResto BillShare",
+            "bday_": "aiResto BusinessDay", "fshf_": "aiResto FiscalShift", "drws_": "aiResto DrawerSession",
+            "shf_": "aiResto ShiftCloseSnapshot", "dis_": "aiResto Bank Dispute",
+            "pyo_": "aiResto PaymentObligation", "pyp_": "aiResto PaymentOperation",
+            "pob_": "aiResto Payout Batch", "pop_": "aiResto Payout",
+        });
+        for (prefix, domain) in expected.as_object().unwrap() {
+            assert_eq!(&registry[prefix], domain, "{prefix}");
         }
 
         // Prefix collision (reserved prefix / duplicate domain / invalid length)

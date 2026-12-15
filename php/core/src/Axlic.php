@@ -20,6 +20,8 @@ final class Axlic
         'corp_holding',
         'partner_b2b2c',
         'onprem_enterprise',
+        'venue_fleet',
+        'kiosk_pos',
     ];
     private const LEASE_MODES = [
         'perpetual',
@@ -142,7 +144,7 @@ final class Axlic
 
         $pObj = $envObj->payload;
         $p = $env['payload'];
-        self::requireExactKeys($p, [
+        self::requireAllowedKeys($p, [
             'schema',
             'productCode',
             'envelopeId',
@@ -152,13 +154,14 @@ final class Axlic
             'planeAInstance',
             'planeBRegcontent',
             'planeCTariffler',
-        ]);
+        ], ['edition']);
 
         if (($p['schema'] ?? null) !== 'axioma.entitlement.envelope.v1.1'
             || !self::matches($p['productCode'] ?? null, '^[a-z][a-z0-9_-]{1,31}$')
-            || !self::matches($p['envelopeId'] ?? null, '^([a-z]{2,4}_)?[0-7][0-9A-HJKMNP-TV-Z]{25}$')
+            || (isset($p['edition']) && !self::matches($p['edition'], '^[a-z0-9][a-z0-9_-]{0,63}$'))
+            || !self::matches($p['envelopeId'] ?? null, '^[a-z]{2,4}_[0-7][0-9A-HJKMNP-TV-Z]{25}$')
             || !self::isIntInRange($p['envelopeSeq'] ?? null, 1, self::MAX_SAFE_INT)
-            || !self::matches($p['accountId'] ?? null, '^([a-z]{2,4}_)?[0-7][0-9A-HJKMNP-TV-Z]{25}$')
+            || !self::matches($p['accountId'] ?? null, '^ten_[0-7][0-9A-HJKMNP-TV-Z]{25}$')
             || !self::isUtcTimestamp($p['issuedAt'] ?? null)
             || !($pObj->planeAInstance ?? null) instanceof stdClass
             || !is_array($p['planeAInstance'] ?? null)
@@ -190,19 +193,19 @@ final class Axlic
                 'monotonicClockAnchorEpochSec',
                 'hwBinding',
             ],
-            ['paidThroughPeriod']
+            ['paidThroughPeriod', 'onlineLeaseUntil', 'activationHoldUntil', 'rebindLineageParent', 'hubIdentityPubKey']
         );
 
         $contour = $a['contour'] ?? null;
-        $instanceId = $a['instanceId'] ?? null;
-        $expiresAt = $a['expiresAt'] ?? null;
+        $instancePattern = '^inst_[0-7][0-9A-HJKMNP-TV-Z]{25}$';
         $hwBinding = $a['hwBinding'] ?? null;
         $hwBindingObj = $aObj->hwBinding ?? null;
 
         if (!is_string($contour) || !in_array($contour, self::CONTOURS, true)
-            || ($instanceId !== null && !self::matches($instanceId, '^inst_[0-7][0-9A-HJKMNP-TV-Z]{25}$'))
+            || !self::matches($a['instanceId'], $instancePattern)
+            || (isset($a['rebindLineageParent']) && !self::matches($a['rebindLineageParent'], $instancePattern))
+            || (isset($a['hubIdentityPubKey']) && !self::matches($a['hubIdentityPubKey'], '^[A-Za-z0-9+\/]{42}[AEIMQUYcgkosw048]=$'))
             || !is_string($a['leaseMode'] ?? null) || !in_array($a['leaseMode'], self::LEASE_MODES, true)
-            || ($expiresAt !== null && !self::isUtcTimestamp($expiresAt))
             || (array_key_exists('paidThroughPeriod', $a) && $a['paidThroughPeriod'] !== null
                 && !self::matches($a['paidThroughPeriod'], '^[0-9]{4}-(0[1-9]|1[0-2])$'))
             || !self::isIntInRange($a['graceDays'] ?? null, 14, 30)
@@ -212,15 +215,17 @@ final class Axlic
             throw new DomainException('INVALID_AXLIC');
         }
 
-        if ($hwBinding !== null) {
-            if (!$hwBindingObj instanceof stdClass || !is_array($hwBinding)) {
+        foreach (['expiresAt', 'onlineLeaseUntil', 'activationHoldUntil'] as $date) {
+            if (isset($a[$date]) && !self::isUtcTimestamp($a[$date])) {
+                throw new DomainException('INVALID_AXLIC');
+            }
+        }
+
+        if ($hwBinding !== null || in_array($contour, self::HW_REQUIRED_CONTOURS, true)) {
+            if (!$hwBindingObj instanceof stdClass || !is_array($hwBinding) || !is_array($hwBindingObj->traitDigests ?? null)) {
                 throw new DomainException('INVALID_AXLIC');
             }
             self::validateHwBinding($hwBinding);
-        }
-
-        if (in_array($contour, self::HW_REQUIRED_CONTOURS, true) && (!is_string($instanceId) || !is_array($hwBinding))) {
-            throw new DomainException('INVALID_AXLIC');
         }
     }
 
@@ -242,21 +247,23 @@ final class Axlic
                 throw new DomainException('INVALID_AXLIC');
             }
             /** @var string $item */
-            if (isset($seen[$item])) {
+            $trait = explode(':', $item, 2)[0];
+            if (isset($seen[$trait])) {
                 throw new DomainException('INVALID_AXLIC');
             }
-            $seen[$item] = true;
+            $seen[$trait] = true;
         }
     }
 
     /** @param array<mixed> $b */
     private static function validatePlaneB(stdClass $bObj, array $b): void
     {
+        $channel = array_key_exists('deliveryChannel', $b) ? 'deliveryChannel' : 'tksSubmissionProvider';
         self::requireExactKeys($b, [
             'channels',
             'updatesUntil',
             'lawWatchDeltasEnabled',
-            'deliveryChannel',
+            $channel,
             'tksSubmissionOrgsQuota',
             'stalePackReadWriteAllowed',
         ]);
@@ -264,7 +271,7 @@ final class Axlic
         if (!is_array($bObj->channels ?? null) || !is_array($channels) || !array_is_list($channels)
             || !self::isUtcTimestamp($b['updatesUntil'] ?? null)
             || !is_bool($b['lawWatchDeltasEnabled'] ?? null)
-            || !self::matches($b['deliveryChannel'] ?? null, '^[a-z0-9][a-z0-9_-]{1,63}$')
+            || !self::matches($b[$channel] ?? null, '^[a-z0-9][a-z0-9_-]{1,63}$')
             || !self::isIntInRange($b['tksSubmissionOrgsQuota'] ?? null, 0, 100000)
             || !is_bool($b['stalePackReadWriteAllowed'] ?? null)
         ) {
@@ -296,12 +303,13 @@ final class Axlic
                 'airgapLocalAiEd25519Pub',
                 'quotas',
             ],
-            ['slotPaidThrough']
+            ['slotPaidThrough', 'scopeKey', 'scopeAttrs']
         );
 
         $slots = $c['activeSlots'] ?? null;
         $aiPub = $c['airgapLocalAiEd25519Pub'] ?? null;
-        if (!self::matches($c['assignmentRevisionId'] ?? null, '^(trf_rev_[0-9A-HJKMNP-TV-Z]{26}|[a-z]{2,4}_[0-7][0-9A-HJKMNP-TV-Z]{25})$')
+        if (!self::matches($c['assignmentRevisionId'] ?? null, '^(trf_rev_|[a-z]{2,4}_)[0-7][0-9A-HJKMNP-TV-Z]{25}$')
+            || (isset($c['scopeKey']) && !self::matches($c['scopeKey'], '^[a-z0-9][A-Za-z0-9_.:-]{0,127}$'))
             || !self::isIntInRange($c['tarifflerPolicyEpoch'] ?? null, 0, self::MAX_SAFE_INT)
             || !is_string($c['fundingMode'] ?? null) || !in_array($c['fundingMode'], self::FUNDING_MODES, true)
             || !is_array($cObj->activeSlots ?? null) || !is_array($slots) || !array_is_list($slots) || $slots === []
@@ -337,38 +345,58 @@ final class Axlic
             }
         }
 
+        if (isset($c['scopeAttrs'])) {
+            $attrs = $c['scopeAttrs'];
+            if (!($cObj->scopeAttrs ?? null) instanceof stdClass || !is_array($attrs) || count($attrs) > 32) {
+                throw new DomainException('INVALID_AXLIC');
+            }
+            foreach ($attrs as $value) {
+                if (!is_string($value) || mb_strlen($value, 'UTF-8') > 256) {
+                    throw new DomainException('INVALID_AXLIC');
+                }
+            }
+        }
         self::validateQuotas($cObj->quotas, $c['quotas']);
     }
 
     /** @param array<mixed> $q */
     private static function validateQuotas(stdClass $qObj, array $q): void
     {
-        self::requireAllowedKeys(
-            $q,
-            ['maxActiveOrgs', 'maxConcurrentSeats', 'maxStorageBytes', 'monthlyAiCreditsMinor'],
-            ['productLimits']
-        );
+        $counts = ['maxActiveOrgs', 'maxConcurrentSeats', 'maxActiveVenues'];
+        $extensions = ['extraQuotas', 'productLimits'];
+        self::requireAllowedKeys($q, ['maxStorageBytes', 'monthlyAiCreditsMinor'], [...$counts, ...$extensions]);
 
-        if (!self::isIntInRange($q['maxActiveOrgs'] ?? null, 1, 100000)
-            || !self::isIntInRange($q['maxConcurrentSeats'] ?? null, 1, 100000)
-            || !self::matches($q['maxStorageBytes'] ?? null, '^(0|[1-9][0-9]{0,18})$')
-            || !self::matches($q['monthlyAiCreditsMinor'] ?? null, '^(0|[1-9][0-9]{0,18})$')
-        ) {
+        if (!self::isDecimalLimit($q['maxStorageBytes']) || !self::isDecimalLimit($q['monthlyAiCreditsMinor'])) {
             throw new DomainException('INVALID_AXLIC');
         }
-
-        if (array_key_exists('productLimits', $q)) {
-            if (!($qObj->productLimits ?? null) instanceof stdClass || !is_array($q['productLimits'])) {
+        foreach ($counts as $field) {
+            if (isset($q[$field]) && !self::isIntInRange($q[$field], 0, 100000)) {
                 throw new DomainException('INVALID_AXLIC');
             }
-            foreach ($q['productLimits'] as $val) {
-                if (!self::isIntInRange($val, 0, self::MAX_SAFE_INT)
-                    && !self::matches($val, '^(0|[1-9][0-9]{0,18})$')
+        }
+
+        $maps = array_intersect_key($q, array_flip($extensions));
+        if (count($maps) > 1) {
+            throw new DomainException('INVALID_AXLIC');
+        }
+        foreach ($maps as $field => $limits) {
+            if (!($qObj->$field ?? null) instanceof stdClass || !is_array($limits)) {
+                throw new DomainException('INVALID_AXLIC');
+            }
+            foreach ($limits as $name => $val) {
+                if (!self::matches($name, '^[a-z][A-Za-z0-9_]{1,63}$')
+                    || ($val !== null && !self::isIntInRange($val, 0, self::MAX_SAFE_INT) && !self::isDecimalLimit($val))
                 ) {
                     throw new DomainException('INVALID_AXLIC');
                 }
             }
         }
+    }
+
+    private static function isDecimalLimit(mixed $value): bool
+    {
+        return is_string($value) && self::matches($value, '^(0|[1-9][0-9]{0,18})$')
+            && (strlen($value) < 19 || strcmp($value, '9223372036854775807') <= 0);
     }
 
     /**
