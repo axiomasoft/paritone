@@ -20,6 +20,8 @@ use std::process::{Command, Stdio};
 
 mod pg19;
 
+const DEFAULT_PG19_PACKAGES: &[&str] = &["tariffler", "billium-rust"];
+
 #[derive(Debug, PartialEq, Eq)]
 enum Mode {
     Offline,
@@ -71,7 +73,12 @@ fn parse_args<I: IntoIterator<Item = String>>(args: I) -> Result<Mode> {
     }
 
     if saw_pg19 {
-        ensure!(!packages.is_empty(), "{}", pg19::usage());
+        if !saw_packages_flag {
+            packages = DEFAULT_PG19_PACKAGES
+                .iter()
+                .map(|pkg| (*pkg).to_string())
+                .collect();
+        }
         Ok(Mode::Pg19 { packages })
     } else {
         ensure!(!saw_packages_flag, "{}", pg19::usage());
@@ -555,6 +562,12 @@ mod tests {
             Mode::Offline
         );
         assert_eq!(
+            parse_args(args(&["bin", "run", "--pg19"])).unwrap(),
+            Mode::Pg19 {
+                packages: vec!["tariffler".into(), "billium-rust".into()]
+            }
+        );
+        assert_eq!(
             parse_args(args(&["bin", "run", "--pg19", "--packages", "tariffler"])).unwrap(),
             Mode::Pg19 {
                 packages: vec!["tariffler".into()]
@@ -574,7 +587,6 @@ mod tests {
         );
         for bad in [
             vec!["bin", "bad"],
-            vec!["bin", "run", "--pg19"],
             vec!["bin", "run", "--packages", "tariffler"],
             vec!["bin", "run", "--pg19", "--packages"],
             vec!["bin", "run", "--pg19", "--packages", ""],

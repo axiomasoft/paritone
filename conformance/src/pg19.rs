@@ -11,7 +11,7 @@ use std::time::{Duration, SystemTime, UNIX_EPOCH};
 use url::Url;
 
 const USAGE: &str =
-    "usage: paritone-conformance run [--offline] | run --pg19 --packages <csv_list>";
+    "usage: paritone-conformance run [--offline] | run --pg19 [--packages <csv_list>]";
 
 pub struct ValidatedPackage {
     pub name: String,

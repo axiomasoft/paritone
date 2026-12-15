@@ -2,7 +2,7 @@
 set -euo pipefail
 
 usage() {
-  echo 'usage: paritone-conformance run [--offline] | run --pg19 --packages <csv_list>' >&2
+  echo 'usage: paritone-conformance run [--offline] | run --pg19 [--packages <csv_list>]' >&2
 }
 
 caller_pwd="$PWD"
@@ -61,7 +61,7 @@ while [[ $i -le $# ]]; do
   i=$((i + 1))
 done
 
-if [[ $saw_pg19 -eq 1 && -z $packages ]] || [[ $saw_pg19 -eq 0 && -n $packages ]]; then
+if [[ $saw_pg19 -eq 0 && -n $packages ]]; then
   usage
   exit 2
 fi
