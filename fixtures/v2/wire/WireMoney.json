@@ -1,0 +1,1973 @@
+[
+  [
+    "wm_RUB_0",
+    {
+      "minor": "0",
+      "currency": "RUB"
+    },
+    "{\"currency\":\"RUB\",\"minor\":\"0\"}"
+  ],
+  [
+    "wm_USD_0",
+    {
+      "minor": "0",
+      "currency": "USD"
+    },
+    "{\"currency\":\"USD\",\"minor\":\"0\"}"
+  ],
+  [
+    "wm_EUR_0",
+    {
+      "minor": "0",
+      "currency": "EUR"
+    },
+    "{\"currency\":\"EUR\",\"minor\":\"0\"}"
+  ],
+  [
+    "wm_JPY_0",
+    {
+      "minor": "0",
+      "currency": "JPY"
+    },
+    "{\"currency\":\"JPY\",\"minor\":\"0\"}"
+  ],
+  [
+    "wm_KWD_0",
+    {
+      "minor": "0",
+      "currency": "KWD"
+    },
+    "{\"currency\":\"KWD\",\"minor\":\"0\"}"
+  ],
+  [
+    "wm_GBP_0",
+    {
+      "minor": "0",
+      "currency": "GBP"
+    },
+    "{\"currency\":\"GBP\",\"minor\":\"0\"}"
+  ],
+  [
+    "wm_CHF_0",
+    {
+      "minor": "0",
+      "currency": "CHF"
+    },
+    "{\"currency\":\"CHF\",\"minor\":\"0\"}"
+  ],
+  [
+    "wm_CNY_0",
+    {
+      "minor": "0",
+      "currency": "CNY"
+    },
+    "{\"currency\":\"CNY\",\"minor\":\"0\"}"
+  ],
+  [
+    "wm_KZT_0",
+    {
+      "minor": "0",
+      "currency": "KZT"
+    },
+    "{\"currency\":\"KZT\",\"minor\":\"0\"}"
+  ],
+  [
+    "wm_AED_0",
+    {
+      "minor": "0",
+      "currency": "AED"
+    },
+    "{\"currency\":\"AED\",\"minor\":\"0\"}"
+  ],
+  [
+    "wm_RUB_1",
+    {
+      "minor": "1",
+      "currency": "RUB"
+    },
+    "{\"currency\":\"RUB\",\"minor\":\"1\"}"
+  ],
+  [
+    "wm_USD_1",
+    {
+      "minor": "1",
+      "currency": "USD"
+    },
+    "{\"currency\":\"USD\",\"minor\":\"1\"}"
+  ],
+  [
+    "wm_EUR_1",
+    {
+      "minor": "1",
+      "currency": "EUR"
+    },
+    "{\"currency\":\"EUR\",\"minor\":\"1\"}"
+  ],
+  [
+    "wm_JPY_1",
+    {
+      "minor": "1",
+      "currency": "JPY"
+    },
+    "{\"currency\":\"JPY\",\"minor\":\"1\"}"
+  ],
+  [
+    "wm_KWD_1",
+    {
+      "minor": "1",
+      "currency": "KWD"
+    },
+    "{\"currency\":\"KWD\",\"minor\":\"1\"}"
+  ],
+  [
+    "wm_GBP_1",
+    {
+      "minor": "1",
+      "currency": "GBP"
+    },
+    "{\"currency\":\"GBP\",\"minor\":\"1\"}"
+  ],
+  [
+    "wm_CHF_1",
+    {
+      "minor": "1",
+      "currency": "CHF"
+    },
+    "{\"currency\":\"CHF\",\"minor\":\"1\"}"
+  ],
+  [
+    "wm_CNY_1",
+    {
+      "minor": "1",
+      "currency": "CNY"
+    },
+    "{\"currency\":\"CNY\",\"minor\":\"1\"}"
+  ],
+  [
+    "wm_KZT_1",
+    {
+      "minor": "1",
+      "currency": "KZT"
+    },
+    "{\"currency\":\"KZT\",\"minor\":\"1\"}"
+  ],
+  [
+    "wm_AED_1",
+    {
+      "minor": "1",
+      "currency": "AED"
+    },
+    "{\"currency\":\"AED\",\"minor\":\"1\"}"
+  ],
+  [
+    "wm_RUB_neg1",
+    {
+      "minor": "-1",
+      "currency": "RUB"
+    },
+    "{\"currency\":\"RUB\",\"minor\":\"-1\"}"
+  ],
+  [
+    "wm_USD_neg1",
+    {
+      "minor": "-1",
+      "currency": "USD"
+    },
+    "{\"currency\":\"USD\",\"minor\":\"-1\"}"
+  ],
+  [
+    "wm_EUR_neg1",
+    {
+      "minor": "-1",
+      "currency": "EUR"
+    },
+    "{\"currency\":\"EUR\",\"minor\":\"-1\"}"
+  ],
+  [
+    "wm_JPY_neg1",
+    {
+      "minor": "-1",
+      "currency": "JPY"
+    },
+    "{\"currency\":\"JPY\",\"minor\":\"-1\"}"
+  ],
+  [
+    "wm_KWD_neg1",
+    {
+      "minor": "-1",
+      "currency": "KWD"
+    },
+    "{\"currency\":\"KWD\",\"minor\":\"-1\"}"
+  ],
+  [
+    "wm_GBP_neg1",
+    {
+      "minor": "-1",
+      "currency": "GBP"
+    },
+    "{\"currency\":\"GBP\",\"minor\":\"-1\"}"
+  ],
+  [
+    "wm_CHF_neg1",
+    {
+      "minor": "-1",
+      "currency": "CHF"
+    },
+    "{\"currency\":\"CHF\",\"minor\":\"-1\"}"
+  ],
+  [
+    "wm_CNY_neg1",
+    {
+      "minor": "-1",
+      "currency": "CNY"
+    },
+    "{\"currency\":\"CNY\",\"minor\":\"-1\"}"
+  ],
+  [
+    "wm_KZT_neg1",
+    {
+      "minor": "-1",
+      "currency": "KZT"
+    },
+    "{\"currency\":\"KZT\",\"minor\":\"-1\"}"
+  ],
+  [
+    "wm_AED_neg1",
+    {
+      "minor": "-1",
+      "currency": "AED"
+    },
+    "{\"currency\":\"AED\",\"minor\":\"-1\"}"
+  ],
+  [
+    "wm_RUB_2",
+    {
+      "minor": "2",
+      "currency": "RUB"
+    },
+    "{\"currency\":\"RUB\",\"minor\":\"2\"}"
+  ],
+  [
+    "wm_USD_2",
+    {
+      "minor": "2",
+      "currency": "USD"
+    },
+    "{\"currency\":\"USD\",\"minor\":\"2\"}"
+  ],
+  [
+    "wm_EUR_2",
+    {
+      "minor": "2",
+      "currency": "EUR"
+    },
+    "{\"currency\":\"EUR\",\"minor\":\"2\"}"
+  ],
+  [
+    "wm_JPY_2",
+    {
+      "minor": "2",
+      "currency": "JPY"
+    },
+    "{\"currency\":\"JPY\",\"minor\":\"2\"}"
+  ],
+  [
+    "wm_KWD_2",
+    {
+      "minor": "2",
+      "currency": "KWD"
+    },
+    "{\"currency\":\"KWD\",\"minor\":\"2\"}"
+  ],
+  [
+    "wm_GBP_2",
+    {
+      "minor": "2",
+      "currency": "GBP"
+    },
+    "{\"currency\":\"GBP\",\"minor\":\"2\"}"
+  ],
+  [
+    "wm_CHF_2",
+    {
+      "minor": "2",
+      "currency": "CHF"
+    },
+    "{\"currency\":\"CHF\",\"minor\":\"2\"}"
+  ],
+  [
+    "wm_CNY_2",
+    {
+      "minor": "2",
+      "currency": "CNY"
+    },
+    "{\"currency\":\"CNY\",\"minor\":\"2\"}"
+  ],
+  [
+    "wm_KZT_2",
+    {
+      "minor": "2",
+      "currency": "KZT"
+    },
+    "{\"currency\":\"KZT\",\"minor\":\"2\"}"
+  ],
+  [
+    "wm_AED_2",
+    {
+      "minor": "2",
+      "currency": "AED"
+    },
+    "{\"currency\":\"AED\",\"minor\":\"2\"}"
+  ],
+  [
+    "wm_RUB_neg2",
+    {
+      "minor": "-2",
+      "currency": "RUB"
+    },
+    "{\"currency\":\"RUB\",\"minor\":\"-2\"}"
+  ],
+  [
+    "wm_USD_neg2",
+    {
+      "minor": "-2",
+      "currency": "USD"
+    },
+    "{\"currency\":\"USD\",\"minor\":\"-2\"}"
+  ],
+  [
+    "wm_EUR_neg2",
+    {
+      "minor": "-2",
+      "currency": "EUR"
+    },
+    "{\"currency\":\"EUR\",\"minor\":\"-2\"}"
+  ],
+  [
+    "wm_JPY_neg2",
+    {
+      "minor": "-2",
+      "currency": "JPY"
+    },
+    "{\"currency\":\"JPY\",\"minor\":\"-2\"}"
+  ],
+  [
+    "wm_KWD_neg2",
+    {
+      "minor": "-2",
+      "currency": "KWD"
+    },
+    "{\"currency\":\"KWD\",\"minor\":\"-2\"}"
+  ],
+  [
+    "wm_GBP_neg2",
+    {
+      "minor": "-2",
+      "currency": "GBP"
+    },
+    "{\"currency\":\"GBP\",\"minor\":\"-2\"}"
+  ],
+  [
+    "wm_CHF_neg2",
+    {
+      "minor": "-2",
+      "currency": "CHF"
+    },
+    "{\"currency\":\"CHF\",\"minor\":\"-2\"}"
+  ],
+  [
+    "wm_CNY_neg2",
+    {
+      "minor": "-2",
+      "currency": "CNY"
+    },
+    "{\"currency\":\"CNY\",\"minor\":\"-2\"}"
+  ],
+  [
+    "wm_KZT_neg2",
+    {
+      "minor": "-2",
+      "currency": "KZT"
+    },
+    "{\"currency\":\"KZT\",\"minor\":\"-2\"}"
+  ],
+  [
+    "wm_AED_neg2",
+    {
+      "minor": "-2",
+      "currency": "AED"
+    },
+    "{\"currency\":\"AED\",\"minor\":\"-2\"}"
+  ],
+  [
+    "wm_RUB_10",
+    {
+      "minor": "10",
+      "currency": "RUB"
+    },
+    "{\"currency\":\"RUB\",\"minor\":\"10\"}"
+  ],
+  [
+    "wm_USD_10",
+    {
+      "minor": "10",
+      "currency": "USD"
+    },
+    "{\"currency\":\"USD\",\"minor\":\"10\"}"
+  ],
+  [
+    "wm_EUR_10",
+    {
+      "minor": "10",
+      "currency": "EUR"
+    },
+    "{\"currency\":\"EUR\",\"minor\":\"10\"}"
+  ],
+  [
+    "wm_JPY_10",
+    {
+      "minor": "10",
+      "currency": "JPY"
+    },
+    "{\"currency\":\"JPY\",\"minor\":\"10\"}"
+  ],
+  [
+    "wm_KWD_10",
+    {
+      "minor": "10",
+      "currency": "KWD"
+    },
+    "{\"currency\":\"KWD\",\"minor\":\"10\"}"
+  ],
+  [
+    "wm_GBP_10",
+    {
+      "minor": "10",
+      "currency": "GBP"
+    },
+    "{\"currency\":\"GBP\",\"minor\":\"10\"}"
+  ],
+  [
+    "wm_CHF_10",
+    {
+      "minor": "10",
+      "currency": "CHF"
+    },
+    "{\"currency\":\"CHF\",\"minor\":\"10\"}"
+  ],
+  [
+    "wm_CNY_10",
+    {
+      "minor": "10",
+      "currency": "CNY"
+    },
+    "{\"currency\":\"CNY\",\"minor\":\"10\"}"
+  ],
+  [
+    "wm_KZT_10",
+    {
+      "minor": "10",
+      "currency": "KZT"
+    },
+    "{\"currency\":\"KZT\",\"minor\":\"10\"}"
+  ],
+  [
+    "wm_AED_10",
+    {
+      "minor": "10",
+      "currency": "AED"
+    },
+    "{\"currency\":\"AED\",\"minor\":\"10\"}"
+  ],
+  [
+    "wm_RUB_neg10",
+    {
+      "minor": "-10",
+      "currency": "RUB"
+    },
+    "{\"currency\":\"RUB\",\"minor\":\"-10\"}"
+  ],
+  [
+    "wm_USD_neg10",
+    {
+      "minor": "-10",
+      "currency": "USD"
+    },
+    "{\"currency\":\"USD\",\"minor\":\"-10\"}"
+  ],
+  [
+    "wm_EUR_neg10",
+    {
+      "minor": "-10",
+      "currency": "EUR"
+    },
+    "{\"currency\":\"EUR\",\"minor\":\"-10\"}"
+  ],
+  [
+    "wm_JPY_neg10",
+    {
+      "minor": "-10",
+      "currency": "JPY"
+    },
+    "{\"currency\":\"JPY\",\"minor\":\"-10\"}"
+  ],
+  [
+    "wm_KWD_neg10",
+    {
+      "minor": "-10",
+      "currency": "KWD"
+    },
+    "{\"currency\":\"KWD\",\"minor\":\"-10\"}"
+  ],
+  [
+    "wm_GBP_neg10",
+    {
+      "minor": "-10",
+      "currency": "GBP"
+    },
+    "{\"currency\":\"GBP\",\"minor\":\"-10\"}"
+  ],
+  [
+    "wm_CHF_neg10",
+    {
+      "minor": "-10",
+      "currency": "CHF"
+    },
+    "{\"currency\":\"CHF\",\"minor\":\"-10\"}"
+  ],
+  [
+    "wm_CNY_neg10",
+    {
+      "minor": "-10",
+      "currency": "CNY"
+    },
+    "{\"currency\":\"CNY\",\"minor\":\"-10\"}"
+  ],
+  [
+    "wm_KZT_neg10",
+    {
+      "minor": "-10",
+      "currency": "KZT"
+    },
+    "{\"currency\":\"KZT\",\"minor\":\"-10\"}"
+  ],
+  [
+    "wm_AED_neg10",
+    {
+      "minor": "-10",
+      "currency": "AED"
+    },
+    "{\"currency\":\"AED\",\"minor\":\"-10\"}"
+  ],
+  [
+    "wm_RUB_99",
+    {
+      "minor": "99",
+      "currency": "RUB"
+    },
+    "{\"currency\":\"RUB\",\"minor\":\"99\"}"
+  ],
+  [
+    "wm_USD_99",
+    {
+      "minor": "99",
+      "currency": "USD"
+    },
+    "{\"currency\":\"USD\",\"minor\":\"99\"}"
+  ],
+  [
+    "wm_EUR_99",
+    {
+      "minor": "99",
+      "currency": "EUR"
+    },
+    "{\"currency\":\"EUR\",\"minor\":\"99\"}"
+  ],
+  [
+    "wm_JPY_99",
+    {
+      "minor": "99",
+      "currency": "JPY"
+    },
+    "{\"currency\":\"JPY\",\"minor\":\"99\"}"
+  ],
+  [
+    "wm_KWD_99",
+    {
+      "minor": "99",
+      "currency": "KWD"
+    },
+    "{\"currency\":\"KWD\",\"minor\":\"99\"}"
+  ],
+  [
+    "wm_GBP_99",
+    {
+      "minor": "99",
+      "currency": "GBP"
+    },
+    "{\"currency\":\"GBP\",\"minor\":\"99\"}"
+  ],
+  [
+    "wm_CHF_99",
+    {
+      "minor": "99",
+      "currency": "CHF"
+    },
+    "{\"currency\":\"CHF\",\"minor\":\"99\"}"
+  ],
+  [
+    "wm_CNY_99",
+    {
+      "minor": "99",
+      "currency": "CNY"
+    },
+    "{\"currency\":\"CNY\",\"minor\":\"99\"}"
+  ],
+  [
+    "wm_KZT_99",
+    {
+      "minor": "99",
+      "currency": "KZT"
+    },
+    "{\"currency\":\"KZT\",\"minor\":\"99\"}"
+  ],
+  [
+    "wm_AED_99",
+    {
+      "minor": "99",
+      "currency": "AED"
+    },
+    "{\"currency\":\"AED\",\"minor\":\"99\"}"
+  ],
+  [
+    "wm_RUB_neg99",
+    {
+      "minor": "-99",
+      "currency": "RUB"
+    },
+    "{\"currency\":\"RUB\",\"minor\":\"-99\"}"
+  ],
+  [
+    "wm_USD_neg99",
+    {
+      "minor": "-99",
+      "currency": "USD"
+    },
+    "{\"currency\":\"USD\",\"minor\":\"-99\"}"
+  ],
+  [
+    "wm_EUR_neg99",
+    {
+      "minor": "-99",
+      "currency": "EUR"
+    },
+    "{\"currency\":\"EUR\",\"minor\":\"-99\"}"
+  ],
+  [
+    "wm_JPY_neg99",
+    {
+      "minor": "-99",
+      "currency": "JPY"
+    },
+    "{\"currency\":\"JPY\",\"minor\":\"-99\"}"
+  ],
+  [
+    "wm_KWD_neg99",
+    {
+      "minor": "-99",
+      "currency": "KWD"
+    },
+    "{\"currency\":\"KWD\",\"minor\":\"-99\"}"
+  ],
+  [
+    "wm_GBP_neg99",
+    {
+      "minor": "-99",
+      "currency": "GBP"
+    },
+    "{\"currency\":\"GBP\",\"minor\":\"-99\"}"
+  ],
+  [
+    "wm_CHF_neg99",
+    {
+      "minor": "-99",
+      "currency": "CHF"
+    },
+    "{\"currency\":\"CHF\",\"minor\":\"-99\"}"
+  ],
+  [
+    "wm_CNY_neg99",
+    {
+      "minor": "-99",
+      "currency": "CNY"
+    },
+    "{\"currency\":\"CNY\",\"minor\":\"-99\"}"
+  ],
+  [
+    "wm_KZT_neg99",
+    {
+      "minor": "-99",
+      "currency": "KZT"
+    },
+    "{\"currency\":\"KZT\",\"minor\":\"-99\"}"
+  ],
+  [
+    "wm_AED_neg99",
+    {
+      "minor": "-99",
+      "currency": "AED"
+    },
+    "{\"currency\":\"AED\",\"minor\":\"-99\"}"
+  ],
+  [
+    "wm_RUB_100",
+    {
+      "minor": "100",
+      "currency": "RUB"
+    },
+    "{\"currency\":\"RUB\",\"minor\":\"100\"}"
+  ],
+  [
+    "wm_USD_100",
+    {
+      "minor": "100",
+      "currency": "USD"
+    },
+    "{\"currency\":\"USD\",\"minor\":\"100\"}"
+  ],
+  [
+    "wm_EUR_100",
+    {
+      "minor": "100",
+      "currency": "EUR"
+    },
+    "{\"currency\":\"EUR\",\"minor\":\"100\"}"
+  ],
+  [
+    "wm_JPY_100",
+    {
+      "minor": "100",
+      "currency": "JPY"
+    },
+    "{\"currency\":\"JPY\",\"minor\":\"100\"}"
+  ],
+  [
+    "wm_KWD_100",
+    {
+      "minor": "100",
+      "currency": "KWD"
+    },
+    "{\"currency\":\"KWD\",\"minor\":\"100\"}"
+  ],
+  [
+    "wm_GBP_100",
+    {
+      "minor": "100",
+      "currency": "GBP"
+    },
+    "{\"currency\":\"GBP\",\"minor\":\"100\"}"
+  ],
+  [
+    "wm_CHF_100",
+    {
+      "minor": "100",
+      "currency": "CHF"
+    },
+    "{\"currency\":\"CHF\",\"minor\":\"100\"}"
+  ],
+  [
+    "wm_CNY_100",
+    {
+      "minor": "100",
+      "currency": "CNY"
+    },
+    "{\"currency\":\"CNY\",\"minor\":\"100\"}"
+  ],
+  [
+    "wm_KZT_100",
+    {
+      "minor": "100",
+      "currency": "KZT"
+    },
+    "{\"currency\":\"KZT\",\"minor\":\"100\"}"
+  ],
+  [
+    "wm_AED_100",
+    {
+      "minor": "100",
+      "currency": "AED"
+    },
+    "{\"currency\":\"AED\",\"minor\":\"100\"}"
+  ],
+  [
+    "wm_RUB_neg100",
+    {
+      "minor": "-100",
+      "currency": "RUB"
+    },
+    "{\"currency\":\"RUB\",\"minor\":\"-100\"}"
+  ],
+  [
+    "wm_USD_neg100",
+    {
+      "minor": "-100",
+      "currency": "USD"
+    },
+    "{\"currency\":\"USD\",\"minor\":\"-100\"}"
+  ],
+  [
+    "wm_EUR_neg100",
+    {
+      "minor": "-100",
+      "currency": "EUR"
+    },
+    "{\"currency\":\"EUR\",\"minor\":\"-100\"}"
+  ],
+  [
+    "wm_JPY_neg100",
+    {
+      "minor": "-100",
+      "currency": "JPY"
+    },
+    "{\"currency\":\"JPY\",\"minor\":\"-100\"}"
+  ],
+  [
+    "wm_KWD_neg100",
+    {
+      "minor": "-100",
+      "currency": "KWD"
+    },
+    "{\"currency\":\"KWD\",\"minor\":\"-100\"}"
+  ],
+  [
+    "wm_GBP_neg100",
+    {
+      "minor": "-100",
+      "currency": "GBP"
+    },
+    "{\"currency\":\"GBP\",\"minor\":\"-100\"}"
+  ],
+  [
+    "wm_CHF_neg100",
+    {
+      "minor": "-100",
+      "currency": "CHF"
+    },
+    "{\"currency\":\"CHF\",\"minor\":\"-100\"}"
+  ],
+  [
+    "wm_CNY_neg100",
+    {
+      "minor": "-100",
+      "currency": "CNY"
+    },
+    "{\"currency\":\"CNY\",\"minor\":\"-100\"}"
+  ],
+  [
+    "wm_KZT_neg100",
+    {
+      "minor": "-100",
+      "currency": "KZT"
+    },
+    "{\"currency\":\"KZT\",\"minor\":\"-100\"}"
+  ],
+  [
+    "wm_AED_neg100",
+    {
+      "minor": "-100",
+      "currency": "AED"
+    },
+    "{\"currency\":\"AED\",\"minor\":\"-100\"}"
+  ],
+  [
+    "wm_RUB_1250050",
+    {
+      "minor": "1250050",
+      "currency": "RUB"
+    },
+    "{\"currency\":\"RUB\",\"minor\":\"1250050\"}"
+  ],
+  [
+    "wm_USD_1250050",
+    {
+      "minor": "1250050",
+      "currency": "USD"
+    },
+    "{\"currency\":\"USD\",\"minor\":\"1250050\"}"
+  ],
+  [
+    "wm_EUR_1250050",
+    {
+      "minor": "1250050",
+      "currency": "EUR"
+    },
+    "{\"currency\":\"EUR\",\"minor\":\"1250050\"}"
+  ],
+  [
+    "wm_JPY_1250050",
+    {
+      "minor": "1250050",
+      "currency": "JPY"
+    },
+    "{\"currency\":\"JPY\",\"minor\":\"1250050\"}"
+  ],
+  [
+    "wm_KWD_1250050",
+    {
+      "minor": "1250050",
+      "currency": "KWD"
+    },
+    "{\"currency\":\"KWD\",\"minor\":\"1250050\"}"
+  ],
+  [
+    "wm_GBP_1250050",
+    {
+      "minor": "1250050",
+      "currency": "GBP"
+    },
+    "{\"currency\":\"GBP\",\"minor\":\"1250050\"}"
+  ],
+  [
+    "wm_CHF_1250050",
+    {
+      "minor": "1250050",
+      "currency": "CHF"
+    },
+    "{\"currency\":\"CHF\",\"minor\":\"1250050\"}"
+  ],
+  [
+    "wm_CNY_1250050",
+    {
+      "minor": "1250050",
+      "currency": "CNY"
+    },
+    "{\"currency\":\"CNY\",\"minor\":\"1250050\"}"
+  ],
+  [
+    "wm_KZT_1250050",
+    {
+      "minor": "1250050",
+      "currency": "KZT"
+    },
+    "{\"currency\":\"KZT\",\"minor\":\"1250050\"}"
+  ],
+  [
+    "wm_AED_1250050",
+    {
+      "minor": "1250050",
+      "currency": "AED"
+    },
+    "{\"currency\":\"AED\",\"minor\":\"1250050\"}"
+  ],
+  [
+    "wm_RUB_neg1250050",
+    {
+      "minor": "-1250050",
+      "currency": "RUB"
+    },
+    "{\"currency\":\"RUB\",\"minor\":\"-1250050\"}"
+  ],
+  [
+    "wm_USD_neg1250050",
+    {
+      "minor": "-1250050",
+      "currency": "USD"
+    },
+    "{\"currency\":\"USD\",\"minor\":\"-1250050\"}"
+  ],
+  [
+    "wm_EUR_neg1250050",
+    {
+      "minor": "-1250050",
+      "currency": "EUR"
+    },
+    "{\"currency\":\"EUR\",\"minor\":\"-1250050\"}"
+  ],
+  [
+    "wm_JPY_neg1250050",
+    {
+      "minor": "-1250050",
+      "currency": "JPY"
+    },
+    "{\"currency\":\"JPY\",\"minor\":\"-1250050\"}"
+  ],
+  [
+    "wm_KWD_neg1250050",
+    {
+      "minor": "-1250050",
+      "currency": "KWD"
+    },
+    "{\"currency\":\"KWD\",\"minor\":\"-1250050\"}"
+  ],
+  [
+    "wm_GBP_neg1250050",
+    {
+      "minor": "-1250050",
+      "currency": "GBP"
+    },
+    "{\"currency\":\"GBP\",\"minor\":\"-1250050\"}"
+  ],
+  [
+    "wm_CHF_neg1250050",
+    {
+      "minor": "-1250050",
+      "currency": "CHF"
+    },
+    "{\"currency\":\"CHF\",\"minor\":\"-1250050\"}"
+  ],
+  [
+    "wm_CNY_neg1250050",
+    {
+      "minor": "-1250050",
+      "currency": "CNY"
+    },
+    "{\"currency\":\"CNY\",\"minor\":\"-1250050\"}"
+  ],
+  [
+    "wm_KZT_neg1250050",
+    {
+      "minor": "-1250050",
+      "currency": "KZT"
+    },
+    "{\"currency\":\"KZT\",\"minor\":\"-1250050\"}"
+  ],
+  [
+    "wm_AED_neg1250050",
+    {
+      "minor": "-1250050",
+      "currency": "AED"
+    },
+    "{\"currency\":\"AED\",\"minor\":\"-1250050\"}"
+  ],
+  [
+    "wm_RUB_999999999",
+    {
+      "minor": "999999999",
+      "currency": "RUB"
+    },
+    "{\"currency\":\"RUB\",\"minor\":\"999999999\"}"
+  ],
+  [
+    "wm_USD_999999999",
+    {
+      "minor": "999999999",
+      "currency": "USD"
+    },
+    "{\"currency\":\"USD\",\"minor\":\"999999999\"}"
+  ],
+  [
+    "wm_EUR_999999999",
+    {
+      "minor": "999999999",
+      "currency": "EUR"
+    },
+    "{\"currency\":\"EUR\",\"minor\":\"999999999\"}"
+  ],
+  [
+    "wm_JPY_999999999",
+    {
+      "minor": "999999999",
+      "currency": "JPY"
+    },
+    "{\"currency\":\"JPY\",\"minor\":\"999999999\"}"
+  ],
+  [
+    "wm_KWD_999999999",
+    {
+      "minor": "999999999",
+      "currency": "KWD"
+    },
+    "{\"currency\":\"KWD\",\"minor\":\"999999999\"}"
+  ],
+  [
+    "wm_GBP_999999999",
+    {
+      "minor": "999999999",
+      "currency": "GBP"
+    },
+    "{\"currency\":\"GBP\",\"minor\":\"999999999\"}"
+  ],
+  [
+    "wm_CHF_999999999",
+    {
+      "minor": "999999999",
+      "currency": "CHF"
+    },
+    "{\"currency\":\"CHF\",\"minor\":\"999999999\"}"
+  ],
+  [
+    "wm_CNY_999999999",
+    {
+      "minor": "999999999",
+      "currency": "CNY"
+    },
+    "{\"currency\":\"CNY\",\"minor\":\"999999999\"}"
+  ],
+  [
+    "wm_KZT_999999999",
+    {
+      "minor": "999999999",
+      "currency": "KZT"
+    },
+    "{\"currency\":\"KZT\",\"minor\":\"999999999\"}"
+  ],
+  [
+    "wm_AED_999999999",
+    {
+      "minor": "999999999",
+      "currency": "AED"
+    },
+    "{\"currency\":\"AED\",\"minor\":\"999999999\"}"
+  ],
+  [
+    "wm_RUB_neg999999999",
+    {
+      "minor": "-999999999",
+      "currency": "RUB"
+    },
+    "{\"currency\":\"RUB\",\"minor\":\"-999999999\"}"
+  ],
+  [
+    "wm_USD_neg999999999",
+    {
+      "minor": "-999999999",
+      "currency": "USD"
+    },
+    "{\"currency\":\"USD\",\"minor\":\"-999999999\"}"
+  ],
+  [
+    "wm_EUR_neg999999999",
+    {
+      "minor": "-999999999",
+      "currency": "EUR"
+    },
+    "{\"currency\":\"EUR\",\"minor\":\"-999999999\"}"
+  ],
+  [
+    "wm_JPY_neg999999999",
+    {
+      "minor": "-999999999",
+      "currency": "JPY"
+    },
+    "{\"currency\":\"JPY\",\"minor\":\"-999999999\"}"
+  ],
+  [
+    "wm_KWD_neg999999999",
+    {
+      "minor": "-999999999",
+      "currency": "KWD"
+    },
+    "{\"currency\":\"KWD\",\"minor\":\"-999999999\"}"
+  ],
+  [
+    "wm_GBP_neg999999999",
+    {
+      "minor": "-999999999",
+      "currency": "GBP"
+    },
+    "{\"currency\":\"GBP\",\"minor\":\"-999999999\"}"
+  ],
+  [
+    "wm_CHF_neg999999999",
+    {
+      "minor": "-999999999",
+      "currency": "CHF"
+    },
+    "{\"currency\":\"CHF\",\"minor\":\"-999999999\"}"
+  ],
+  [
+    "wm_CNY_neg999999999",
+    {
+      "minor": "-999999999",
+      "currency": "CNY"
+    },
+    "{\"currency\":\"CNY\",\"minor\":\"-999999999\"}"
+  ],
+  [
+    "wm_KZT_neg999999999",
+    {
+      "minor": "-999999999",
+      "currency": "KZT"
+    },
+    "{\"currency\":\"KZT\",\"minor\":\"-999999999\"}"
+  ],
+  [
+    "wm_AED_neg999999999",
+    {
+      "minor": "-999999999",
+      "currency": "AED"
+    },
+    "{\"currency\":\"AED\",\"minor\":\"-999999999\"}"
+  ],
+  [
+    "wm_RUB_9007199254740991",
+    {
+      "minor": "9007199254740991",
+      "currency": "RUB"
+    },
+    "{\"currency\":\"RUB\",\"minor\":\"9007199254740991\"}"
+  ],
+  [
+    "wm_USD_9007199254740991",
+    {
+      "minor": "9007199254740991",
+      "currency": "USD"
+    },
+    "{\"currency\":\"USD\",\"minor\":\"9007199254740991\"}"
+  ],
+  [
+    "wm_EUR_9007199254740991",
+    {
+      "minor": "9007199254740991",
+      "currency": "EUR"
+    },
+    "{\"currency\":\"EUR\",\"minor\":\"9007199254740991\"}"
+  ],
+  [
+    "wm_JPY_9007199254740991",
+    {
+      "minor": "9007199254740991",
+      "currency": "JPY"
+    },
+    "{\"currency\":\"JPY\",\"minor\":\"9007199254740991\"}"
+  ],
+  [
+    "wm_KWD_9007199254740991",
+    {
+      "minor": "9007199254740991",
+      "currency": "KWD"
+    },
+    "{\"currency\":\"KWD\",\"minor\":\"9007199254740991\"}"
+  ],
+  [
+    "wm_GBP_9007199254740991",
+    {
+      "minor": "9007199254740991",
+      "currency": "GBP"
+    },
+    "{\"currency\":\"GBP\",\"minor\":\"9007199254740991\"}"
+  ],
+  [
+    "wm_CHF_9007199254740991",
+    {
+      "minor": "9007199254740991",
+      "currency": "CHF"
+    },
+    "{\"currency\":\"CHF\",\"minor\":\"9007199254740991\"}"
+  ],
+  [
+    "wm_CNY_9007199254740991",
+    {
+      "minor": "9007199254740991",
+      "currency": "CNY"
+    },
+    "{\"currency\":\"CNY\",\"minor\":\"9007199254740991\"}"
+  ],
+  [
+    "wm_KZT_9007199254740991",
+    {
+      "minor": "9007199254740991",
+      "currency": "KZT"
+    },
+    "{\"currency\":\"KZT\",\"minor\":\"9007199254740991\"}"
+  ],
+  [
+    "wm_AED_9007199254740991",
+    {
+      "minor": "9007199254740991",
+      "currency": "AED"
+    },
+    "{\"currency\":\"AED\",\"minor\":\"9007199254740991\"}"
+  ],
+  [
+    "wm_RUB_neg9007199254740991",
+    {
+      "minor": "-9007199254740991",
+      "currency": "RUB"
+    },
+    "{\"currency\":\"RUB\",\"minor\":\"-9007199254740991\"}"
+  ],
+  [
+    "wm_USD_neg9007199254740991",
+    {
+      "minor": "-9007199254740991",
+      "currency": "USD"
+    },
+    "{\"currency\":\"USD\",\"minor\":\"-9007199254740991\"}"
+  ],
+  [
+    "wm_EUR_neg9007199254740991",
+    {
+      "minor": "-9007199254740991",
+      "currency": "EUR"
+    },
+    "{\"currency\":\"EUR\",\"minor\":\"-9007199254740991\"}"
+  ],
+  [
+    "wm_JPY_neg9007199254740991",
+    {
+      "minor": "-9007199254740991",
+      "currency": "JPY"
+    },
+    "{\"currency\":\"JPY\",\"minor\":\"-9007199254740991\"}"
+  ],
+  [
+    "wm_KWD_neg9007199254740991",
+    {
+      "minor": "-9007199254740991",
+      "currency": "KWD"
+    },
+    "{\"currency\":\"KWD\",\"minor\":\"-9007199254740991\"}"
+  ],
+  [
+    "wm_GBP_neg9007199254740991",
+    {
+      "minor": "-9007199254740991",
+      "currency": "GBP"
+    },
+    "{\"currency\":\"GBP\",\"minor\":\"-9007199254740991\"}"
+  ],
+  [
+    "wm_CHF_neg9007199254740991",
+    {
+      "minor": "-9007199254740991",
+      "currency": "CHF"
+    },
+    "{\"currency\":\"CHF\",\"minor\":\"-9007199254740991\"}"
+  ],
+  [
+    "wm_CNY_neg9007199254740991",
+    {
+      "minor": "-9007199254740991",
+      "currency": "CNY"
+    },
+    "{\"currency\":\"CNY\",\"minor\":\"-9007199254740991\"}"
+  ],
+  [
+    "wm_KZT_neg9007199254740991",
+    {
+      "minor": "-9007199254740991",
+      "currency": "KZT"
+    },
+    "{\"currency\":\"KZT\",\"minor\":\"-9007199254740991\"}"
+  ],
+  [
+    "wm_AED_neg9007199254740991",
+    {
+      "minor": "-9007199254740991",
+      "currency": "AED"
+    },
+    "{\"currency\":\"AED\",\"minor\":\"-9007199254740991\"}"
+  ],
+  [
+    "wm_RUB_9007199254740992",
+    {
+      "minor": "9007199254740992",
+      "currency": "RUB"
+    },
+    "{\"currency\":\"RUB\",\"minor\":\"9007199254740992\"}"
+  ],
+  [
+    "wm_USD_9007199254740992",
+    {
+      "minor": "9007199254740992",
+      "currency": "USD"
+    },
+    "{\"currency\":\"USD\",\"minor\":\"9007199254740992\"}"
+  ],
+  [
+    "wm_EUR_9007199254740992",
+    {
+      "minor": "9007199254740992",
+      "currency": "EUR"
+    },
+    "{\"currency\":\"EUR\",\"minor\":\"9007199254740992\"}"
+  ],
+  [
+    "wm_JPY_9007199254740992",
+    {
+      "minor": "9007199254740992",
+      "currency": "JPY"
+    },
+    "{\"currency\":\"JPY\",\"minor\":\"9007199254740992\"}"
+  ],
+  [
+    "wm_KWD_9007199254740992",
+    {
+      "minor": "9007199254740992",
+      "currency": "KWD"
+    },
+    "{\"currency\":\"KWD\",\"minor\":\"9007199254740992\"}"
+  ],
+  [
+    "wm_GBP_9007199254740992",
+    {
+      "minor": "9007199254740992",
+      "currency": "GBP"
+    },
+    "{\"currency\":\"GBP\",\"minor\":\"9007199254740992\"}"
+  ],
+  [
+    "wm_CHF_9007199254740992",
+    {
+      "minor": "9007199254740992",
+      "currency": "CHF"
+    },
+    "{\"currency\":\"CHF\",\"minor\":\"9007199254740992\"}"
+  ],
+  [
+    "wm_CNY_9007199254740992",
+    {
+      "minor": "9007199254740992",
+      "currency": "CNY"
+    },
+    "{\"currency\":\"CNY\",\"minor\":\"9007199254740992\"}"
+  ],
+  [
+    "wm_KZT_9007199254740992",
+    {
+      "minor": "9007199254740992",
+      "currency": "KZT"
+    },
+    "{\"currency\":\"KZT\",\"minor\":\"9007199254740992\"}"
+  ],
+  [
+    "wm_AED_9007199254740992",
+    {
+      "minor": "9007199254740992",
+      "currency": "AED"
+    },
+    "{\"currency\":\"AED\",\"minor\":\"9007199254740992\"}"
+  ],
+  [
+    "wm_RUB_neg9007199254740992",
+    {
+      "minor": "-9007199254740992",
+      "currency": "RUB"
+    },
+    "{\"currency\":\"RUB\",\"minor\":\"-9007199254740992\"}"
+  ],
+  [
+    "wm_USD_neg9007199254740992",
+    {
+      "minor": "-9007199254740992",
+      "currency": "USD"
+    },
+    "{\"currency\":\"USD\",\"minor\":\"-9007199254740992\"}"
+  ],
+  [
+    "wm_EUR_neg9007199254740992",
+    {
+      "minor": "-9007199254740992",
+      "currency": "EUR"
+    },
+    "{\"currency\":\"EUR\",\"minor\":\"-9007199254740992\"}"
+  ],
+  [
+    "wm_JPY_neg9007199254740992",
+    {
+      "minor": "-9007199254740992",
+      "currency": "JPY"
+    },
+    "{\"currency\":\"JPY\",\"minor\":\"-9007199254740992\"}"
+  ],
+  [
+    "wm_KWD_neg9007199254740992",
+    {
+      "minor": "-9007199254740992",
+      "currency": "KWD"
+    },
+    "{\"currency\":\"KWD\",\"minor\":\"-9007199254740992\"}"
+  ],
+  [
+    "wm_GBP_neg9007199254740992",
+    {
+      "minor": "-9007199254740992",
+      "currency": "GBP"
+    },
+    "{\"currency\":\"GBP\",\"minor\":\"-9007199254740992\"}"
+  ],
+  [
+    "wm_CHF_neg9007199254740992",
+    {
+      "minor": "-9007199254740992",
+      "currency": "CHF"
+    },
+    "{\"currency\":\"CHF\",\"minor\":\"-9007199254740992\"}"
+  ],
+  [
+    "wm_CNY_neg9007199254740992",
+    {
+      "minor": "-9007199254740992",
+      "currency": "CNY"
+    },
+    "{\"currency\":\"CNY\",\"minor\":\"-9007199254740992\"}"
+  ],
+  [
+    "wm_KZT_neg9007199254740992",
+    {
+      "minor": "-9007199254740992",
+      "currency": "KZT"
+    },
+    "{\"currency\":\"KZT\",\"minor\":\"-9007199254740992\"}"
+  ],
+  [
+    "wm_AED_neg9007199254740992",
+    {
+      "minor": "-9007199254740992",
+      "currency": "AED"
+    },
+    "{\"currency\":\"AED\",\"minor\":\"-9007199254740992\"}"
+  ],
+  [
+    "wm_RUB_9007199254740993",
+    {
+      "minor": "9007199254740993",
+      "currency": "RUB"
+    },
+    "{\"currency\":\"RUB\",\"minor\":\"9007199254740993\"}"
+  ],
+  [
+    "wm_USD_9007199254740993",
+    {
+      "minor": "9007199254740993",
+      "currency": "USD"
+    },
+    "{\"currency\":\"USD\",\"minor\":\"9007199254740993\"}"
+  ],
+  [
+    "wm_EUR_9007199254740993",
+    {
+      "minor": "9007199254740993",
+      "currency": "EUR"
+    },
+    "{\"currency\":\"EUR\",\"minor\":\"9007199254740993\"}"
+  ],
+  [
+    "wm_JPY_9007199254740993",
+    {
+      "minor": "9007199254740993",
+      "currency": "JPY"
+    },
+    "{\"currency\":\"JPY\",\"minor\":\"9007199254740993\"}"
+  ],
+  [
+    "wm_KWD_9007199254740993",
+    {
+      "minor": "9007199254740993",
+      "currency": "KWD"
+    },
+    "{\"currency\":\"KWD\",\"minor\":\"9007199254740993\"}"
+  ],
+  [
+    "wm_GBP_9007199254740993",
+    {
+      "minor": "9007199254740993",
+      "currency": "GBP"
+    },
+    "{\"currency\":\"GBP\",\"minor\":\"9007199254740993\"}"
+  ],
+  [
+    "wm_CHF_9007199254740993",
+    {
+      "minor": "9007199254740993",
+      "currency": "CHF"
+    },
+    "{\"currency\":\"CHF\",\"minor\":\"9007199254740993\"}"
+  ],
+  [
+    "wm_CNY_9007199254740993",
+    {
+      "minor": "9007199254740993",
+      "currency": "CNY"
+    },
+    "{\"currency\":\"CNY\",\"minor\":\"9007199254740993\"}"
+  ],
+  [
+    "wm_KZT_9007199254740993",
+    {
+      "minor": "9007199254740993",
+      "currency": "KZT"
+    },
+    "{\"currency\":\"KZT\",\"minor\":\"9007199254740993\"}"
+  ],
+  [
+    "wm_AED_9007199254740993",
+    {
+      "minor": "9007199254740993",
+      "currency": "AED"
+    },
+    "{\"currency\":\"AED\",\"minor\":\"9007199254740993\"}"
+  ],
+  [
+    "wm_RUB_neg9007199254740993",
+    {
+      "minor": "-9007199254740993",
+      "currency": "RUB"
+    },
+    "{\"currency\":\"RUB\",\"minor\":\"-9007199254740993\"}"
+  ],
+  [
+    "wm_USD_neg9007199254740993",
+    {
+      "minor": "-9007199254740993",
+      "currency": "USD"
+    },
+    "{\"currency\":\"USD\",\"minor\":\"-9007199254740993\"}"
+  ],
+  [
+    "wm_EUR_neg9007199254740993",
+    {
+      "minor": "-9007199254740993",
+      "currency": "EUR"
+    },
+    "{\"currency\":\"EUR\",\"minor\":\"-9007199254740993\"}"
+  ],
+  [
+    "wm_JPY_neg9007199254740993",
+    {
+      "minor": "-9007199254740993",
+      "currency": "JPY"
+    },
+    "{\"currency\":\"JPY\",\"minor\":\"-9007199254740993\"}"
+  ],
+  [
+    "wm_KWD_neg9007199254740993",
+    {
+      "minor": "-9007199254740993",
+      "currency": "KWD"
+    },
+    "{\"currency\":\"KWD\",\"minor\":\"-9007199254740993\"}"
+  ],
+  [
+    "wm_GBP_neg9007199254740993",
+    {
+      "minor": "-9007199254740993",
+      "currency": "GBP"
+    },
+    "{\"currency\":\"GBP\",\"minor\":\"-9007199254740993\"}"
+  ],
+  [
+    "wm_CHF_neg9007199254740993",
+    {
+      "minor": "-9007199254740993",
+      "currency": "CHF"
+    },
+    "{\"currency\":\"CHF\",\"minor\":\"-9007199254740993\"}"
+  ],
+  [
+    "wm_CNY_neg9007199254740993",
+    {
+      "minor": "-9007199254740993",
+      "currency": "CNY"
+    },
+    "{\"currency\":\"CNY\",\"minor\":\"-9007199254740993\"}"
+  ],
+  [
+    "wm_KZT_neg9007199254740993",
+    {
+      "minor": "-9007199254740993",
+      "currency": "KZT"
+    },
+    "{\"currency\":\"KZT\",\"minor\":\"-9007199254740993\"}"
+  ],
+  [
+    "wm_AED_neg9007199254740993",
+    {
+      "minor": "-9007199254740993",
+      "currency": "AED"
+    },
+    "{\"currency\":\"AED\",\"minor\":\"-9007199254740993\"}"
+  ],
+  [
+    "wm_RUB_9223372036854775807",
+    {
+      "minor": "9223372036854775807",
+      "currency": "RUB"
+    },
+    "{\"currency\":\"RUB\",\"minor\":\"9223372036854775807\"}"
+  ],
+  [
+    "wm_USD_9223372036854775807",
+    {
+      "minor": "9223372036854775807",
+      "currency": "USD"
+    },
+    "{\"currency\":\"USD\",\"minor\":\"9223372036854775807\"}"
+  ],
+  [
+    "wm_EUR_9223372036854775807",
+    {
+      "minor": "9223372036854775807",
+      "currency": "EUR"
+    },
+    "{\"currency\":\"EUR\",\"minor\":\"9223372036854775807\"}"
+  ],
+  [
+    "wm_JPY_9223372036854775807",
+    {
+      "minor": "9223372036854775807",
+      "currency": "JPY"
+    },
+    "{\"currency\":\"JPY\",\"minor\":\"9223372036854775807\"}"
+  ],
+  [
+    "wm_KWD_9223372036854775807",
+    {
+      "minor": "9223372036854775807",
+      "currency": "KWD"
+    },
+    "{\"currency\":\"KWD\",\"minor\":\"9223372036854775807\"}"
+  ],
+  [
+    "wm_GBP_9223372036854775807",
+    {
+      "minor": "9223372036854775807",
+      "currency": "GBP"
+    },
+    "{\"currency\":\"GBP\",\"minor\":\"9223372036854775807\"}"
+  ],
+  [
+    "wm_CHF_9223372036854775807",
+    {
+      "minor": "9223372036854775807",
+      "currency": "CHF"
+    },
+    "{\"currency\":\"CHF\",\"minor\":\"9223372036854775807\"}"
+  ],
+  [
+    "wm_CNY_9223372036854775807",
+    {
+      "minor": "9223372036854775807",
+      "currency": "CNY"
+    },
+    "{\"currency\":\"CNY\",\"minor\":\"9223372036854775807\"}"
+  ],
+  [
+    "wm_KZT_9223372036854775807",
+    {
+      "minor": "9223372036854775807",
+      "currency": "KZT"
+    },
+    "{\"currency\":\"KZT\",\"minor\":\"9223372036854775807\"}"
+  ],
+  [
+    "wm_AED_9223372036854775807",
+    {
+      "minor": "9223372036854775807",
+      "currency": "AED"
+    },
+    "{\"currency\":\"AED\",\"minor\":\"9223372036854775807\"}"
+  ],
+  [
+    "wm_RUB_neg9223372036854775808",
+    {
+      "minor": "-9223372036854775808",
+      "currency": "RUB"
+    },
+    "{\"currency\":\"RUB\",\"minor\":\"-9223372036854775808\"}"
+  ],
+  [
+    "wm_USD_neg9223372036854775808",
+    {
+      "minor": "-9223372036854775808",
+      "currency": "USD"
+    },
+    "{\"currency\":\"USD\",\"minor\":\"-9223372036854775808\"}"
+  ],
+  [
+    "wm_EUR_neg9223372036854775808",
+    {
+      "minor": "-9223372036854775808",
+      "currency": "EUR"
+    },
+    "{\"currency\":\"EUR\",\"minor\":\"-9223372036854775808\"}"
+  ],
+  [
+    "wm_JPY_neg9223372036854775808",
+    {
+      "minor": "-9223372036854775808",
+      "currency": "JPY"
+    },
+    "{\"currency\":\"JPY\",\"minor\":\"-9223372036854775808\"}"
+  ],
+  [
+    "wm_KWD_neg9223372036854775808",
+    {
+      "minor": "-9223372036854775808",
+      "currency": "KWD"
+    },
+    "{\"currency\":\"KWD\",\"minor\":\"-9223372036854775808\"}"
+  ],
+  [
+    "wm_GBP_neg9223372036854775808",
+    {
+      "minor": "-9223372036854775808",
+      "currency": "GBP"
+    },
+    "{\"currency\":\"GBP\",\"minor\":\"-9223372036854775808\"}"
+  ],
+  [
+    "wm_CHF_neg9223372036854775808",
+    {
+      "minor": "-9223372036854775808",
+      "currency": "CHF"
+    },
+    "{\"currency\":\"CHF\",\"minor\":\"-9223372036854775808\"}"
+  ],
+  [
+    "wm_CNY_neg9223372036854775808",
+    {
+      "minor": "-9223372036854775808",
+      "currency": "CNY"
+    },
+    "{\"currency\":\"CNY\",\"minor\":\"-9223372036854775808\"}"
+  ],
+  [
+    "wm_KZT_neg9223372036854775808",
+    {
+      "minor": "-9223372036854775808",
+      "currency": "KZT"
+    },
+    "{\"currency\":\"KZT\",\"minor\":\"-9223372036854775808\"}"
+  ],
+  [
+    "wm_AED_neg9223372036854775808",
+    {
+      "minor": "-9223372036854775808",
+      "currency": "AED"
+    },
+    "{\"currency\":\"AED\",\"minor\":\"-9223372036854775808\"}"
+  ],
+  [
+    "wm_inv_overflow_pos",
+    {
+      "minor": "9223372036854775808",
+      "currency": "USD"
+    },
+    {
+      "error_code": "INVALID_MONEY",
+      "status": 422,
+      "type": "urn:paritone:problem:INVALID_MONEY",
+      "title": "INVALID MONEY"
+    }
+  ],
+  [
+    "wm_inv_overflow_neg",
+    {
+      "minor": "-9223372036854775809",
+      "currency": "USD"
+    },
+    {
+      "error_code": "INVALID_MONEY",
+      "status": 422,
+      "type": "urn:paritone:problem:INVALID_MONEY",
+      "title": "INVALID MONEY"
+    }
+  ],
+  [
+    "wm_inv_leading_zero",
+    {
+      "minor": "01",
+      "currency": "RUB"
+    },
+    {
+      "error_code": "INVALID_MONEY",
+      "status": 422,
+      "type": "urn:paritone:problem:INVALID_MONEY",
+      "title": "INVALID MONEY"
+    }
+  ],
+  [
+    "wm_inv_neg_zero",
+    {
+      "minor": "-0",
+      "currency": "EUR"
+    },
+    {
+      "error_code": "INVALID_MONEY",
+      "status": 422,
+      "type": "urn:paritone:problem:INVALID_MONEY",
+      "title": "INVALID MONEY"
+    }
+  ],
+  [
+    "wm_inv_plus_sign",
+    {
+      "minor": "+100",
+      "currency": "USD"
+    },
+    {
+      "error_code": "INVALID_MONEY",
+      "status": 422,
+      "type": "urn:paritone:problem:INVALID_MONEY",
+      "title": "INVALID MONEY"
+    }
+  ],
+  [
+    "wm_inv_decimal",
+    {
+      "minor": "12.50",
+      "currency": "RUB"
+    },
+    {
+      "error_code": "INVALID_MONEY",
+      "status": 422,
+      "type": "urn:paritone:problem:INVALID_MONEY",
+      "title": "INVALID MONEY"
+    }
+  ],
+  [
+    "wm_inv_exponent",
+    {
+      "minor": "1e5",
+      "currency": "USD"
+    },
+    {
+      "error_code": "INVALID_MONEY",
+      "status": 422,
+      "type": "urn:paritone:problem:INVALID_MONEY",
+      "title": "INVALID MONEY"
+    }
+  ],
+  [
+    "wm_inv_int_minor",
+    {
+      "minor": 9007199254740993,
+      "currency": "EUR"
+    },
+    {
+      "error_code": "INVALID_MONEY",
+      "status": 422,
+      "type": "urn:paritone:problem:INVALID_MONEY",
+      "title": "INVALID MONEY"
+    }
+  ],
+  [
+    "wm_inv_extra_field",
+    {
+      "minor": "1",
+      "currency": "USD",
+      "scale": 2
+    },
+    {
+      "error_code": "INVALID_MONEY",
+      "status": 422,
+      "type": "urn:paritone:problem:INVALID_MONEY",
+      "title": "INVALID MONEY"
+    }
+  ],
+  [
+    "wm_inv_unknown_ccy",
+    {
+      "minor": "1",
+      "currency": "ZZZ"
+    },
+    {
+      "error_code": "INVALID_MONEY",
+      "status": 422,
+      "type": "urn:paritone:problem:INVALID_MONEY",
+      "title": "INVALID MONEY"
+    }
+  ]
+]

@@ -1,0 +1,1302 @@
+[
+  [
+    "jcs_money_000",
+    " { \"minor\" : \"0\" , \"currency\" : \"RUB\" , \"seq\" : 0 } ",
+    "{\"currency\":\"RUB\",\"minor\":\"0\",\"seq\":0}"
+  ],
+  [
+    "jcs_money_001",
+    " { \"minor\" : \"1\" , \"currency\" : \"USD\" , \"seq\" : 1 } ",
+    "{\"currency\":\"USD\",\"minor\":\"1\",\"seq\":1}"
+  ],
+  [
+    "jcs_money_002",
+    " { \"minor\" : \"-1\" , \"currency\" : \"EUR\" , \"seq\" : 2 } ",
+    "{\"currency\":\"EUR\",\"minor\":\"-1\",\"seq\":2}"
+  ],
+  [
+    "jcs_money_003",
+    " { \"minor\" : \"2\" , \"currency\" : \"JPY\" , \"seq\" : 3 } ",
+    "{\"currency\":\"JPY\",\"minor\":\"2\",\"seq\":3}"
+  ],
+  [
+    "jcs_money_004",
+    " { \"minor\" : \"-2\" , \"currency\" : \"KWD\" , \"seq\" : 4 } ",
+    "{\"currency\":\"KWD\",\"minor\":\"-2\",\"seq\":4}"
+  ],
+  [
+    "jcs_money_005",
+    " { \"minor\" : \"10\" , \"currency\" : \"GBP\" , \"seq\" : 5 } ",
+    "{\"currency\":\"GBP\",\"minor\":\"10\",\"seq\":5}"
+  ],
+  [
+    "jcs_money_006",
+    " { \"minor\" : \"-10\" , \"currency\" : \"CHF\" , \"seq\" : 6 } ",
+    "{\"currency\":\"CHF\",\"minor\":\"-10\",\"seq\":6}"
+  ],
+  [
+    "jcs_money_007",
+    " { \"minor\" : \"99\" , \"currency\" : \"CNY\" , \"seq\" : 7 } ",
+    "{\"currency\":\"CNY\",\"minor\":\"99\",\"seq\":7}"
+  ],
+  [
+    "jcs_money_008",
+    " { \"minor\" : \"-99\" , \"currency\" : \"KZT\" , \"seq\" : 8 } ",
+    "{\"currency\":\"KZT\",\"minor\":\"-99\",\"seq\":8}"
+  ],
+  [
+    "jcs_money_009",
+    " { \"minor\" : \"100\" , \"currency\" : \"AED\" , \"seq\" : 9 } ",
+    "{\"currency\":\"AED\",\"minor\":\"100\",\"seq\":9}"
+  ],
+  [
+    "jcs_money_010",
+    " { \"minor\" : \"-100\" , \"currency\" : \"RUB\" , \"seq\" : 10 } ",
+    "{\"currency\":\"RUB\",\"minor\":\"-100\",\"seq\":10}"
+  ],
+  [
+    "jcs_money_011",
+    " { \"minor\" : \"1250050\" , \"currency\" : \"USD\" , \"seq\" : 11 } ",
+    "{\"currency\":\"USD\",\"minor\":\"1250050\",\"seq\":11}"
+  ],
+  [
+    "jcs_money_012",
+    " { \"minor\" : \"-1250050\" , \"currency\" : \"EUR\" , \"seq\" : 12 } ",
+    "{\"currency\":\"EUR\",\"minor\":\"-1250050\",\"seq\":12}"
+  ],
+  [
+    "jcs_money_013",
+    " { \"minor\" : \"999999999\" , \"currency\" : \"JPY\" , \"seq\" : 13 } ",
+    "{\"currency\":\"JPY\",\"minor\":\"999999999\",\"seq\":13}"
+  ],
+  [
+    "jcs_money_014",
+    " { \"minor\" : \"-999999999\" , \"currency\" : \"KWD\" , \"seq\" : 14 } ",
+    "{\"currency\":\"KWD\",\"minor\":\"-999999999\",\"seq\":14}"
+  ],
+  [
+    "jcs_money_015",
+    " { \"minor\" : \"9007199254740991\" , \"currency\" : \"GBP\" , \"seq\" : 15 } ",
+    "{\"currency\":\"GBP\",\"minor\":\"9007199254740991\",\"seq\":15}"
+  ],
+  [
+    "jcs_money_016",
+    " { \"minor\" : \"-9007199254740991\" , \"currency\" : \"CHF\" , \"seq\" : 16 } ",
+    "{\"currency\":\"CHF\",\"minor\":\"-9007199254740991\",\"seq\":16}"
+  ],
+  [
+    "jcs_money_017",
+    " { \"minor\" : \"9007199254740992\" , \"currency\" : \"CNY\" , \"seq\" : 17 } ",
+    "{\"currency\":\"CNY\",\"minor\":\"9007199254740992\",\"seq\":17}"
+  ],
+  [
+    "jcs_money_018",
+    " { \"minor\" : \"-9007199254740992\" , \"currency\" : \"KZT\" , \"seq\" : 18 } ",
+    "{\"currency\":\"KZT\",\"minor\":\"-9007199254740992\",\"seq\":18}"
+  ],
+  [
+    "jcs_money_019",
+    " { \"minor\" : \"9007199254740993\" , \"currency\" : \"AED\" , \"seq\" : 19 } ",
+    "{\"currency\":\"AED\",\"minor\":\"9007199254740993\",\"seq\":19}"
+  ],
+  [
+    "jcs_money_020",
+    " { \"minor\" : \"-9007199254740993\" , \"currency\" : \"RUB\" , \"seq\" : 20 } ",
+    "{\"currency\":\"RUB\",\"minor\":\"-9007199254740993\",\"seq\":20}"
+  ],
+  [
+    "jcs_money_021",
+    " { \"minor\" : \"9223372036854775807\" , \"currency\" : \"USD\" , \"seq\" : 21 } ",
+    "{\"currency\":\"USD\",\"minor\":\"9223372036854775807\",\"seq\":21}"
+  ],
+  [
+    "jcs_money_022",
+    " { \"minor\" : \"-9223372036854775808\" , \"currency\" : \"EUR\" , \"seq\" : 22 } ",
+    "{\"currency\":\"EUR\",\"minor\":\"-9223372036854775808\",\"seq\":22}"
+  ],
+  [
+    "jcs_money_023",
+    " { \"minor\" : \"0\" , \"currency\" : \"JPY\" , \"seq\" : 23 } ",
+    "{\"currency\":\"JPY\",\"minor\":\"0\",\"seq\":23}"
+  ],
+  [
+    "jcs_money_024",
+    " { \"minor\" : \"1\" , \"currency\" : \"KWD\" , \"seq\" : 24 } ",
+    "{\"currency\":\"KWD\",\"minor\":\"1\",\"seq\":24}"
+  ],
+  [
+    "jcs_money_025",
+    " { \"minor\" : \"-1\" , \"currency\" : \"GBP\" , \"seq\" : 25 } ",
+    "{\"currency\":\"GBP\",\"minor\":\"-1\",\"seq\":25}"
+  ],
+  [
+    "jcs_money_026",
+    " { \"minor\" : \"2\" , \"currency\" : \"CHF\" , \"seq\" : 26 } ",
+    "{\"currency\":\"CHF\",\"minor\":\"2\",\"seq\":26}"
+  ],
+  [
+    "jcs_money_027",
+    " { \"minor\" : \"-2\" , \"currency\" : \"CNY\" , \"seq\" : 27 } ",
+    "{\"currency\":\"CNY\",\"minor\":\"-2\",\"seq\":27}"
+  ],
+  [
+    "jcs_money_028",
+    " { \"minor\" : \"10\" , \"currency\" : \"KZT\" , \"seq\" : 28 } ",
+    "{\"currency\":\"KZT\",\"minor\":\"10\",\"seq\":28}"
+  ],
+  [
+    "jcs_money_029",
+    " { \"minor\" : \"-10\" , \"currency\" : \"AED\" , \"seq\" : 29 } ",
+    "{\"currency\":\"AED\",\"minor\":\"-10\",\"seq\":29}"
+  ],
+  [
+    "jcs_money_030",
+    " { \"minor\" : \"99\" , \"currency\" : \"RUB\" , \"seq\" : 30 } ",
+    "{\"currency\":\"RUB\",\"minor\":\"99\",\"seq\":30}"
+  ],
+  [
+    "jcs_money_031",
+    " { \"minor\" : \"-99\" , \"currency\" : \"USD\" , \"seq\" : 31 } ",
+    "{\"currency\":\"USD\",\"minor\":\"-99\",\"seq\":31}"
+  ],
+  [
+    "jcs_money_032",
+    " { \"minor\" : \"100\" , \"currency\" : \"EUR\" , \"seq\" : 32 } ",
+    "{\"currency\":\"EUR\",\"minor\":\"100\",\"seq\":32}"
+  ],
+  [
+    "jcs_money_033",
+    " { \"minor\" : \"-100\" , \"currency\" : \"JPY\" , \"seq\" : 33 } ",
+    "{\"currency\":\"JPY\",\"minor\":\"-100\",\"seq\":33}"
+  ],
+  [
+    "jcs_money_034",
+    " { \"minor\" : \"1250050\" , \"currency\" : \"KWD\" , \"seq\" : 34 } ",
+    "{\"currency\":\"KWD\",\"minor\":\"1250050\",\"seq\":34}"
+  ],
+  [
+    "jcs_money_035",
+    " { \"minor\" : \"-1250050\" , \"currency\" : \"GBP\" , \"seq\" : 35 } ",
+    "{\"currency\":\"GBP\",\"minor\":\"-1250050\",\"seq\":35}"
+  ],
+  [
+    "jcs_money_036",
+    " { \"minor\" : \"999999999\" , \"currency\" : \"CHF\" , \"seq\" : 36 } ",
+    "{\"currency\":\"CHF\",\"minor\":\"999999999\",\"seq\":36}"
+  ],
+  [
+    "jcs_money_037",
+    " { \"minor\" : \"-999999999\" , \"currency\" : \"CNY\" , \"seq\" : 37 } ",
+    "{\"currency\":\"CNY\",\"minor\":\"-999999999\",\"seq\":37}"
+  ],
+  [
+    "jcs_money_038",
+    " { \"minor\" : \"9007199254740991\" , \"currency\" : \"KZT\" , \"seq\" : 38 } ",
+    "{\"currency\":\"KZT\",\"minor\":\"9007199254740991\",\"seq\":38}"
+  ],
+  [
+    "jcs_money_039",
+    " { \"minor\" : \"-9007199254740991\" , \"currency\" : \"AED\" , \"seq\" : 39 } ",
+    "{\"currency\":\"AED\",\"minor\":\"-9007199254740991\",\"seq\":39}"
+  ],
+  [
+    "jcs_money_040",
+    " { \"minor\" : \"9007199254740992\" , \"currency\" : \"RUB\" , \"seq\" : 40 } ",
+    "{\"currency\":\"RUB\",\"minor\":\"9007199254740992\",\"seq\":40}"
+  ],
+  [
+    "jcs_money_041",
+    " { \"minor\" : \"-9007199254740992\" , \"currency\" : \"USD\" , \"seq\" : 41 } ",
+    "{\"currency\":\"USD\",\"minor\":\"-9007199254740992\",\"seq\":41}"
+  ],
+  [
+    "jcs_money_042",
+    " { \"minor\" : \"9007199254740993\" , \"currency\" : \"EUR\" , \"seq\" : 42 } ",
+    "{\"currency\":\"EUR\",\"minor\":\"9007199254740993\",\"seq\":42}"
+  ],
+  [
+    "jcs_money_043",
+    " { \"minor\" : \"-9007199254740993\" , \"currency\" : \"JPY\" , \"seq\" : 43 } ",
+    "{\"currency\":\"JPY\",\"minor\":\"-9007199254740993\",\"seq\":43}"
+  ],
+  [
+    "jcs_money_044",
+    " { \"minor\" : \"9223372036854775807\" , \"currency\" : \"KWD\" , \"seq\" : 44 } ",
+    "{\"currency\":\"KWD\",\"minor\":\"9223372036854775807\",\"seq\":44}"
+  ],
+  [
+    "jcs_money_045",
+    " { \"minor\" : \"-9223372036854775808\" , \"currency\" : \"GBP\" , \"seq\" : 45 } ",
+    "{\"currency\":\"GBP\",\"minor\":\"-9223372036854775808\",\"seq\":45}"
+  ],
+  [
+    "jcs_money_046",
+    " { \"minor\" : \"0\" , \"currency\" : \"CHF\" , \"seq\" : 46 } ",
+    "{\"currency\":\"CHF\",\"minor\":\"0\",\"seq\":46}"
+  ],
+  [
+    "jcs_money_047",
+    " { \"minor\" : \"1\" , \"currency\" : \"CNY\" , \"seq\" : 47 } ",
+    "{\"currency\":\"CNY\",\"minor\":\"1\",\"seq\":47}"
+  ],
+  [
+    "jcs_money_048",
+    " { \"minor\" : \"-1\" , \"currency\" : \"KZT\" , \"seq\" : 48 } ",
+    "{\"currency\":\"KZT\",\"minor\":\"-1\",\"seq\":48}"
+  ],
+  [
+    "jcs_money_049",
+    " { \"minor\" : \"2\" , \"currency\" : \"AED\" , \"seq\" : 49 } ",
+    "{\"currency\":\"AED\",\"minor\":\"2\",\"seq\":49}"
+  ],
+  [
+    "jcs_money_050",
+    " { \"minor\" : \"-2\" , \"currency\" : \"RUB\" , \"seq\" : 50 } ",
+    "{\"currency\":\"RUB\",\"minor\":\"-2\",\"seq\":50}"
+  ],
+  [
+    "jcs_money_051",
+    " { \"minor\" : \"10\" , \"currency\" : \"USD\" , \"seq\" : 51 } ",
+    "{\"currency\":\"USD\",\"minor\":\"10\",\"seq\":51}"
+  ],
+  [
+    "jcs_money_052",
+    " { \"minor\" : \"-10\" , \"currency\" : \"EUR\" , \"seq\" : 52 } ",
+    "{\"currency\":\"EUR\",\"minor\":\"-10\",\"seq\":52}"
+  ],
+  [
+    "jcs_money_053",
+    " { \"minor\" : \"99\" , \"currency\" : \"JPY\" , \"seq\" : 53 } ",
+    "{\"currency\":\"JPY\",\"minor\":\"99\",\"seq\":53}"
+  ],
+  [
+    "jcs_money_054",
+    " { \"minor\" : \"-99\" , \"currency\" : \"KWD\" , \"seq\" : 54 } ",
+    "{\"currency\":\"KWD\",\"minor\":\"-99\",\"seq\":54}"
+  ],
+  [
+    "jcs_money_055",
+    " { \"minor\" : \"100\" , \"currency\" : \"GBP\" , \"seq\" : 55 } ",
+    "{\"currency\":\"GBP\",\"minor\":\"100\",\"seq\":55}"
+  ],
+  [
+    "jcs_money_056",
+    " { \"minor\" : \"-100\" , \"currency\" : \"CHF\" , \"seq\" : 56 } ",
+    "{\"currency\":\"CHF\",\"minor\":\"-100\",\"seq\":56}"
+  ],
+  [
+    "jcs_money_057",
+    " { \"minor\" : \"1250050\" , \"currency\" : \"CNY\" , \"seq\" : 57 } ",
+    "{\"currency\":\"CNY\",\"minor\":\"1250050\",\"seq\":57}"
+  ],
+  [
+    "jcs_money_058",
+    " { \"minor\" : \"-1250050\" , \"currency\" : \"KZT\" , \"seq\" : 58 } ",
+    "{\"currency\":\"KZT\",\"minor\":\"-1250050\",\"seq\":58}"
+  ],
+  [
+    "jcs_money_059",
+    " { \"minor\" : \"999999999\" , \"currency\" : \"AED\" , \"seq\" : 59 } ",
+    "{\"currency\":\"AED\",\"minor\":\"999999999\",\"seq\":59}"
+  ],
+  [
+    "jcs_money_060",
+    " { \"minor\" : \"-999999999\" , \"currency\" : \"RUB\" , \"seq\" : 60 } ",
+    "{\"currency\":\"RUB\",\"minor\":\"-999999999\",\"seq\":60}"
+  ],
+  [
+    "jcs_money_061",
+    " { \"minor\" : \"9007199254740991\" , \"currency\" : \"USD\" , \"seq\" : 61 } ",
+    "{\"currency\":\"USD\",\"minor\":\"9007199254740991\",\"seq\":61}"
+  ],
+  [
+    "jcs_money_062",
+    " { \"minor\" : \"-9007199254740991\" , \"currency\" : \"EUR\" , \"seq\" : 62 } ",
+    "{\"currency\":\"EUR\",\"minor\":\"-9007199254740991\",\"seq\":62}"
+  ],
+  [
+    "jcs_money_063",
+    " { \"minor\" : \"9007199254740992\" , \"currency\" : \"JPY\" , \"seq\" : 63 } ",
+    "{\"currency\":\"JPY\",\"minor\":\"9007199254740992\",\"seq\":63}"
+  ],
+  [
+    "jcs_money_064",
+    " { \"minor\" : \"-9007199254740992\" , \"currency\" : \"KWD\" , \"seq\" : 64 } ",
+    "{\"currency\":\"KWD\",\"minor\":\"-9007199254740992\",\"seq\":64}"
+  ],
+  [
+    "jcs_money_065",
+    " { \"minor\" : \"9007199254740993\" , \"currency\" : \"GBP\" , \"seq\" : 65 } ",
+    "{\"currency\":\"GBP\",\"minor\":\"9007199254740993\",\"seq\":65}"
+  ],
+  [
+    "jcs_money_066",
+    " { \"minor\" : \"-9007199254740993\" , \"currency\" : \"CHF\" , \"seq\" : 66 } ",
+    "{\"currency\":\"CHF\",\"minor\":\"-9007199254740993\",\"seq\":66}"
+  ],
+  [
+    "jcs_money_067",
+    " { \"minor\" : \"9223372036854775807\" , \"currency\" : \"CNY\" , \"seq\" : 67 } ",
+    "{\"currency\":\"CNY\",\"minor\":\"9223372036854775807\",\"seq\":67}"
+  ],
+  [
+    "jcs_money_068",
+    " { \"minor\" : \"-9223372036854775808\" , \"currency\" : \"KZT\" , \"seq\" : 68 } ",
+    "{\"currency\":\"KZT\",\"minor\":\"-9223372036854775808\",\"seq\":68}"
+  ],
+  [
+    "jcs_money_069",
+    " { \"minor\" : \"0\" , \"currency\" : \"AED\" , \"seq\" : 69 } ",
+    "{\"currency\":\"AED\",\"minor\":\"0\",\"seq\":69}"
+  ],
+  [
+    "jcs_money_070",
+    " { \"minor\" : \"1\" , \"currency\" : \"RUB\" , \"seq\" : 70 } ",
+    "{\"currency\":\"RUB\",\"minor\":\"1\",\"seq\":70}"
+  ],
+  [
+    "jcs_money_071",
+    " { \"minor\" : \"-1\" , \"currency\" : \"USD\" , \"seq\" : 71 } ",
+    "{\"currency\":\"USD\",\"minor\":\"-1\",\"seq\":71}"
+  ],
+  [
+    "jcs_money_072",
+    " { \"minor\" : \"2\" , \"currency\" : \"EUR\" , \"seq\" : 72 } ",
+    "{\"currency\":\"EUR\",\"minor\":\"2\",\"seq\":72}"
+  ],
+  [
+    "jcs_money_073",
+    " { \"minor\" : \"-2\" , \"currency\" : \"JPY\" , \"seq\" : 73 } ",
+    "{\"currency\":\"JPY\",\"minor\":\"-2\",\"seq\":73}"
+  ],
+  [
+    "jcs_money_074",
+    " { \"minor\" : \"10\" , \"currency\" : \"KWD\" , \"seq\" : 74 } ",
+    "{\"currency\":\"KWD\",\"minor\":\"10\",\"seq\":74}"
+  ],
+  [
+    "jcs_money_075",
+    " { \"minor\" : \"-10\" , \"currency\" : \"GBP\" , \"seq\" : 75 } ",
+    "{\"currency\":\"GBP\",\"minor\":\"-10\",\"seq\":75}"
+  ],
+  [
+    "jcs_money_076",
+    " { \"minor\" : \"99\" , \"currency\" : \"CHF\" , \"seq\" : 76 } ",
+    "{\"currency\":\"CHF\",\"minor\":\"99\",\"seq\":76}"
+  ],
+  [
+    "jcs_money_077",
+    " { \"minor\" : \"-99\" , \"currency\" : \"CNY\" , \"seq\" : 77 } ",
+    "{\"currency\":\"CNY\",\"minor\":\"-99\",\"seq\":77}"
+  ],
+  [
+    "jcs_money_078",
+    " { \"minor\" : \"100\" , \"currency\" : \"KZT\" , \"seq\" : 78 } ",
+    "{\"currency\":\"KZT\",\"minor\":\"100\",\"seq\":78}"
+  ],
+  [
+    "jcs_money_079",
+    " { \"minor\" : \"-100\" , \"currency\" : \"AED\" , \"seq\" : 79 } ",
+    "{\"currency\":\"AED\",\"minor\":\"-100\",\"seq\":79}"
+  ],
+  [
+    "jcs_money_080",
+    " { \"minor\" : \"1250050\" , \"currency\" : \"RUB\" , \"seq\" : 80 } ",
+    "{\"currency\":\"RUB\",\"minor\":\"1250050\",\"seq\":80}"
+  ],
+  [
+    "jcs_money_081",
+    " { \"minor\" : \"-1250050\" , \"currency\" : \"USD\" , \"seq\" : 81 } ",
+    "{\"currency\":\"USD\",\"minor\":\"-1250050\",\"seq\":81}"
+  ],
+  [
+    "jcs_money_082",
+    " { \"minor\" : \"999999999\" , \"currency\" : \"EUR\" , \"seq\" : 82 } ",
+    "{\"currency\":\"EUR\",\"minor\":\"999999999\",\"seq\":82}"
+  ],
+  [
+    "jcs_money_083",
+    " { \"minor\" : \"-999999999\" , \"currency\" : \"JPY\" , \"seq\" : 83 } ",
+    "{\"currency\":\"JPY\",\"minor\":\"-999999999\",\"seq\":83}"
+  ],
+  [
+    "jcs_money_084",
+    " { \"minor\" : \"9007199254740991\" , \"currency\" : \"KWD\" , \"seq\" : 84 } ",
+    "{\"currency\":\"KWD\",\"minor\":\"9007199254740991\",\"seq\":84}"
+  ],
+  [
+    "jcs_money_085",
+    " { \"minor\" : \"-9007199254740991\" , \"currency\" : \"GBP\" , \"seq\" : 85 } ",
+    "{\"currency\":\"GBP\",\"minor\":\"-9007199254740991\",\"seq\":85}"
+  ],
+  [
+    "jcs_money_086",
+    " { \"minor\" : \"9007199254740992\" , \"currency\" : \"CHF\" , \"seq\" : 86 } ",
+    "{\"currency\":\"CHF\",\"minor\":\"9007199254740992\",\"seq\":86}"
+  ],
+  [
+    "jcs_money_087",
+    " { \"minor\" : \"-9007199254740992\" , \"currency\" : \"CNY\" , \"seq\" : 87 } ",
+    "{\"currency\":\"CNY\",\"minor\":\"-9007199254740992\",\"seq\":87}"
+  ],
+  [
+    "jcs_money_088",
+    " { \"minor\" : \"9007199254740993\" , \"currency\" : \"KZT\" , \"seq\" : 88 } ",
+    "{\"currency\":\"KZT\",\"minor\":\"9007199254740993\",\"seq\":88}"
+  ],
+  [
+    "jcs_money_089",
+    " { \"minor\" : \"-9007199254740993\" , \"currency\" : \"AED\" , \"seq\" : 89 } ",
+    "{\"currency\":\"AED\",\"minor\":\"-9007199254740993\",\"seq\":89}"
+  ],
+  [
+    "jcs_money_090",
+    " { \"minor\" : \"9223372036854775807\" , \"currency\" : \"RUB\" , \"seq\" : 90 } ",
+    "{\"currency\":\"RUB\",\"minor\":\"9223372036854775807\",\"seq\":90}"
+  ],
+  [
+    "jcs_money_091",
+    " { \"minor\" : \"-9223372036854775808\" , \"currency\" : \"USD\" , \"seq\" : 91 } ",
+    "{\"currency\":\"USD\",\"minor\":\"-9223372036854775808\",\"seq\":91}"
+  ],
+  [
+    "jcs_money_092",
+    " { \"minor\" : \"0\" , \"currency\" : \"EUR\" , \"seq\" : 92 } ",
+    "{\"currency\":\"EUR\",\"minor\":\"0\",\"seq\":92}"
+  ],
+  [
+    "jcs_money_093",
+    " { \"minor\" : \"1\" , \"currency\" : \"JPY\" , \"seq\" : 93 } ",
+    "{\"currency\":\"JPY\",\"minor\":\"1\",\"seq\":93}"
+  ],
+  [
+    "jcs_money_094",
+    " { \"minor\" : \"-1\" , \"currency\" : \"KWD\" , \"seq\" : 94 } ",
+    "{\"currency\":\"KWD\",\"minor\":\"-1\",\"seq\":94}"
+  ],
+  [
+    "jcs_money_095",
+    " { \"minor\" : \"2\" , \"currency\" : \"GBP\" , \"seq\" : 95 } ",
+    "{\"currency\":\"GBP\",\"minor\":\"2\",\"seq\":95}"
+  ],
+  [
+    "jcs_money_096",
+    " { \"minor\" : \"-2\" , \"currency\" : \"CHF\" , \"seq\" : 96 } ",
+    "{\"currency\":\"CHF\",\"minor\":\"-2\",\"seq\":96}"
+  ],
+  [
+    "jcs_money_097",
+    " { \"minor\" : \"10\" , \"currency\" : \"CNY\" , \"seq\" : 97 } ",
+    "{\"currency\":\"CNY\",\"minor\":\"10\",\"seq\":97}"
+  ],
+  [
+    "jcs_money_098",
+    " { \"minor\" : \"-10\" , \"currency\" : \"KZT\" , \"seq\" : 98 } ",
+    "{\"currency\":\"KZT\",\"minor\":\"-10\",\"seq\":98}"
+  ],
+  [
+    "jcs_money_099",
+    " { \"minor\" : \"99\" , \"currency\" : \"AED\" , \"seq\" : 99 } ",
+    "{\"currency\":\"AED\",\"minor\":\"99\",\"seq\":99}"
+  ],
+  [
+    "jcs_nested_000",
+    " { \"z\" : [ 0 , true , null , false ] , \"a\" : { \"k2\" : -50 , \"k1\" : \"v0\" } } ",
+    "{\"a\":{\"k1\":\"v0\",\"k2\":-50},\"z\":[0,true,null,false]}"
+  ],
+  [
+    "jcs_nested_001",
+    " { \"z\" : [ 1 , true , null , false ] , \"a\" : { \"k2\" : -49 , \"k1\" : \"v1\" } } ",
+    "{\"a\":{\"k1\":\"v1\",\"k2\":-49},\"z\":[1,true,null,false]}"
+  ],
+  [
+    "jcs_nested_002",
+    " { \"z\" : [ 2 , true , null , false ] , \"a\" : { \"k2\" : -48 , \"k1\" : \"v2\" } } ",
+    "{\"a\":{\"k1\":\"v2\",\"k2\":-48},\"z\":[2,true,null,false]}"
+  ],
+  [
+    "jcs_nested_003",
+    " { \"z\" : [ 3 , true , null , false ] , \"a\" : { \"k2\" : -47 , \"k1\" : \"v3\" } } ",
+    "{\"a\":{\"k1\":\"v3\",\"k2\":-47},\"z\":[3,true,null,false]}"
+  ],
+  [
+    "jcs_nested_004",
+    " { \"z\" : [ 4 , true , null , false ] , \"a\" : { \"k2\" : -46 , \"k1\" : \"v4\" } } ",
+    "{\"a\":{\"k1\":\"v4\",\"k2\":-46},\"z\":[4,true,null,false]}"
+  ],
+  [
+    "jcs_nested_005",
+    " { \"z\" : [ 5 , true , null , false ] , \"a\" : { \"k2\" : -45 , \"k1\" : \"v5\" } } ",
+    "{\"a\":{\"k1\":\"v5\",\"k2\":-45},\"z\":[5,true,null,false]}"
+  ],
+  [
+    "jcs_nested_006",
+    " { \"z\" : [ 6 , true , null , false ] , \"a\" : { \"k2\" : -44 , \"k1\" : \"v6\" } } ",
+    "{\"a\":{\"k1\":\"v6\",\"k2\":-44},\"z\":[6,true,null,false]}"
+  ],
+  [
+    "jcs_nested_007",
+    " { \"z\" : [ 7 , true , null , false ] , \"a\" : { \"k2\" : -43 , \"k1\" : \"v7\" } } ",
+    "{\"a\":{\"k1\":\"v7\",\"k2\":-43},\"z\":[7,true,null,false]}"
+  ],
+  [
+    "jcs_nested_008",
+    " { \"z\" : [ 8 , true , null , false ] , \"a\" : { \"k2\" : -42 , \"k1\" : \"v8\" } } ",
+    "{\"a\":{\"k1\":\"v8\",\"k2\":-42},\"z\":[8,true,null,false]}"
+  ],
+  [
+    "jcs_nested_009",
+    " { \"z\" : [ 9 , true , null , false ] , \"a\" : { \"k2\" : -41 , \"k1\" : \"v9\" } } ",
+    "{\"a\":{\"k1\":\"v9\",\"k2\":-41},\"z\":[9,true,null,false]}"
+  ],
+  [
+    "jcs_nested_010",
+    " { \"z\" : [ 10 , true , null , false ] , \"a\" : { \"k2\" : -40 , \"k1\" : \"v10\" } } ",
+    "{\"a\":{\"k1\":\"v10\",\"k2\":-40},\"z\":[10,true,null,false]}"
+  ],
+  [
+    "jcs_nested_011",
+    " { \"z\" : [ 11 , true , null , false ] , \"a\" : { \"k2\" : -39 , \"k1\" : \"v11\" } } ",
+    "{\"a\":{\"k1\":\"v11\",\"k2\":-39},\"z\":[11,true,null,false]}"
+  ],
+  [
+    "jcs_nested_012",
+    " { \"z\" : [ 12 , true , null , false ] , \"a\" : { \"k2\" : -38 , \"k1\" : \"v12\" } } ",
+    "{\"a\":{\"k1\":\"v12\",\"k2\":-38},\"z\":[12,true,null,false]}"
+  ],
+  [
+    "jcs_nested_013",
+    " { \"z\" : [ 13 , true , null , false ] , \"a\" : { \"k2\" : -37 , \"k1\" : \"v13\" } } ",
+    "{\"a\":{\"k1\":\"v13\",\"k2\":-37},\"z\":[13,true,null,false]}"
+  ],
+  [
+    "jcs_nested_014",
+    " { \"z\" : [ 14 , true , null , false ] , \"a\" : { \"k2\" : -36 , \"k1\" : \"v14\" } } ",
+    "{\"a\":{\"k1\":\"v14\",\"k2\":-36},\"z\":[14,true,null,false]}"
+  ],
+  [
+    "jcs_nested_015",
+    " { \"z\" : [ 15 , true , null , false ] , \"a\" : { \"k2\" : -35 , \"k1\" : \"v15\" } } ",
+    "{\"a\":{\"k1\":\"v15\",\"k2\":-35},\"z\":[15,true,null,false]}"
+  ],
+  [
+    "jcs_nested_016",
+    " { \"z\" : [ 16 , true , null , false ] , \"a\" : { \"k2\" : -34 , \"k1\" : \"v16\" } } ",
+    "{\"a\":{\"k1\":\"v16\",\"k2\":-34},\"z\":[16,true,null,false]}"
+  ],
+  [
+    "jcs_nested_017",
+    " { \"z\" : [ 17 , true , null , false ] , \"a\" : { \"k2\" : -33 , \"k1\" : \"v17\" } } ",
+    "{\"a\":{\"k1\":\"v17\",\"k2\":-33},\"z\":[17,true,null,false]}"
+  ],
+  [
+    "jcs_nested_018",
+    " { \"z\" : [ 18 , true , null , false ] , \"a\" : { \"k2\" : -32 , \"k1\" : \"v18\" } } ",
+    "{\"a\":{\"k1\":\"v18\",\"k2\":-32},\"z\":[18,true,null,false]}"
+  ],
+  [
+    "jcs_nested_019",
+    " { \"z\" : [ 19 , true , null , false ] , \"a\" : { \"k2\" : -31 , \"k1\" : \"v19\" } } ",
+    "{\"a\":{\"k1\":\"v19\",\"k2\":-31},\"z\":[19,true,null,false]}"
+  ],
+  [
+    "jcs_nested_020",
+    " { \"z\" : [ 20 , true , null , false ] , \"a\" : { \"k2\" : -30 , \"k1\" : \"v20\" } } ",
+    "{\"a\":{\"k1\":\"v20\",\"k2\":-30},\"z\":[20,true,null,false]}"
+  ],
+  [
+    "jcs_nested_021",
+    " { \"z\" : [ 21 , true , null , false ] , \"a\" : { \"k2\" : -29 , \"k1\" : \"v21\" } } ",
+    "{\"a\":{\"k1\":\"v21\",\"k2\":-29},\"z\":[21,true,null,false]}"
+  ],
+  [
+    "jcs_nested_022",
+    " { \"z\" : [ 22 , true , null , false ] , \"a\" : { \"k2\" : -28 , \"k1\" : \"v22\" } } ",
+    "{\"a\":{\"k1\":\"v22\",\"k2\":-28},\"z\":[22,true,null,false]}"
+  ],
+  [
+    "jcs_nested_023",
+    " { \"z\" : [ 23 , true , null , false ] , \"a\" : { \"k2\" : -27 , \"k1\" : \"v23\" } } ",
+    "{\"a\":{\"k1\":\"v23\",\"k2\":-27},\"z\":[23,true,null,false]}"
+  ],
+  [
+    "jcs_nested_024",
+    " { \"z\" : [ 24 , true , null , false ] , \"a\" : { \"k2\" : -26 , \"k1\" : \"v24\" } } ",
+    "{\"a\":{\"k1\":\"v24\",\"k2\":-26},\"z\":[24,true,null,false]}"
+  ],
+  [
+    "jcs_nested_025",
+    " { \"z\" : [ 25 , true , null , false ] , \"a\" : { \"k2\" : -25 , \"k1\" : \"v25\" } } ",
+    "{\"a\":{\"k1\":\"v25\",\"k2\":-25},\"z\":[25,true,null,false]}"
+  ],
+  [
+    "jcs_nested_026",
+    " { \"z\" : [ 26 , true , null , false ] , \"a\" : { \"k2\" : -24 , \"k1\" : \"v26\" } } ",
+    "{\"a\":{\"k1\":\"v26\",\"k2\":-24},\"z\":[26,true,null,false]}"
+  ],
+  [
+    "jcs_nested_027",
+    " { \"z\" : [ 27 , true , null , false ] , \"a\" : { \"k2\" : -23 , \"k1\" : \"v27\" } } ",
+    "{\"a\":{\"k1\":\"v27\",\"k2\":-23},\"z\":[27,true,null,false]}"
+  ],
+  [
+    "jcs_nested_028",
+    " { \"z\" : [ 28 , true , null , false ] , \"a\" : { \"k2\" : -22 , \"k1\" : \"v28\" } } ",
+    "{\"a\":{\"k1\":\"v28\",\"k2\":-22},\"z\":[28,true,null,false]}"
+  ],
+  [
+    "jcs_nested_029",
+    " { \"z\" : [ 29 , true , null , false ] , \"a\" : { \"k2\" : -21 , \"k1\" : \"v29\" } } ",
+    "{\"a\":{\"k1\":\"v29\",\"k2\":-21},\"z\":[29,true,null,false]}"
+  ],
+  [
+    "jcs_nested_030",
+    " { \"z\" : [ 30 , true , null , false ] , \"a\" : { \"k2\" : -20 , \"k1\" : \"v30\" } } ",
+    "{\"a\":{\"k1\":\"v30\",\"k2\":-20},\"z\":[30,true,null,false]}"
+  ],
+  [
+    "jcs_nested_031",
+    " { \"z\" : [ 31 , true , null , false ] , \"a\" : { \"k2\" : -19 , \"k1\" : \"v31\" } } ",
+    "{\"a\":{\"k1\":\"v31\",\"k2\":-19},\"z\":[31,true,null,false]}"
+  ],
+  [
+    "jcs_nested_032",
+    " { \"z\" : [ 32 , true , null , false ] , \"a\" : { \"k2\" : -18 , \"k1\" : \"v32\" } } ",
+    "{\"a\":{\"k1\":\"v32\",\"k2\":-18},\"z\":[32,true,null,false]}"
+  ],
+  [
+    "jcs_nested_033",
+    " { \"z\" : [ 33 , true , null , false ] , \"a\" : { \"k2\" : -17 , \"k1\" : \"v33\" } } ",
+    "{\"a\":{\"k1\":\"v33\",\"k2\":-17},\"z\":[33,true,null,false]}"
+  ],
+  [
+    "jcs_nested_034",
+    " { \"z\" : [ 34 , true , null , false ] , \"a\" : { \"k2\" : -16 , \"k1\" : \"v34\" } } ",
+    "{\"a\":{\"k1\":\"v34\",\"k2\":-16},\"z\":[34,true,null,false]}"
+  ],
+  [
+    "jcs_nested_035",
+    " { \"z\" : [ 35 , true , null , false ] , \"a\" : { \"k2\" : -15 , \"k1\" : \"v35\" } } ",
+    "{\"a\":{\"k1\":\"v35\",\"k2\":-15},\"z\":[35,true,null,false]}"
+  ],
+  [
+    "jcs_nested_036",
+    " { \"z\" : [ 36 , true , null , false ] , \"a\" : { \"k2\" : -14 , \"k1\" : \"v36\" } } ",
+    "{\"a\":{\"k1\":\"v36\",\"k2\":-14},\"z\":[36,true,null,false]}"
+  ],
+  [
+    "jcs_nested_037",
+    " { \"z\" : [ 37 , true , null , false ] , \"a\" : { \"k2\" : -13 , \"k1\" : \"v37\" } } ",
+    "{\"a\":{\"k1\":\"v37\",\"k2\":-13},\"z\":[37,true,null,false]}"
+  ],
+  [
+    "jcs_nested_038",
+    " { \"z\" : [ 38 , true , null , false ] , \"a\" : { \"k2\" : -12 , \"k1\" : \"v38\" } } ",
+    "{\"a\":{\"k1\":\"v38\",\"k2\":-12},\"z\":[38,true,null,false]}"
+  ],
+  [
+    "jcs_nested_039",
+    " { \"z\" : [ 39 , true , null , false ] , \"a\" : { \"k2\" : -11 , \"k1\" : \"v39\" } } ",
+    "{\"a\":{\"k1\":\"v39\",\"k2\":-11},\"z\":[39,true,null,false]}"
+  ],
+  [
+    "jcs_nested_040",
+    " { \"z\" : [ 40 , true , null , false ] , \"a\" : { \"k2\" : -10 , \"k1\" : \"v40\" } } ",
+    "{\"a\":{\"k1\":\"v40\",\"k2\":-10},\"z\":[40,true,null,false]}"
+  ],
+  [
+    "jcs_nested_041",
+    " { \"z\" : [ 41 , true , null , false ] , \"a\" : { \"k2\" : -9 , \"k1\" : \"v41\" } } ",
+    "{\"a\":{\"k1\":\"v41\",\"k2\":-9},\"z\":[41,true,null,false]}"
+  ],
+  [
+    "jcs_nested_042",
+    " { \"z\" : [ 42 , true , null , false ] , \"a\" : { \"k2\" : -8 , \"k1\" : \"v42\" } } ",
+    "{\"a\":{\"k1\":\"v42\",\"k2\":-8},\"z\":[42,true,null,false]}"
+  ],
+  [
+    "jcs_nested_043",
+    " { \"z\" : [ 43 , true , null , false ] , \"a\" : { \"k2\" : -7 , \"k1\" : \"v43\" } } ",
+    "{\"a\":{\"k1\":\"v43\",\"k2\":-7},\"z\":[43,true,null,false]}"
+  ],
+  [
+    "jcs_nested_044",
+    " { \"z\" : [ 44 , true , null , false ] , \"a\" : { \"k2\" : -6 , \"k1\" : \"v44\" } } ",
+    "{\"a\":{\"k1\":\"v44\",\"k2\":-6},\"z\":[44,true,null,false]}"
+  ],
+  [
+    "jcs_nested_045",
+    " { \"z\" : [ 45 , true , null , false ] , \"a\" : { \"k2\" : -5 , \"k1\" : \"v45\" } } ",
+    "{\"a\":{\"k1\":\"v45\",\"k2\":-5},\"z\":[45,true,null,false]}"
+  ],
+  [
+    "jcs_nested_046",
+    " { \"z\" : [ 46 , true , null , false ] , \"a\" : { \"k2\" : -4 , \"k1\" : \"v46\" } } ",
+    "{\"a\":{\"k1\":\"v46\",\"k2\":-4},\"z\":[46,true,null,false]}"
+  ],
+  [
+    "jcs_nested_047",
+    " { \"z\" : [ 47 , true , null , false ] , \"a\" : { \"k2\" : -3 , \"k1\" : \"v47\" } } ",
+    "{\"a\":{\"k1\":\"v47\",\"k2\":-3},\"z\":[47,true,null,false]}"
+  ],
+  [
+    "jcs_nested_048",
+    " { \"z\" : [ 48 , true , null , false ] , \"a\" : { \"k2\" : -2 , \"k1\" : \"v48\" } } ",
+    "{\"a\":{\"k1\":\"v48\",\"k2\":-2},\"z\":[48,true,null,false]}"
+  ],
+  [
+    "jcs_nested_049",
+    " { \"z\" : [ 49 , true , null , false ] , \"a\" : { \"k2\" : -1 , \"k1\" : \"v49\" } } ",
+    "{\"a\":{\"k1\":\"v49\",\"k2\":-1},\"z\":[49,true,null,false]}"
+  ],
+  [
+    "jcs_nested_050",
+    " { \"z\" : [ 50 , true , null , false ] , \"a\" : { \"k2\" : 0 , \"k1\" : \"v50\" } } ",
+    "{\"a\":{\"k1\":\"v50\",\"k2\":0},\"z\":[50,true,null,false]}"
+  ],
+  [
+    "jcs_nested_051",
+    " { \"z\" : [ 51 , true , null , false ] , \"a\" : { \"k2\" : 1 , \"k1\" : \"v51\" } } ",
+    "{\"a\":{\"k1\":\"v51\",\"k2\":1},\"z\":[51,true,null,false]}"
+  ],
+  [
+    "jcs_nested_052",
+    " { \"z\" : [ 52 , true , null , false ] , \"a\" : { \"k2\" : 2 , \"k1\" : \"v52\" } } ",
+    "{\"a\":{\"k1\":\"v52\",\"k2\":2},\"z\":[52,true,null,false]}"
+  ],
+  [
+    "jcs_nested_053",
+    " { \"z\" : [ 53 , true , null , false ] , \"a\" : { \"k2\" : 3 , \"k1\" : \"v53\" } } ",
+    "{\"a\":{\"k1\":\"v53\",\"k2\":3},\"z\":[53,true,null,false]}"
+  ],
+  [
+    "jcs_nested_054",
+    " { \"z\" : [ 54 , true , null , false ] , \"a\" : { \"k2\" : 4 , \"k1\" : \"v54\" } } ",
+    "{\"a\":{\"k1\":\"v54\",\"k2\":4},\"z\":[54,true,null,false]}"
+  ],
+  [
+    "jcs_nested_055",
+    " { \"z\" : [ 55 , true , null , false ] , \"a\" : { \"k2\" : 5 , \"k1\" : \"v55\" } } ",
+    "{\"a\":{\"k1\":\"v55\",\"k2\":5},\"z\":[55,true,null,false]}"
+  ],
+  [
+    "jcs_nested_056",
+    " { \"z\" : [ 56 , true , null , false ] , \"a\" : { \"k2\" : 6 , \"k1\" : \"v56\" } } ",
+    "{\"a\":{\"k1\":\"v56\",\"k2\":6},\"z\":[56,true,null,false]}"
+  ],
+  [
+    "jcs_nested_057",
+    " { \"z\" : [ 57 , true , null , false ] , \"a\" : { \"k2\" : 7 , \"k1\" : \"v57\" } } ",
+    "{\"a\":{\"k1\":\"v57\",\"k2\":7},\"z\":[57,true,null,false]}"
+  ],
+  [
+    "jcs_nested_058",
+    " { \"z\" : [ 58 , true , null , false ] , \"a\" : { \"k2\" : 8 , \"k1\" : \"v58\" } } ",
+    "{\"a\":{\"k1\":\"v58\",\"k2\":8},\"z\":[58,true,null,false]}"
+  ],
+  [
+    "jcs_nested_059",
+    " { \"z\" : [ 59 , true , null , false ] , \"a\" : { \"k2\" : 9 , \"k1\" : \"v59\" } } ",
+    "{\"a\":{\"k1\":\"v59\",\"k2\":9},\"z\":[59,true,null,false]}"
+  ],
+  [
+    "jcs_nested_060",
+    " { \"z\" : [ 60 , true , null , false ] , \"a\" : { \"k2\" : 10 , \"k1\" : \"v60\" } } ",
+    "{\"a\":{\"k1\":\"v60\",\"k2\":10},\"z\":[60,true,null,false]}"
+  ],
+  [
+    "jcs_nested_061",
+    " { \"z\" : [ 61 , true , null , false ] , \"a\" : { \"k2\" : 11 , \"k1\" : \"v61\" } } ",
+    "{\"a\":{\"k1\":\"v61\",\"k2\":11},\"z\":[61,true,null,false]}"
+  ],
+  [
+    "jcs_nested_062",
+    " { \"z\" : [ 62 , true , null , false ] , \"a\" : { \"k2\" : 12 , \"k1\" : \"v62\" } } ",
+    "{\"a\":{\"k1\":\"v62\",\"k2\":12},\"z\":[62,true,null,false]}"
+  ],
+  [
+    "jcs_nested_063",
+    " { \"z\" : [ 63 , true , null , false ] , \"a\" : { \"k2\" : 13 , \"k1\" : \"v63\" } } ",
+    "{\"a\":{\"k1\":\"v63\",\"k2\":13},\"z\":[63,true,null,false]}"
+  ],
+  [
+    "jcs_nested_064",
+    " { \"z\" : [ 64 , true , null , false ] , \"a\" : { \"k2\" : 14 , \"k1\" : \"v64\" } } ",
+    "{\"a\":{\"k1\":\"v64\",\"k2\":14},\"z\":[64,true,null,false]}"
+  ],
+  [
+    "jcs_nested_065",
+    " { \"z\" : [ 65 , true , null , false ] , \"a\" : { \"k2\" : 15 , \"k1\" : \"v65\" } } ",
+    "{\"a\":{\"k1\":\"v65\",\"k2\":15},\"z\":[65,true,null,false]}"
+  ],
+  [
+    "jcs_nested_066",
+    " { \"z\" : [ 66 , true , null , false ] , \"a\" : { \"k2\" : 16 , \"k1\" : \"v66\" } } ",
+    "{\"a\":{\"k1\":\"v66\",\"k2\":16},\"z\":[66,true,null,false]}"
+  ],
+  [
+    "jcs_nested_067",
+    " { \"z\" : [ 67 , true , null , false ] , \"a\" : { \"k2\" : 17 , \"k1\" : \"v67\" } } ",
+    "{\"a\":{\"k1\":\"v67\",\"k2\":17},\"z\":[67,true,null,false]}"
+  ],
+  [
+    "jcs_nested_068",
+    " { \"z\" : [ 68 , true , null , false ] , \"a\" : { \"k2\" : 18 , \"k1\" : \"v68\" } } ",
+    "{\"a\":{\"k1\":\"v68\",\"k2\":18},\"z\":[68,true,null,false]}"
+  ],
+  [
+    "jcs_nested_069",
+    " { \"z\" : [ 69 , true , null , false ] , \"a\" : { \"k2\" : 19 , \"k1\" : \"v69\" } } ",
+    "{\"a\":{\"k1\":\"v69\",\"k2\":19},\"z\":[69,true,null,false]}"
+  ],
+  [
+    "jcs_nested_070",
+    " { \"z\" : [ 70 , true , null , false ] , \"a\" : { \"k2\" : 20 , \"k1\" : \"v70\" } } ",
+    "{\"a\":{\"k1\":\"v70\",\"k2\":20},\"z\":[70,true,null,false]}"
+  ],
+  [
+    "jcs_nested_071",
+    " { \"z\" : [ 71 , true , null , false ] , \"a\" : { \"k2\" : 21 , \"k1\" : \"v71\" } } ",
+    "{\"a\":{\"k1\":\"v71\",\"k2\":21},\"z\":[71,true,null,false]}"
+  ],
+  [
+    "jcs_nested_072",
+    " { \"z\" : [ 72 , true , null , false ] , \"a\" : { \"k2\" : 22 , \"k1\" : \"v72\" } } ",
+    "{\"a\":{\"k1\":\"v72\",\"k2\":22},\"z\":[72,true,null,false]}"
+  ],
+  [
+    "jcs_nested_073",
+    " { \"z\" : [ 73 , true , null , false ] , \"a\" : { \"k2\" : 23 , \"k1\" : \"v73\" } } ",
+    "{\"a\":{\"k1\":\"v73\",\"k2\":23},\"z\":[73,true,null,false]}"
+  ],
+  [
+    "jcs_nested_074",
+    " { \"z\" : [ 74 , true , null , false ] , \"a\" : { \"k2\" : 24 , \"k1\" : \"v74\" } } ",
+    "{\"a\":{\"k1\":\"v74\",\"k2\":24},\"z\":[74,true,null,false]}"
+  ],
+  [
+    "jcs_nested_075",
+    " { \"z\" : [ 75 , true , null , false ] , \"a\" : { \"k2\" : 25 , \"k1\" : \"v75\" } } ",
+    "{\"a\":{\"k1\":\"v75\",\"k2\":25},\"z\":[75,true,null,false]}"
+  ],
+  [
+    "jcs_nested_076",
+    " { \"z\" : [ 76 , true , null , false ] , \"a\" : { \"k2\" : 26 , \"k1\" : \"v76\" } } ",
+    "{\"a\":{\"k1\":\"v76\",\"k2\":26},\"z\":[76,true,null,false]}"
+  ],
+  [
+    "jcs_nested_077",
+    " { \"z\" : [ 77 , true , null , false ] , \"a\" : { \"k2\" : 27 , \"k1\" : \"v77\" } } ",
+    "{\"a\":{\"k1\":\"v77\",\"k2\":27},\"z\":[77,true,null,false]}"
+  ],
+  [
+    "jcs_nested_078",
+    " { \"z\" : [ 78 , true , null , false ] , \"a\" : { \"k2\" : 28 , \"k1\" : \"v78\" } } ",
+    "{\"a\":{\"k1\":\"v78\",\"k2\":28},\"z\":[78,true,null,false]}"
+  ],
+  [
+    "jcs_nested_079",
+    " { \"z\" : [ 79 , true , null , false ] , \"a\" : { \"k2\" : 29 , \"k1\" : \"v79\" } } ",
+    "{\"a\":{\"k1\":\"v79\",\"k2\":29},\"z\":[79,true,null,false]}"
+  ],
+  [
+    "jcs_nested_080",
+    " { \"z\" : [ 80 , true , null , false ] , \"a\" : { \"k2\" : 30 , \"k1\" : \"v80\" } } ",
+    "{\"a\":{\"k1\":\"v80\",\"k2\":30},\"z\":[80,true,null,false]}"
+  ],
+  [
+    "jcs_nested_081",
+    " { \"z\" : [ 81 , true , null , false ] , \"a\" : { \"k2\" : 31 , \"k1\" : \"v81\" } } ",
+    "{\"a\":{\"k1\":\"v81\",\"k2\":31},\"z\":[81,true,null,false]}"
+  ],
+  [
+    "jcs_nested_082",
+    " { \"z\" : [ 82 , true , null , false ] , \"a\" : { \"k2\" : 32 , \"k1\" : \"v82\" } } ",
+    "{\"a\":{\"k1\":\"v82\",\"k2\":32},\"z\":[82,true,null,false]}"
+  ],
+  [
+    "jcs_nested_083",
+    " { \"z\" : [ 83 , true , null , false ] , \"a\" : { \"k2\" : 33 , \"k1\" : \"v83\" } } ",
+    "{\"a\":{\"k1\":\"v83\",\"k2\":33},\"z\":[83,true,null,false]}"
+  ],
+  [
+    "jcs_nested_084",
+    " { \"z\" : [ 84 , true , null , false ] , \"a\" : { \"k2\" : 34 , \"k1\" : \"v84\" } } ",
+    "{\"a\":{\"k1\":\"v84\",\"k2\":34},\"z\":[84,true,null,false]}"
+  ],
+  [
+    "jcs_nested_085",
+    " { \"z\" : [ 85 , true , null , false ] , \"a\" : { \"k2\" : 35 , \"k1\" : \"v85\" } } ",
+    "{\"a\":{\"k1\":\"v85\",\"k2\":35},\"z\":[85,true,null,false]}"
+  ],
+  [
+    "jcs_nested_086",
+    " { \"z\" : [ 86 , true , null , false ] , \"a\" : { \"k2\" : 36 , \"k1\" : \"v86\" } } ",
+    "{\"a\":{\"k1\":\"v86\",\"k2\":36},\"z\":[86,true,null,false]}"
+  ],
+  [
+    "jcs_nested_087",
+    " { \"z\" : [ 87 , true , null , false ] , \"a\" : { \"k2\" : 37 , \"k1\" : \"v87\" } } ",
+    "{\"a\":{\"k1\":\"v87\",\"k2\":37},\"z\":[87,true,null,false]}"
+  ],
+  [
+    "jcs_nested_088",
+    " { \"z\" : [ 88 , true , null , false ] , \"a\" : { \"k2\" : 38 , \"k1\" : \"v88\" } } ",
+    "{\"a\":{\"k1\":\"v88\",\"k2\":38},\"z\":[88,true,null,false]}"
+  ],
+  [
+    "jcs_nested_089",
+    " { \"z\" : [ 89 , true , null , false ] , \"a\" : { \"k2\" : 39 , \"k1\" : \"v89\" } } ",
+    "{\"a\":{\"k1\":\"v89\",\"k2\":39},\"z\":[89,true,null,false]}"
+  ],
+  [
+    "jcs_nested_090",
+    " { \"z\" : [ 90 , true , null , false ] , \"a\" : { \"k2\" : 40 , \"k1\" : \"v90\" } } ",
+    "{\"a\":{\"k1\":\"v90\",\"k2\":40},\"z\":[90,true,null,false]}"
+  ],
+  [
+    "jcs_nested_091",
+    " { \"z\" : [ 91 , true , null , false ] , \"a\" : { \"k2\" : 41 , \"k1\" : \"v91\" } } ",
+    "{\"a\":{\"k1\":\"v91\",\"k2\":41},\"z\":[91,true,null,false]}"
+  ],
+  [
+    "jcs_nested_092",
+    " { \"z\" : [ 92 , true , null , false ] , \"a\" : { \"k2\" : 42 , \"k1\" : \"v92\" } } ",
+    "{\"a\":{\"k1\":\"v92\",\"k2\":42},\"z\":[92,true,null,false]}"
+  ],
+  [
+    "jcs_nested_093",
+    " { \"z\" : [ 93 , true , null , false ] , \"a\" : { \"k2\" : 43 , \"k1\" : \"v93\" } } ",
+    "{\"a\":{\"k1\":\"v93\",\"k2\":43},\"z\":[93,true,null,false]}"
+  ],
+  [
+    "jcs_nested_094",
+    " { \"z\" : [ 94 , true , null , false ] , \"a\" : { \"k2\" : 44 , \"k1\" : \"v94\" } } ",
+    "{\"a\":{\"k1\":\"v94\",\"k2\":44},\"z\":[94,true,null,false]}"
+  ],
+  [
+    "jcs_nested_095",
+    " { \"z\" : [ 95 , true , null , false ] , \"a\" : { \"k2\" : 45 , \"k1\" : \"v95\" } } ",
+    "{\"a\":{\"k1\":\"v95\",\"k2\":45},\"z\":[95,true,null,false]}"
+  ],
+  [
+    "jcs_nested_096",
+    " { \"z\" : [ 96 , true , null , false ] , \"a\" : { \"k2\" : 46 , \"k1\" : \"v96\" } } ",
+    "{\"a\":{\"k1\":\"v96\",\"k2\":46},\"z\":[96,true,null,false]}"
+  ],
+  [
+    "jcs_nested_097",
+    " { \"z\" : [ 97 , true , null , false ] , \"a\" : { \"k2\" : 47 , \"k1\" : \"v97\" } } ",
+    "{\"a\":{\"k1\":\"v97\",\"k2\":47},\"z\":[97,true,null,false]}"
+  ],
+  [
+    "jcs_nested_098",
+    " { \"z\" : [ 98 , true , null , false ] , \"a\" : { \"k2\" : 48 , \"k1\" : \"v98\" } } ",
+    "{\"a\":{\"k1\":\"v98\",\"k2\":48},\"z\":[98,true,null,false]}"
+  ],
+  [
+    "jcs_nested_099",
+    " { \"z\" : [ 99 , true , null , false ] , \"a\" : { \"k2\" : 49 , \"k1\" : \"v99\" } } ",
+    "{\"a\":{\"k1\":\"v99\",\"k2\":49},\"z\":[99,true,null,false]}"
+  ],
+  [
+    "jcs_esc_nl",
+    "{\"b\":\"\\/\",\"a\":\"\\u000a\"}",
+    "{\"a\":\"\\n\",\"b\":\"/\"}"
+  ],
+  [
+    "jcs_esc_tab",
+    "{\"a\":\"\\u0009\"}",
+    "{\"a\":\"\\t\"}"
+  ],
+  [
+    "jcs_esc_cr",
+    "{\"a\":\"\\u000d\"}",
+    "{\"a\":\"\\r\"}"
+  ],
+  [
+    "jcs_esc_bs",
+    "{\"a\":\"\\u0008\"}",
+    "{\"a\":\"\\b\"}"
+  ],
+  [
+    "jcs_esc_ff",
+    "{\"a\":\"\\u000c\"}",
+    "{\"a\":\"\\f\"}"
+  ],
+  [
+    "jcs_esc_quote",
+    "{\"a\":\"\\\"\"}",
+    "{\"a\":\"\\\"\"}"
+  ],
+  [
+    "jcs_esc_backslash",
+    "{\"a\":\"\\\\\"}",
+    "{\"a\":\"\\\\\"}"
+  ],
+  [
+    "jcs_safe_pos",
+    "9007199254740991",
+    "9007199254740991"
+  ],
+  [
+    "jcs_safe_neg",
+    "-9007199254740991",
+    "-9007199254740991"
+  ],
+  [
+    "jcs_str_big",
+    "\"9007199254740993\"",
+    "\"9007199254740993\""
+  ],
+  [
+    "jcs_str_neg_big",
+    "\"-9007199254740993\"",
+    "\"-9007199254740993\""
+  ],
+  [
+    "jcs_empty_obj",
+    " { } ",
+    "{}"
+  ],
+  [
+    "jcs_empty_arr",
+    " [ ] ",
+    "[]"
+  ],
+  [
+    "jcs_num_keys",
+    "{\"10\":1,\"2\":2,\"1\":3,\"0\":4}",
+    "{\"0\":4,\"1\":3,\"10\":1,\"2\":2}"
+  ],
+  [
+    "jcs_bool_t",
+    " true ",
+    "true"
+  ],
+  [
+    "jcs_bool_f",
+    " false ",
+    "false"
+  ],
+  [
+    "jcs_null",
+    " null ",
+    "null"
+  ],
+  [
+    "jcs_zero",
+    " 0 ",
+    "0"
+  ],
+  [
+    "jcs_surrogate_order",
+    "{\"\":1,\"😀\":2}",
+    "{\"😀\":2,\"\":1}"
+  ],
+  [
+    "jcs_cyrillic",
+    "{\"я\":1,\"а\":2}",
+    "{\"а\":2,\"я\":1}"
+  ],
+  [
+    "jcs_inv_dup_0",
+    "{\"a\":1,\"a\":2}",
+    {
+      "error_code": "INVALID_JSON",
+      "status": 422,
+      "type": "urn:paritone:problem:INVALID_JSON",
+      "title": "INVALID JSON"
+    }
+  ],
+  [
+    "jcs_inv_dup_esc",
+    "{\"a\":0,\"\\u0061\":1}",
+    {
+      "error_code": "INVALID_JSON",
+      "status": 422,
+      "type": "urn:paritone:problem:INVALID_JSON",
+      "title": "INVALID JSON"
+    }
+  ],
+  [
+    "jcs_inv_neg_zero",
+    "-0.0",
+    {
+      "error_code": "INVALID_JSON",
+      "status": 422,
+      "type": "urn:paritone:problem:INVALID_JSON",
+      "title": "INVALID JSON"
+    }
+  ],
+  [
+    "jcs_inv_float_10",
+    "1.0",
+    {
+      "error_code": "INVALID_JSON",
+      "status": 422,
+      "type": "urn:paritone:problem:INVALID_JSON",
+      "title": "INVALID JSON"
+    }
+  ],
+  [
+    "jcs_inv_exp",
+    "1E3",
+    {
+      "error_code": "INVALID_JSON",
+      "status": 422,
+      "type": "urn:paritone:problem:INVALID_JSON",
+      "title": "INVALID JSON"
+    }
+  ],
+  [
+    "jcs_inv_unsafe_pos",
+    "9007199254740992",
+    {
+      "error_code": "INVALID_JSON",
+      "status": 422,
+      "type": "urn:paritone:problem:INVALID_JSON",
+      "title": "INVALID JSON"
+    }
+  ],
+  [
+    "jcs_inv_unsafe_pos_3",
+    "9007199254740993",
+    {
+      "error_code": "INVALID_JSON",
+      "status": 422,
+      "type": "urn:paritone:problem:INVALID_JSON",
+      "title": "INVALID JSON"
+    }
+  ],
+  [
+    "jcs_inv_unsafe_neg",
+    "-9007199254740992",
+    {
+      "error_code": "INVALID_JSON",
+      "status": 422,
+      "type": "urn:paritone:problem:INVALID_JSON",
+      "title": "INVALID JSON"
+    }
+  ],
+  [
+    "jcs_inv_lone_hi",
+    "\"\\ud800\"",
+    {
+      "error_code": "INVALID_JSON",
+      "status": 422,
+      "type": "urn:paritone:problem:INVALID_JSON",
+      "title": "INVALID JSON"
+    }
+  ],
+  [
+    "jcs_inv_lone_lo",
+    "\"\\udc00\"",
+    {
+      "error_code": "INVALID_JSON",
+      "status": 422,
+      "type": "urn:paritone:problem:INVALID_JSON",
+      "title": "INVALID JSON"
+    }
+  ],
+  [
+    "jcs_inv_trailing_comma_arr",
+    "[1,]",
+    {
+      "error_code": "INVALID_JSON",
+      "status": 422,
+      "type": "urn:paritone:problem:INVALID_JSON",
+      "title": "INVALID JSON"
+    }
+  ],
+  [
+    "jcs_inv_trailing_comma_obj",
+    "{\"a\":1,}",
+    {
+      "error_code": "INVALID_JSON",
+      "status": 422,
+      "type": "urn:paritone:problem:INVALID_JSON",
+      "title": "INVALID JSON"
+    }
+  ],
+  [
+    "jcs_inv_multi_root",
+    "true false",
+    {
+      "error_code": "INVALID_JSON",
+      "status": 422,
+      "type": "urn:paritone:problem:INVALID_JSON",
+      "title": "INVALID JSON"
+    }
+  ],
+  [
+    "jcs_inv_empty",
+    "",
+    {
+      "error_code": "INVALID_JSON",
+      "status": 422,
+      "type": "urn:paritone:problem:INVALID_JSON",
+      "title": "INVALID JSON"
+    }
+  ],
+  [
+    "jcs_inv_plus",
+    "+1",
+    {
+      "error_code": "INVALID_JSON",
+      "status": 422,
+      "type": "urn:paritone:problem:INVALID_JSON",
+      "title": "INVALID JSON"
+    }
+  ],
+  [
+    "jcs_inv_leading_zero",
+    "01",
+    {
+      "error_code": "INVALID_JSON",
+      "status": 422,
+      "type": "urn:paritone:problem:INVALID_JSON",
+      "title": "INVALID JSON"
+    }
+  ],
+  [
+    "jcs_inv_single_quote",
+    "'a'",
+    {
+      "error_code": "INVALID_JSON",
+      "status": 422,
+      "type": "urn:paritone:problem:INVALID_JSON",
+      "title": "INVALID JSON"
+    }
+  ],
+  [
+    "jcs_inv_unquoted_key",
+    "{a:1}",
+    {
+      "error_code": "INVALID_JSON",
+      "status": 422,
+      "type": "urn:paritone:problem:INVALID_JSON",
+      "title": "INVALID JSON"
+    }
+  ],
+  [
+    "jcs_inv_nan",
+    "NaN",
+    {
+      "error_code": "INVALID_JSON",
+      "status": 422,
+      "type": "urn:paritone:problem:INVALID_JSON",
+      "title": "INVALID JSON"
+    }
+  ],
+  [
+    "jcs_inv_inf",
+    "Infinity",
+    {
+      "error_code": "INVALID_JSON",
+      "status": 422,
+      "type": "urn:paritone:problem:INVALID_JSON",
+      "title": "INVALID JSON"
+    }
+  ]
+]
