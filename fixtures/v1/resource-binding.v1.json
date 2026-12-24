@@ -1,0 +1,372 @@
+{
+  "spec": "axioma.resource-binding.v1",
+  "version": "v1",
+  "cases": [
+    {
+      "id": "i2_baseline_all_versions_match",
+      "format": "axioma.resource-binding.v1",
+      "operation_ref": "op_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+      "request_ref": "req-001",
+      "is_retry_after_refusal": false,
+      "outcome_reconciled": false,
+      "request_versions": {
+        "binding_version": 12,
+        "placement_epoch": 4,
+        "policy_epoch": 6,
+        "staff_epoch": 9
+      },
+      "current_versions": {
+        "binding_version": 12,
+        "placement_epoch": 4,
+        "policy_epoch": 6,
+        "staff_epoch": 9
+      },
+      "expected": {
+        "decision": "allow",
+        "error_code": null,
+        "http_status": 200,
+        "action": "proceed",
+        "write_allowed": true,
+        "retry_requires_outcome_reconciliation": false
+      }
+    },
+    {
+      "id": "i2_placement_epoch_4_to_5",
+      "format": "axioma.resource-binding.v1",
+      "operation_ref": "op_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+      "request_ref": "req-002",
+      "is_retry_after_refusal": false,
+      "outcome_reconciled": false,
+      "request_versions": {
+        "binding_version": 12,
+        "placement_epoch": 4,
+        "policy_epoch": 6,
+        "staff_epoch": 9
+      },
+      "current_versions": {
+        "binding_version": 12,
+        "placement_epoch": 5,
+        "policy_epoch": 6,
+        "staff_epoch": 9
+      },
+      "expected": {
+        "decision": "deny",
+        "error_code": "RESOURCE_ADMISSION_REQUIRED",
+        "http_status": 409,
+        "action": "re_admit_resource",
+        "write_allowed": false,
+        "retry_requires_outcome_reconciliation": true
+      }
+    },
+    {
+      "id": "i2_policy_epoch_6_to_7",
+      "format": "axioma.resource-binding.v1",
+      "operation_ref": "op_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+      "request_ref": "req-003",
+      "is_retry_after_refusal": false,
+      "outcome_reconciled": false,
+      "request_versions": {
+        "binding_version": 12,
+        "placement_epoch": 4,
+        "policy_epoch": 6,
+        "staff_epoch": 9
+      },
+      "current_versions": {
+        "binding_version": 12,
+        "placement_epoch": 4,
+        "policy_epoch": 7,
+        "staff_epoch": 9
+      },
+      "expected": {
+        "decision": "deny",
+        "error_code": "AUTHORITY_REEVALUATION_REQUIRED",
+        "http_status": 409,
+        "action": "reevaluate_authority",
+        "write_allowed": false,
+        "retry_requires_outcome_reconciliation": true
+      }
+    },
+    {
+      "id": "i2_staff_epoch_9_to_10",
+      "format": "axioma.resource-binding.v1",
+      "operation_ref": "op_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+      "request_ref": "req-004",
+      "is_retry_after_refusal": false,
+      "outcome_reconciled": false,
+      "request_versions": {
+        "binding_version": 12,
+        "placement_epoch": 4,
+        "policy_epoch": 6,
+        "staff_epoch": 9
+      },
+      "current_versions": {
+        "binding_version": 12,
+        "placement_epoch": 4,
+        "policy_epoch": 6,
+        "staff_epoch": 10
+      },
+      "expected": {
+        "decision": "deny",
+        "error_code": "AUTHORITY_REEVALUATION_REQUIRED",
+        "http_status": 409,
+        "action": "reevaluate_authority",
+        "write_allowed": false,
+        "retry_requires_outcome_reconciliation": true
+      }
+    },
+    {
+      "id": "i2_route_only_12_to_13",
+      "format": "axioma.resource-binding.v1",
+      "operation_ref": "op_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+      "request_ref": "req-005",
+      "is_retry_after_refusal": false,
+      "outcome_reconciled": false,
+      "request_versions": {
+        "binding_version": 12,
+        "placement_epoch": 4,
+        "policy_epoch": 6,
+        "staff_epoch": 9
+      },
+      "current_versions": {
+        "binding_version": 13,
+        "placement_epoch": 4,
+        "policy_epoch": 6,
+        "staff_epoch": 9
+      },
+      "expected": {
+        "decision": "deny",
+        "error_code": "TARGET_RESOLUTION_REQUIRED",
+        "http_status": 409,
+        "action": "resolve_target",
+        "write_allowed": false,
+        "retry_requires_outcome_reconciliation": true
+      }
+    },
+    {
+      "id": "negative_numeric_equality_cross_field_policy_eq_route",
+      "format": "axioma.resource-binding.v1",
+      "operation_ref": "op_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+      "request_ref": "req-006",
+      "is_retry_after_refusal": false,
+      "outcome_reconciled": false,
+      "request_versions": {
+        "binding_version": 12,
+        "placement_epoch": 4,
+        "policy_epoch": 12,
+        "staff_epoch": 9
+      },
+      "current_versions": {
+        "binding_version": 12,
+        "placement_epoch": 4,
+        "policy_epoch": 6,
+        "staff_epoch": 9
+      },
+      "expected": {
+        "decision": "deny",
+        "error_code": "AUTHORITY_REEVALUATION_REQUIRED",
+        "http_status": 409,
+        "action": "reevaluate_authority",
+        "write_allowed": false,
+        "retry_requires_outcome_reconciliation": true
+      }
+    },
+    {
+      "id": "i2_recovery_generation_mismatch",
+      "format": "axioma.resource-binding.v1",
+      "operation_ref": "op_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+      "request_ref": "req-007",
+      "is_retry_after_refusal": false,
+      "outcome_reconciled": false,
+      "request_versions": {
+        "binding_version": 12,
+        "placement_epoch": 4,
+        "recovery_generation": 2,
+        "policy_epoch": 6,
+        "staff_epoch": 9
+      },
+      "current_versions": {
+        "binding_version": 12,
+        "placement_epoch": 4,
+        "recovery_generation": 3,
+        "policy_epoch": 6,
+        "staff_epoch": 9
+      },
+      "expected": {
+        "decision": "deny",
+        "error_code": "RESOURCE_ADMISSION_REQUIRED",
+        "http_status": 409,
+        "action": "re_admit_resource",
+        "write_allowed": false,
+        "retry_requires_outcome_reconciliation": true
+      }
+    },
+    {
+      "id": "i2_venue_authority_epoch_mismatch",
+      "format": "axioma.resource-binding.v1",
+      "operation_ref": "op_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+      "request_ref": "req-008",
+      "is_retry_after_refusal": false,
+      "outcome_reconciled": false,
+      "request_versions": {
+        "binding_version": 12,
+        "placement_epoch": 4,
+        "policy_epoch": 6,
+        "staff_epoch": 9,
+        "venue_authority_epoch": 1
+      },
+      "current_versions": {
+        "binding_version": 12,
+        "placement_epoch": 4,
+        "policy_epoch": 6,
+        "staff_epoch": 9,
+        "venue_authority_epoch": 2
+      },
+      "expected": {
+        "decision": "deny",
+        "error_code": "AUTHORITY_REEVALUATION_REQUIRED",
+        "http_status": 409,
+        "action": "reevaluate_authority",
+        "write_allowed": false,
+        "retry_requires_outcome_reconciliation": true
+      }
+    },
+    {
+      "id": "negative_unknown_context_version",
+      "format": "axioma.resource-binding.v99",
+      "operation_ref": "op_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+      "request_ref": "req-009",
+      "is_retry_after_refusal": false,
+      "outcome_reconciled": false,
+      "request_versions": {
+        "binding_version": 12,
+        "placement_epoch": 4,
+        "policy_epoch": 6,
+        "staff_epoch": 9
+      },
+      "current_versions": {
+        "binding_version": 12,
+        "placement_epoch": 4,
+        "policy_epoch": 6,
+        "staff_epoch": 9
+      },
+      "expected": {
+        "decision": "deny",
+        "error_code": "UNKNOWN_CONTEXT_VERSION",
+        "http_status": 422,
+        "action": "deny_unknown_version",
+        "write_allowed": false,
+        "retry_requires_outcome_reconciliation": false
+      }
+    },
+    {
+      "id": "legacy_format_incomplete_missing_policy_and_staff",
+      "format": "tenant.context/1",
+      "operation_ref": "op_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+      "request_ref": "req-010",
+      "is_retry_after_refusal": false,
+      "outcome_reconciled": false,
+      "request_versions": {
+        "binding_version": 12,
+        "placement_epoch": 4
+      },
+      "current_versions": {
+        "binding_version": 12,
+        "placement_epoch": 4,
+        "policy_epoch": 6,
+        "staff_epoch": 9
+      },
+      "expected": {
+        "decision": "deny",
+        "error_code": "LEGACY_MEANING_INCOMPLETE",
+        "http_status": 422,
+        "action": "deny_incomplete_legacy",
+        "write_allowed": false,
+        "retry_requires_outcome_reconciliation": false
+      }
+    },
+    {
+      "id": "legacy_format_complete_meaning_recovered",
+      "format": "tenant.context/1",
+      "operation_ref": "op_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+      "request_ref": "req-011",
+      "is_retry_after_refusal": false,
+      "outcome_reconciled": false,
+      "request_versions": {
+        "binding_version": 12,
+        "placement_epoch": 4,
+        "policy_epoch": 6,
+        "staff_epoch": 9
+      },
+      "current_versions": {
+        "binding_version": 12,
+        "placement_epoch": 4,
+        "policy_epoch": 6,
+        "staff_epoch": 9
+      },
+      "expected": {
+        "decision": "allow",
+        "error_code": null,
+        "http_status": 200,
+        "action": "proceed",
+        "write_allowed": true,
+        "retry_requires_outcome_reconciliation": false
+      }
+    },
+    {
+      "id": "i2_retry_without_reconciliation_denied",
+      "format": "axioma.resource-binding.v1",
+      "operation_ref": "op_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+      "request_ref": "req-012",
+      "is_retry_after_refusal": true,
+      "outcome_reconciled": false,
+      "request_versions": {
+        "binding_version": 13,
+        "placement_epoch": 5,
+        "policy_epoch": 7,
+        "staff_epoch": 10
+      },
+      "current_versions": {
+        "binding_version": 13,
+        "placement_epoch": 5,
+        "policy_epoch": 7,
+        "staff_epoch": 10
+      },
+      "expected": {
+        "decision": "deny",
+        "error_code": "RECONCILIATION_REQUIRED",
+        "http_status": 409,
+        "action": "reconcile_outcome_first",
+        "write_allowed": false,
+        "retry_requires_outcome_reconciliation": true
+      }
+    },
+    {
+      "id": "i2_retry_after_reconciliation_allowed",
+      "format": "axioma.resource-binding.v1",
+      "operation_ref": "op_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+      "request_ref": "req-013",
+      "is_retry_after_refusal": true,
+      "outcome_reconciled": true,
+      "request_versions": {
+        "binding_version": 13,
+        "placement_epoch": 5,
+        "policy_epoch": 7,
+        "staff_epoch": 10
+      },
+      "current_versions": {
+        "binding_version": 13,
+        "placement_epoch": 5,
+        "policy_epoch": 7,
+        "staff_epoch": 10
+      },
+      "expected": {
+        "decision": "allow",
+        "error_code": null,
+        "http_status": 200,
+        "action": "proceed",
+        "write_allowed": true,
+        "retry_requires_outcome_reconciliation": false
+      }
+    }
+  ]
+}

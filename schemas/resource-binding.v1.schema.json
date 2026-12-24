@@ -1,0 +1,134 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.axioma.dev/paritone/resource-binding.v1.schema.json",
+  "title": "Paritone Resource Binding Versions Contract v1",
+  "description": "Additive contract separating route (binding_version), resource placement (placement_epoch / recovery_generation), policy (policy_epoch), staff (staff_epoch), and venue authority (venue_authority_epoch) versions.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "spec",
+    "version",
+    "compatibility",
+    "version_fields",
+    "change_reactions",
+    "legacy_format_rules",
+    "retry_rules",
+    "error_codes"
+  ],
+  "properties": {
+    "spec": { "const": "axioma.resource-binding.v1" },
+    "version": { "const": "v1" },
+    "compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "preserves_tenant_guc_v1",
+        "preserves_sibling_auth_v1",
+        "numeric_equality_across_fields_valid",
+        "unknown_version_policy",
+        "fallback_on_incompatible_consumer"
+      ],
+      "properties": {
+        "preserves_tenant_guc_v1": { "const": true },
+        "preserves_sibling_auth_v1": { "const": true },
+        "numeric_equality_across_fields_valid": { "const": false },
+        "unknown_version_policy": { "const": "deny_fail_closed" },
+        "fallback_on_incompatible_consumer": { "const": "hold-previous-contract-and-retain-rejected-example" }
+      }
+    },
+    "version_fields": {
+      "type": "object",
+      "minProperties": 4,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["domain", "source", "guc_or_claim", "mismatch_error_code", "mismatch_action", "http_status"],
+        "properties": {
+          "domain": { "type": "string", "minLength": 1 },
+          "source": { "type": "string", "minLength": 1 },
+          "guc_or_claim": { "type": ["string", "null"], "minLength": 1 },
+          "mismatch_error_code": { "type": "string", "minLength": 1 },
+          "mismatch_action": { "type": "string", "minLength": 1 },
+          "http_status": { "type": "integer", "minimum": 400, "maximum": 599 }
+        }
+      }
+    },
+    "change_reactions": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "placement_changed",
+        "recovery_generation_changed",
+        "policy_changed",
+        "staff_changed",
+        "route_changed",
+        "venue_authority_changed",
+        "unknown_version",
+        "legacy_incomplete"
+      ],
+      "properties": {
+        "placement_changed": { "$ref": "#/$defs/reaction" },
+        "recovery_generation_changed": { "$ref": "#/$defs/reaction" },
+        "policy_changed": { "$ref": "#/$defs/reaction" },
+        "staff_changed": { "$ref": "#/$defs/reaction" },
+        "route_changed": { "$ref": "#/$defs/reaction" },
+        "venue_authority_changed": { "$ref": "#/$defs/reaction" },
+        "unknown_version": { "$ref": "#/$defs/reaction" },
+        "legacy_incomplete": { "$ref": "#/$defs/reaction" }
+      }
+    },
+    "legacy_format_rules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["supported_legacy_formats", "require_full_meaning_recovery", "incomplete_error_code", "incomplete_http_status", "notes"],
+      "properties": {
+        "supported_legacy_formats": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": { "type": "string", "minLength": 1 }
+        },
+        "require_full_meaning_recovery": { "const": true },
+        "incomplete_error_code": { "type": "string", "minLength": 1 },
+        "incomplete_http_status": { "type": "integer", "minimum": 400, "maximum": 599 },
+        "notes": { "type": "string", "minLength": 1 }
+      }
+    },
+    "retry_rules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["require_outcome_reconciliation_before_retry", "missing_reconciliation_error_code", "missing_reconciliation_http_status", "preserve_operation_ref", "rotate_request_ref"],
+      "properties": {
+        "require_outcome_reconciliation_before_retry": { "const": true },
+        "missing_reconciliation_error_code": { "const": "RECONCILIATION_REQUIRED" },
+        "missing_reconciliation_http_status": { "const": 409 },
+        "preserve_operation_ref": { "const": true },
+        "rotate_request_ref": { "const": true }
+      }
+    },
+    "error_codes": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 400,
+        "maximum": 599
+      }
+    }
+  },
+  "$defs": {
+    "reaction": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["decision", "error_code", "http_status", "action", "write_allowed", "retry_requires_outcome_reconciliation"],
+      "properties": {
+        "decision": { "const": "deny" },
+        "error_code": { "type": "string", "minLength": 1 },
+        "http_status": { "type": "integer", "minimum": 400, "maximum": 599 },
+        "action": { "type": "string", "minLength": 1 },
+        "write_allowed": { "const": false },
+        "retry_requires_outcome_reconciliation": { "type": "boolean" }
+      }
+    }
+  }
+}

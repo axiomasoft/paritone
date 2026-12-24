@@ -60,6 +60,28 @@ final class WireTest extends TestCase
             self::assertFalse($rules[$failClosedRule]['fallback_to_central'] ?? true);
         }
         self::assertNotEmpty($bindings['negative_pairs'] ?? []);
+
+        $resource = $wire->registry('resource-binding.v1');
+        self::assertSame('axioma.resource-binding.v1', $resource['spec'] ?? null);
+        $fields = $resource['version_fields'] ?? null;
+        self::assertIsArray($fields);
+        foreach (['binding_version', 'placement_epoch', 'recovery_generation', 'policy_epoch', 'staff_epoch', 'venue_authority_epoch'] as $field) {
+            self::assertArrayHasKey($field, $fields);
+        }
+        $compat = $resource['compatibility'] ?? null;
+        self::assertIsArray($compat);
+        self::assertFalse($compat['numeric_equality_across_fields_valid'] ?? true);
+        $reactions = $resource['change_reactions'] ?? null;
+        self::assertIsArray($reactions);
+        self::assertSame('re_admit_resource', $reactions['placement_changed']['action'] ?? null);
+        self::assertSame('reevaluate_authority', $reactions['policy_changed']['action'] ?? null);
+        self::assertSame('reevaluate_authority', $reactions['staff_changed']['action'] ?? null);
+        self::assertSame('resolve_target', $reactions['route_changed']['action'] ?? null);
+        foreach ($reactions as $reaction) {
+            self::assertIsArray($reaction);
+            self::assertSame('deny', $reaction['decision'] ?? null);
+            self::assertFalse($reaction['write_allowed'] ?? true);
+        }
     }
 
     public function testDuplicateEscapedKeyIsRejected(): void

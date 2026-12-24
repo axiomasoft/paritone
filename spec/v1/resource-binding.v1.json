@@ -1,0 +1,151 @@
+{
+  "spec": "axioma.resource-binding.v1",
+  "version": "v1",
+  "compatibility": {
+    "preserves_tenant_guc_v1": true,
+    "preserves_sibling_auth_v1": true,
+    "numeric_equality_across_fields_valid": false,
+    "unknown_version_policy": "deny_fail_closed",
+    "fallback_on_incompatible_consumer": "hold-previous-contract-and-retain-rejected-example"
+  },
+  "version_fields": {
+    "binding_version": {
+      "domain": "route",
+      "source": "Router decision registry (placement/route revision)",
+      "guc_or_claim": "routeRevision",
+      "mismatch_error_code": "TARGET_RESOLUTION_REQUIRED",
+      "mismatch_action": "resolve_target",
+      "http_status": 409
+    },
+    "placement_epoch": {
+      "domain": "resource",
+      "source": "Database placement registry",
+      "guc_or_claim": "axioma.placement_epoch",
+      "mismatch_error_code": "RESOURCE_ADMISSION_REQUIRED",
+      "mismatch_action": "re_admit_resource",
+      "http_status": 409
+    },
+    "recovery_generation": {
+      "domain": "resource",
+      "source": "Recovered resource binding (Flex CellTenantBinding.recoveryGeneration)",
+      "guc_or_claim": "recoveryGeneration",
+      "mismatch_error_code": "RESOURCE_ADMISSION_REQUIRED",
+      "mismatch_action": "re_admit_resource",
+      "http_status": 409
+    },
+    "policy_epoch": {
+      "domain": "policy",
+      "source": "Authorization policy service (sibling_policy_epoch / org policy)",
+      "guc_or_claim": "sibling_policy_epoch",
+      "mismatch_error_code": "AUTHORITY_REEVALUATION_REQUIRED",
+      "mismatch_action": "reevaluate_authority",
+      "http_status": 409
+    },
+    "staff_epoch": {
+      "domain": "staff",
+      "source": "Staff/role membership authority service",
+      "guc_or_claim": null,
+      "mismatch_error_code": "AUTHORITY_REEVALUATION_REQUIRED",
+      "mismatch_action": "reevaluate_authority",
+      "http_status": 409
+    },
+    "venue_authority_epoch": {
+      "domain": "venue_authority",
+      "source": "aiResto venue executor authority service",
+      "guc_or_claim": null,
+      "mismatch_error_code": "AUTHORITY_REEVALUATION_REQUIRED",
+      "mismatch_action": "reevaluate_authority",
+      "http_status": 409
+    }
+  },
+  "change_reactions": {
+    "placement_changed": {
+      "decision": "deny",
+      "error_code": "RESOURCE_ADMISSION_REQUIRED",
+      "http_status": 409,
+      "action": "re_admit_resource",
+      "write_allowed": false,
+      "retry_requires_outcome_reconciliation": true
+    },
+    "recovery_generation_changed": {
+      "decision": "deny",
+      "error_code": "RESOURCE_ADMISSION_REQUIRED",
+      "http_status": 409,
+      "action": "re_admit_resource",
+      "write_allowed": false,
+      "retry_requires_outcome_reconciliation": true
+    },
+    "policy_changed": {
+      "decision": "deny",
+      "error_code": "AUTHORITY_REEVALUATION_REQUIRED",
+      "http_status": 409,
+      "action": "reevaluate_authority",
+      "write_allowed": false,
+      "retry_requires_outcome_reconciliation": true
+    },
+    "staff_changed": {
+      "decision": "deny",
+      "error_code": "AUTHORITY_REEVALUATION_REQUIRED",
+      "http_status": 409,
+      "action": "reevaluate_authority",
+      "write_allowed": false,
+      "retry_requires_outcome_reconciliation": true
+    },
+    "route_changed": {
+      "decision": "deny",
+      "error_code": "TARGET_RESOLUTION_REQUIRED",
+      "http_status": 409,
+      "action": "resolve_target",
+      "write_allowed": false,
+      "retry_requires_outcome_reconciliation": true
+    },
+    "venue_authority_changed": {
+      "decision": "deny",
+      "error_code": "AUTHORITY_REEVALUATION_REQUIRED",
+      "http_status": 409,
+      "action": "reevaluate_authority",
+      "write_allowed": false,
+      "retry_requires_outcome_reconciliation": true
+    },
+    "unknown_version": {
+      "decision": "deny",
+      "error_code": "UNKNOWN_CONTEXT_VERSION",
+      "http_status": 422,
+      "action": "deny_unknown_version",
+      "write_allowed": false,
+      "retry_requires_outcome_reconciliation": false
+    },
+    "legacy_incomplete": {
+      "decision": "deny",
+      "error_code": "LEGACY_MEANING_INCOMPLETE",
+      "http_status": 422,
+      "action": "deny_incomplete_legacy",
+      "write_allowed": false,
+      "retry_requires_outcome_reconciliation": false
+    }
+  },
+  "legacy_format_rules": {
+    "supported_legacy_formats": [
+      "tenant.context/1"
+    ],
+    "require_full_meaning_recovery": true,
+    "incomplete_error_code": "LEGACY_MEANING_INCOMPLETE",
+    "incomplete_http_status": 422,
+    "notes": "In Flex CellTenantBinding, recoveryGeneration currently maps locally to routeRevision in tenant.context/1. Legacy envelopes are accepted only when placement_epoch, policy_epoch, staff_epoch, and binding_version are all recovered from their respective authoritative sources."
+  },
+  "retry_rules": {
+    "require_outcome_reconciliation_before_retry": true,
+    "missing_reconciliation_error_code": "RECONCILIATION_REQUIRED",
+    "missing_reconciliation_http_status": 409,
+    "preserve_operation_ref": true,
+    "rotate_request_ref": true
+  },
+  "error_codes": {
+    "RESOURCE_ADMISSION_REQUIRED": 409,
+    "AUTHORITY_REEVALUATION_REQUIRED": 409,
+    "TARGET_RESOLUTION_REQUIRED": 409,
+    "RECONCILIATION_REQUIRED": 409,
+    "UNKNOWN_CONTEXT_VERSION": 422,
+    "LEGACY_MEANING_INCOMPLETE": 422
+  }
+}

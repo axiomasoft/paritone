@@ -487,6 +487,149 @@ fn validate_identifier_bindings(
     Ok(())
 }
 
+fn evaluate_resource_binding(spec: &Json, case: &Json) -> Result<Json> {
+    let reactions = &spec["change_reactions"];
+    let as_reaction = |key: &str| -> Result<Json> {
+        reactions
+            .get(key)
+            .cloned()
+            .with_context(|| format!("missing change reaction '{key}'"))
+    };
+
+    let format = case["format"].as_str().context("case format")?;
+    let current_spec = spec["spec"].as_str().context("spec marker")?;
+    let legacy_formats = spec["legacy_format_rules"]["supported_legacy_formats"]
+        .as_array()
+        .context("supported_legacy_formats")?;
+    let is_legacy = legacy_formats.iter().any(|f| f.as_str() == Some(format));
+    if format != current_spec && !is_legacy {
+        return as_reaction("unknown_version");
+    }
+
+    let req_v = case["request_versions"]
+        .as_object()
+        .context("request_versions")?;
+    let cur_v = case["current_versions"]
+        .as_object()
+        .context("current_versions")?;
+
+    let core_fields = ["binding_version", "placement_epoch", "policy_epoch", "staff_epoch"];
+    for field in core_fields {
+        if !req_v.get(field).is_some_and(Json::is_u64) {
+            return as_reaction(if is_legacy {
+                "legacy_incomplete"
+            } else {
+                "unknown_version"
+            });
+        }
+    }
+
+    let checks = [
+        ("placement_epoch", "placement_changed"),
+        ("recovery_generation", "recovery_generation_changed"),
+        ("policy_epoch", "policy_changed"),
+        ("staff_epoch", "staff_changed"),
+        ("venue_authority_epoch", "venue_authority_changed"),
+        ("binding_version", "route_changed"),
+    ];
+    for (field, reaction_key) in checks {
+        if let Some(current_val) = cur_v.get(field) {
+            match req_v.get(field) {
+                Some(req_val) if req_val == current_val => {}
+                Some(_) => return as_reaction(reaction_key),
+                None => return as_reaction("unknown_version"),
+            }
+        }
+    }
+
+    if case["is_retry_after_refusal"].as_bool() == Some(true)
+        && case["outcome_reconciled"].as_bool() != Some(true)
+    {
+        return Ok(json!({
+            "decision": "deny",
+            "error_code": spec["retry_rules"]["missing_reconciliation_error_code"],
+            "http_status": spec["retry_rules"]["missing_reconciliation_http_status"],
+            "action": "reconcile_outcome_first",
+            "write_allowed": false,
+            "retry_requires_outcome_reconciliation": true,
+        }));
+    }
+
+    Ok(json!({
+        "decision": "allow",
+        "error_code": Json::Null,
+        "http_status": 200,
+        "action": "proceed",
+        "write_allowed": true,
+        "retry_requires_outcome_reconciliation": false,
+    }))
+}
+
+fn validate_resource_binding(
+    spec: &Json,
+    schema: &Json,
+    guc: &Json,
+    sibling: &Json,
+    fixtures: &Json,
+) -> Result<()> {
+    let validator = jsonschema::validator_for(schema)?;
+    ensure!(
+        validator.is_valid(spec),
+        "resource-binding.v1.json failed schema validation"
+    );
+    ensure!(
+        guc["axioma"]
+            .as_array()
+            .is_some_and(|arr| arr.iter().any(|v| v.as_str() == Some("axioma.placement_epoch"))),
+        "tenant-guc.v1.json missing axioma.placement_epoch"
+    );
+    ensure!(
+        sibling["required_claims"]
+            .as_array()
+            .is_some_and(|arr| arr.iter().any(|v| v.as_str() == Some("sibling_policy_epoch"))),
+        "sibling-auth.v1.json missing sibling_policy_epoch"
+    );
+    ensure!(
+        spec["compatibility"]["numeric_equality_across_fields_valid"].as_bool() == Some(false),
+        "numeric_equality_across_fields_valid must be false"
+    );
+
+    let cases = fixtures["cases"]
+        .as_array()
+        .context("resource-binding fixtures cases")?;
+    let mut seen_ids = BTreeSet::new();
+    for case in cases {
+        let id = case["id"].as_str().context("resource-binding case id")?;
+        ensure!(seen_ids.insert(id.to_string()), "duplicate case '{id}'");
+        let actual = evaluate_resource_binding(spec, case)?;
+        let expected = &case["expected"];
+        ensure!(
+            actual == *expected,
+            "resource-binding case '{id}': expected={expected}, actual={actual}"
+        );
+    }
+
+    for required in [
+        "i2_baseline_all_versions_match",
+        "i2_placement_epoch_4_to_5",
+        "i2_policy_epoch_6_to_7",
+        "i2_staff_epoch_9_to_10",
+        "i2_route_only_12_to_13",
+        "negative_numeric_equality_cross_field_policy_eq_route",
+        "negative_unknown_context_version",
+        "legacy_format_incomplete_missing_policy_and_staff",
+        "legacy_format_complete_meaning_recovered",
+        "i2_retry_without_reconciliation_denied",
+        "i2_retry_after_reconciliation_allowed",
+    ] {
+        ensure!(
+            seen_ids.contains(required),
+            "resource-binding fixtures missing required I2 case '{required}'"
+        );
+    }
+    Ok(())
+}
+
 fn adapt(root: &Path, kind: &str, v: &Json, axlic: &jsonschema::Validator) -> Result<Json> {
     let s = v.as_str().unwrap_or_default();
     let iso = || read(&root.join("spec/v1/iso4217-active.json"));
@@ -569,8 +712,17 @@ fn run_offline(root: &Path) -> Result<()> {
         &registry,
         &read(&root.join("fixtures/v1/identifier-bindings.v1.json"))?,
     )?;
-    validate_tenant_guc_spec(&read(&root.join("spec/v1/tenant-guc.v1.json"))?)?;
-    validate_sibling_auth_spec(&read(&root.join("spec/v1/sibling-auth.v1.json"))?)?;
+    let guc = read(&root.join("spec/v1/tenant-guc.v1.json"))?;
+    let sibling = read(&root.join("spec/v1/sibling-auth.v1.json"))?;
+    validate_tenant_guc_spec(&guc)?;
+    validate_sibling_auth_spec(&sibling)?;
+    validate_resource_binding(
+        &read(&root.join("spec/v1/resource-binding.v1.json"))?,
+        &read(&root.join("schemas/resource-binding.v1.schema.json"))?,
+        &guc,
+        &sibling,
+        &read(&root.join("fixtures/v1/resource-binding.v1.json"))?,
+    )?;
     for required in [
         "WireMoney",
         "PrefixedUlid",
@@ -970,5 +1122,55 @@ mod tests {
             .unwrap();
         ambig_case["expected"]["selected_target"] = json!("org_01ARZ3NDEKTSV4RRFFQ69G5FA1");
         assert!(validate_identifier_bindings(&bindings, &schema, &registry, &bad_ambig).is_err());
+    }
+
+    #[test]
+    fn validates_resource_binding_i2_and_rejects_version_conflation() {
+        let root = pg19::resolve_paritone_root().unwrap();
+        let spec = read(&root.join("spec/v1/resource-binding.v1.json")).unwrap();
+        let schema = read(&root.join("schemas/resource-binding.v1.schema.json")).unwrap();
+        let guc = read(&root.join("spec/v1/tenant-guc.v1.json")).unwrap();
+        let sibling = read(&root.join("spec/v1/sibling-auth.v1.json")).unwrap();
+        let fixtures = read(&root.join("fixtures/v1/resource-binding.v1.json")).unwrap();
+
+        validate_resource_binding(&spec, &schema, &guc, &sibling, &fixtures).unwrap();
+
+        // Reject allowing writes on route change.
+        let mut bad_route = spec.clone();
+        bad_route["change_reactions"]["route_changed"]["write_allowed"] = json!(true);
+        assert!(validate_resource_binding(&bad_route, &schema, &guc, &sibling, &fixtures).is_err());
+
+        // Reject conflating route change with policy reaction.
+        let mut bad_fixture = fixtures.clone();
+        let route_case = bad_fixture["cases"]
+            .as_array_mut()
+            .unwrap()
+            .iter_mut()
+            .find(|c| c["id"] == "i2_route_only_12_to_13")
+            .unwrap();
+        route_case["expected"]["action"] = json!("reevaluate_authority");
+        assert!(validate_resource_binding(&spec, &schema, &guc, &sibling, &bad_fixture).is_err());
+
+        // Reject numeric equality across fields mutated to allow.
+        let mut bad_num = fixtures.clone();
+        let num_case = bad_num["cases"]
+            .as_array_mut()
+            .unwrap()
+            .iter_mut()
+            .find(|c| c["id"] == "negative_numeric_equality_cross_field_policy_eq_route")
+            .unwrap();
+        num_case["expected"]["decision"] = json!("allow");
+        assert!(validate_resource_binding(&spec, &schema, &guc, &sibling, &bad_num).is_err());
+
+        // Reject incomplete legacy format mutated to allow.
+        let mut bad_legacy = fixtures.clone();
+        let leg_case = bad_legacy["cases"]
+            .as_array_mut()
+            .unwrap()
+            .iter_mut()
+            .find(|c| c["id"] == "legacy_format_incomplete_missing_policy_and_staff")
+            .unwrap();
+        leg_case["expected"]["decision"] = json!("allow");
+        assert!(validate_resource_binding(&spec, &schema, &guc, &sibling, &bad_legacy).is_err());
     }
 }
