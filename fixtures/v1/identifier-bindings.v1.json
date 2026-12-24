@@ -1,0 +1,684 @@
+{
+  "spec": "axioma.identifier-bindings.v1",
+  "version": "v1",
+  "evaluation_at": "2026-12-24T12:00:00Z",
+  "cases": [
+    {
+      "id": "external_uuid_zero_active",
+      "link_type": "external_uuid",
+      "mode": "tenant",
+      "source_id": "01944b50-0000-7000-8000-000000000001",
+      "expected_namespace": "acct",
+      "actual_namespace": "acct",
+      "assignments": [],
+      "expected": {
+        "decision": "deny",
+        "error_code": "BINDING_MISSING",
+        "http_status": 422,
+        "requires_settings_selection": true,
+        "auto_select": false,
+        "fallback_to_central": false,
+        "selected_target": null
+      }
+    },
+    {
+      "id": "external_uuid_one_active",
+      "link_type": "external_uuid",
+      "mode": "tenant",
+      "source_id": "01944b50-0000-7000-8000-000000000001",
+      "expected_namespace": "acct",
+      "actual_namespace": "acct",
+      "assignments": [
+        {
+          "target_type": "org_",
+          "target_id": "org_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+          "binding_version": 12,
+          "status": "active",
+          "valid_from": "2026-01-01T00:00:00Z",
+          "valid_until": "2027-01-01T00:00:00Z"
+        }
+      ],
+      "expected": {
+        "decision": "allow",
+        "error_code": null,
+        "http_status": 200,
+        "requires_settings_selection": false,
+        "auto_select": false,
+        "fallback_to_central": false,
+        "selected_target": "org_01ARZ3NDEKTSV4RRFFQ69G5FA1"
+      }
+    },
+    {
+      "id": "external_uuid_two_active",
+      "link_type": "external_uuid",
+      "mode": "tenant",
+      "source_id": "01944b50-0000-7000-8000-000000000001",
+      "expected_namespace": "acct",
+      "actual_namespace": "acct",
+      "assignments": [
+        {
+          "target_type": "org_",
+          "target_id": "org_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+          "binding_version": 12,
+          "status": "active",
+          "valid_from": "2026-01-01T00:00:00Z",
+          "valid_until": "2027-01-01T00:00:00Z"
+        },
+        {
+          "target_type": "org_",
+          "target_id": "org_01ARZ3NDEKTSV4RRFFQ69G5FA2",
+          "binding_version": 13,
+          "status": "active",
+          "valid_from": "2026-02-01T00:00:00Z",
+          "valid_until": "2027-01-01T00:00:00Z"
+        }
+      ],
+      "expected": {
+        "decision": "deny",
+        "error_code": "BINDING_AMBIGUOUS",
+        "http_status": 409,
+        "requires_settings_selection": true,
+        "auto_select": false,
+        "fallback_to_central": false,
+        "selected_target": null
+      }
+    },
+    {
+      "id": "pac_zero_active",
+      "link_type": "pac_",
+      "mode": "tenant",
+      "source_id": "pac_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+      "expected_namespace": "pac",
+      "actual_namespace": "pac",
+      "assignments": [],
+      "expected": {
+        "decision": "deny",
+        "error_code": "BINDING_MISSING",
+        "http_status": 422,
+        "requires_settings_selection": true,
+        "auto_select": false,
+        "fallback_to_central": false,
+        "selected_target": null
+      }
+    },
+    {
+      "id": "pac_one_active",
+      "link_type": "pac_",
+      "mode": "tenant",
+      "source_id": "pac_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+      "expected_namespace": "pac",
+      "actual_namespace": "pac",
+      "assignments": [
+        {
+          "target_type": "ten_",
+          "target_id": "ten_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+          "binding_version": 12,
+          "status": "active",
+          "valid_from": "2026-01-01T00:00:00Z",
+          "valid_until": "2027-01-01T00:00:00Z"
+        }
+      ],
+      "expected": {
+        "decision": "allow",
+        "error_code": null,
+        "http_status": 200,
+        "requires_settings_selection": false,
+        "auto_select": false,
+        "fallback_to_central": false,
+        "selected_target": "ten_01ARZ3NDEKTSV4RRFFQ69G5FA1"
+      }
+    },
+    {
+      "id": "pac_two_active",
+      "link_type": "pac_",
+      "mode": "tenant",
+      "source_id": "pac_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+      "expected_namespace": "pac",
+      "actual_namespace": "pac",
+      "assignments": [
+        {
+          "target_type": "ten_",
+          "target_id": "ten_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+          "binding_version": 12,
+          "status": "active",
+          "valid_from": "2026-01-01T00:00:00Z",
+          "valid_until": "2027-01-01T00:00:00Z"
+        },
+        {
+          "target_type": "ten_",
+          "target_id": "ten_01ARZ3NDEKTSV4RRFFQ69G5FA2",
+          "binding_version": 13,
+          "status": "active",
+          "valid_from": "2026-02-01T00:00:00Z",
+          "valid_until": "2027-01-01T00:00:00Z"
+        }
+      ],
+      "expected": {
+        "decision": "deny",
+        "error_code": "BINDING_AMBIGUOUS",
+        "http_status": 409,
+        "requires_settings_selection": true,
+        "auto_select": false,
+        "fallback_to_central": false,
+        "selected_target": null
+      }
+    },
+    {
+      "id": "ten_zero_active",
+      "link_type": "ten_",
+      "mode": "tenant",
+      "source_id": "ten_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+      "expected_namespace": "ten",
+      "actual_namespace": "ten",
+      "assignments": [],
+      "expected": {
+        "decision": "deny",
+        "error_code": "BINDING_MISSING",
+        "http_status": 422,
+        "requires_settings_selection": true,
+        "auto_select": false,
+        "fallback_to_central": false,
+        "selected_target": null
+      }
+    },
+    {
+      "id": "ten_one_active",
+      "link_type": "ten_",
+      "mode": "tenant",
+      "source_id": "ten_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+      "expected_namespace": "ten",
+      "actual_namespace": "ten",
+      "assignments": [
+        {
+          "target_type": "org_",
+          "target_id": "org_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+          "binding_version": 12,
+          "status": "active",
+          "valid_from": "2026-01-01T00:00:00Z",
+          "valid_until": "2027-01-01T00:00:00Z"
+        }
+      ],
+      "expected": {
+        "decision": "allow",
+        "error_code": null,
+        "http_status": 200,
+        "requires_settings_selection": false,
+        "auto_select": false,
+        "fallback_to_central": false,
+        "selected_target": "org_01ARZ3NDEKTSV4RRFFQ69G5FA1"
+      }
+    },
+    {
+      "id": "ten_two_active",
+      "link_type": "ten_",
+      "mode": "tenant",
+      "source_id": "ten_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+      "expected_namespace": "ten",
+      "actual_namespace": "ten",
+      "assignments": [
+        {
+          "target_type": "org_",
+          "target_id": "org_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+          "binding_version": 12,
+          "status": "active",
+          "valid_from": "2026-01-01T00:00:00Z",
+          "valid_until": "2027-01-01T00:00:00Z"
+        },
+        {
+          "target_type": "org_",
+          "target_id": "org_01ARZ3NDEKTSV4RRFFQ69G5FA2",
+          "binding_version": 13,
+          "status": "active",
+          "valid_from": "2026-02-01T00:00:00Z",
+          "valid_until": "2027-01-01T00:00:00Z"
+        }
+      ],
+      "expected": {
+        "decision": "deny",
+        "error_code": "BINDING_AMBIGUOUS",
+        "http_status": 409,
+        "requires_settings_selection": true,
+        "auto_select": false,
+        "fallback_to_central": false,
+        "selected_target": null
+      }
+    },
+    {
+      "id": "inst_zero_active",
+      "link_type": "inst_",
+      "mode": "tenant",
+      "source_id": "inst_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+      "expected_namespace": "inst",
+      "actual_namespace": "inst",
+      "assignments": [],
+      "expected": {
+        "decision": "deny",
+        "error_code": "BINDING_MISSING",
+        "http_status": 422,
+        "requires_settings_selection": true,
+        "auto_select": false,
+        "fallback_to_central": false,
+        "selected_target": null
+      }
+    },
+    {
+      "id": "inst_one_active",
+      "link_type": "inst_",
+      "mode": "tenant",
+      "source_id": "inst_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+      "expected_namespace": "inst",
+      "actual_namespace": "inst",
+      "assignments": [
+        {
+          "target_type": "ten_",
+          "target_id": "ten_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+          "binding_version": 12,
+          "status": "active",
+          "valid_from": "2026-01-01T00:00:00Z",
+          "valid_until": "2027-01-01T00:00:00Z"
+        }
+      ],
+      "expected": {
+        "decision": "allow",
+        "error_code": null,
+        "http_status": 200,
+        "requires_settings_selection": false,
+        "auto_select": false,
+        "fallback_to_central": false,
+        "selected_target": "ten_01ARZ3NDEKTSV4RRFFQ69G5FA1"
+      }
+    },
+    {
+      "id": "inst_two_active",
+      "link_type": "inst_",
+      "mode": "tenant",
+      "source_id": "inst_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+      "expected_namespace": "inst",
+      "actual_namespace": "inst",
+      "assignments": [
+        {
+          "target_type": "ten_",
+          "target_id": "ten_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+          "binding_version": 12,
+          "status": "active",
+          "valid_from": "2026-01-01T00:00:00Z",
+          "valid_until": "2027-01-01T00:00:00Z"
+        },
+        {
+          "target_type": "ten_",
+          "target_id": "ten_01ARZ3NDEKTSV4RRFFQ69G5FA2",
+          "binding_version": 13,
+          "status": "active",
+          "valid_from": "2026-02-01T00:00:00Z",
+          "valid_until": "2027-01-01T00:00:00Z"
+        }
+      ],
+      "expected": {
+        "decision": "deny",
+        "error_code": "BINDING_AMBIGUOUS",
+        "http_status": 409,
+        "requires_settings_selection": true,
+        "auto_select": false,
+        "fallback_to_central": false,
+        "selected_target": null
+      }
+    },
+    {
+      "id": "org_zero_active",
+      "link_type": "org_",
+      "mode": "tenant",
+      "source_id": "org_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+      "expected_namespace": "org",
+      "actual_namespace": "org",
+      "assignments": [],
+      "expected": {
+        "decision": "deny",
+        "error_code": "BINDING_MISSING",
+        "http_status": 422,
+        "requires_settings_selection": true,
+        "auto_select": false,
+        "fallback_to_central": false,
+        "selected_target": null
+      }
+    },
+    {
+      "id": "org_one_active",
+      "link_type": "org_",
+      "mode": "tenant",
+      "source_id": "org_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+      "expected_namespace": "org",
+      "actual_namespace": "org",
+      "assignments": [
+        {
+          "target_type": "ten_",
+          "target_id": "ten_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+          "binding_version": 12,
+          "status": "active",
+          "valid_from": "2026-01-01T00:00:00Z",
+          "valid_until": "2027-01-01T00:00:00Z"
+        }
+      ],
+      "expected": {
+        "decision": "allow",
+        "error_code": null,
+        "http_status": 200,
+        "requires_settings_selection": false,
+        "auto_select": false,
+        "fallback_to_central": false,
+        "selected_target": "ten_01ARZ3NDEKTSV4RRFFQ69G5FA1"
+      }
+    },
+    {
+      "id": "org_two_active",
+      "link_type": "org_",
+      "mode": "tenant",
+      "source_id": "org_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+      "expected_namespace": "org",
+      "actual_namespace": "org",
+      "assignments": [
+        {
+          "target_type": "ten_",
+          "target_id": "ten_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+          "binding_version": 12,
+          "status": "active",
+          "valid_from": "2026-01-01T00:00:00Z",
+          "valid_until": "2027-01-01T00:00:00Z"
+        },
+        {
+          "target_type": "ten_",
+          "target_id": "ten_01ARZ3NDEKTSV4RRFFQ69G5FA2",
+          "binding_version": 13,
+          "status": "active",
+          "valid_from": "2026-02-01T00:00:00Z",
+          "valid_until": "2027-01-01T00:00:00Z"
+        }
+      ],
+      "expected": {
+        "decision": "deny",
+        "error_code": "BINDING_AMBIGUOUS",
+        "http_status": 409,
+        "requires_settings_selection": true,
+        "auto_select": false,
+        "fallback_to_central": false,
+        "selected_target": null
+      }
+    },
+    {
+      "id": "acc_zero_active",
+      "link_type": "acc_",
+      "mode": "tenant",
+      "source_id": "acc_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+      "expected_namespace": "acc",
+      "actual_namespace": "acc",
+      "assignments": [],
+      "expected": {
+        "decision": "deny",
+        "error_code": "BINDING_MISSING",
+        "http_status": 422,
+        "requires_settings_selection": true,
+        "auto_select": false,
+        "fallback_to_central": false,
+        "selected_target": null
+      }
+    },
+    {
+      "id": "acc_one_active",
+      "link_type": "acc_",
+      "mode": "tenant",
+      "source_id": "acc_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+      "expected_namespace": "acc",
+      "actual_namespace": "acc",
+      "assignments": [
+        {
+          "target_type": "org_",
+          "target_id": "org_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+          "binding_version": 12,
+          "status": "active",
+          "valid_from": "2026-01-01T00:00:00Z",
+          "valid_until": "2027-01-01T00:00:00Z"
+        }
+      ],
+      "expected": {
+        "decision": "allow",
+        "error_code": null,
+        "http_status": 200,
+        "requires_settings_selection": false,
+        "auto_select": false,
+        "fallback_to_central": false,
+        "selected_target": "org_01ARZ3NDEKTSV4RRFFQ69G5FA1"
+      }
+    },
+    {
+      "id": "acc_two_active",
+      "link_type": "acc_",
+      "mode": "tenant",
+      "source_id": "acc_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+      "expected_namespace": "acc",
+      "actual_namespace": "acc",
+      "assignments": [
+        {
+          "target_type": "org_",
+          "target_id": "org_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+          "binding_version": 12,
+          "status": "active",
+          "valid_from": "2026-01-01T00:00:00Z",
+          "valid_until": "2027-01-01T00:00:00Z"
+        },
+        {
+          "target_type": "org_",
+          "target_id": "org_01ARZ3NDEKTSV4RRFFQ69G5FA2",
+          "binding_version": 13,
+          "status": "active",
+          "valid_from": "2026-02-01T00:00:00Z",
+          "valid_until": "2027-01-01T00:00:00Z"
+        }
+      ],
+      "expected": {
+        "decision": "deny",
+        "error_code": "BINDING_AMBIGUOUS",
+        "http_status": 409,
+        "requires_settings_selection": true,
+        "auto_select": false,
+        "fallback_to_central": false,
+        "selected_target": null
+      }
+    },
+    {
+      "id": "i1_expired_link_treated_as_zero",
+      "link_type": "external_uuid",
+      "mode": "tenant",
+      "source_id": "01944b50-0000-7000-8000-000000000001",
+      "expected_namespace": "acct",
+      "actual_namespace": "acct",
+      "assignments": [
+        {
+          "target_type": "org_",
+          "target_id": "org_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+          "binding_version": 11,
+          "status": "active",
+          "valid_from": "2025-01-01T00:00:00Z",
+          "valid_until": "2026-01-01T00:00:00Z"
+        }
+      ],
+      "expected": {
+        "decision": "deny",
+        "error_code": "BINDING_MISSING",
+        "http_status": 422,
+        "requires_settings_selection": true,
+        "auto_select": false,
+        "fallback_to_central": false,
+        "selected_target": null
+      }
+    },
+    {
+      "id": "i1_retry_after_disambiguation_to_one_active",
+      "link_type": "external_uuid",
+      "mode": "tenant",
+      "source_id": "01944b50-0000-7000-8000-000000000001",
+      "expected_namespace": "acct",
+      "actual_namespace": "acct",
+      "assignments": [
+        {
+          "target_type": "org_",
+          "target_id": "org_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+          "binding_version": 12,
+          "status": "active",
+          "valid_from": "2026-01-01T00:00:00Z",
+          "valid_until": "2027-01-01T00:00:00Z"
+        },
+        {
+          "target_type": "org_",
+          "target_id": "org_01ARZ3NDEKTSV4RRFFQ69G5FA2",
+          "binding_version": 13,
+          "status": "revoked",
+          "valid_from": "2026-02-01T00:00:00Z",
+          "valid_until": "2026-12-01T00:00:00Z"
+        }
+      ],
+      "expected": {
+        "decision": "allow",
+        "error_code": null,
+        "http_status": 200,
+        "requires_settings_selection": false,
+        "auto_select": false,
+        "fallback_to_central": false,
+        "selected_target": "org_01ARZ3NDEKTSV4RRFFQ69G5FA1"
+      }
+    },
+    {
+      "id": "negative_prefix_substitution_pac_to_ten",
+      "link_type": "pac_",
+      "mode": "tenant",
+      "source_id": "ten_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+      "expected_namespace": "pac",
+      "actual_namespace": "pac",
+      "assignments": [
+        {
+          "target_type": "ten_",
+          "target_id": "ten_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+          "binding_version": 12,
+          "status": "active",
+          "valid_from": "2026-01-01T00:00:00Z",
+          "valid_until": "2027-01-01T00:00:00Z"
+        }
+      ],
+      "expected": {
+        "decision": "deny",
+        "error_code": "PREFIX_SUBSTITUTION_FORBIDDEN",
+        "http_status": 422,
+        "requires_settings_selection": false,
+        "auto_select": false,
+        "fallback_to_central": false,
+        "selected_target": null
+      }
+    },
+    {
+      "id": "negative_prefix_substitution_ten_to_acc",
+      "link_type": "ten_",
+      "mode": "tenant",
+      "source_id": "acc_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+      "expected_namespace": "ten",
+      "actual_namespace": "ten",
+      "assignments": [
+        {
+          "target_type": "org_",
+          "target_id": "org_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+          "binding_version": 12,
+          "status": "active",
+          "valid_from": "2026-01-01T00:00:00Z",
+          "valid_until": "2027-01-01T00:00:00Z"
+        }
+      ],
+      "expected": {
+        "decision": "deny",
+        "error_code": "PREFIX_SUBSTITUTION_FORBIDDEN",
+        "http_status": 422,
+        "requires_settings_selection": false,
+        "auto_select": false,
+        "fallback_to_central": false,
+        "selected_target": null
+      }
+    },
+    {
+      "id": "negative_namespace_mismatch_other_vs_acct",
+      "link_type": "external_uuid",
+      "mode": "tenant",
+      "source_id": "01944b50-0000-7000-8000-000000000001",
+      "expected_namespace": "acct",
+      "actual_namespace": "other",
+      "assignments": [
+        {
+          "target_type": "org_",
+          "target_id": "org_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+          "binding_version": 12,
+          "status": "active",
+          "valid_from": "2026-01-01T00:00:00Z",
+          "valid_until": "2027-01-01T00:00:00Z"
+        }
+      ],
+      "expected": {
+        "decision": "deny",
+        "error_code": "NAMESPACE_MISMATCH",
+        "http_status": 403,
+        "requires_settings_selection": false,
+        "auto_select": false,
+        "fallback_to_central": false,
+        "selected_target": null
+      }
+    },
+    {
+      "id": "negative_reserved_local_id_global",
+      "link_type": "external_uuid",
+      "mode": "tenant",
+      "source_id": "global",
+      "expected_namespace": "acct",
+      "actual_namespace": "acct",
+      "assignments": [],
+      "expected": {
+        "decision": "deny",
+        "error_code": "RESERVED_LOCAL_ID",
+        "http_status": 403,
+        "requires_settings_selection": false,
+        "auto_select": false,
+        "fallback_to_central": false,
+        "selected_target": null
+      }
+    },
+    {
+      "id": "negative_reserved_local_id_system",
+      "link_type": "external_uuid",
+      "mode": "tenant",
+      "source_id": "system",
+      "expected_namespace": "acct",
+      "actual_namespace": "acct",
+      "assignments": [],
+      "expected": {
+        "decision": "deny",
+        "error_code": "RESERVED_LOCAL_ID",
+        "http_status": 403,
+        "requires_settings_selection": false,
+        "auto_select": false,
+        "fallback_to_central": false,
+        "selected_target": null
+      }
+    },
+    {
+      "id": "explicit_central_allowed",
+      "link_type": "external_uuid",
+      "mode": "central",
+      "source_id": null,
+      "expected_namespace": null,
+      "actual_namespace": null,
+      "assignments": [],
+      "expected": {
+        "decision": "allow",
+        "error_code": null,
+        "http_status": 200,
+        "requires_settings_selection": false,
+        "auto_select": false,
+        "fallback_to_central": false,
+        "selected_target": "global"
+      }
+    }
+  ]
+}

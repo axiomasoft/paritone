@@ -1,0 +1,174 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.axioma.dev/paritone/identifier-bindings.v1.schema.json",
+  "title": "Paritone Identifier Bindings Contract v1",
+  "description": "Additive ownership, resolution cardinality, and negative-pair rules complementing the flat spec/v1/identifier-registry.v1.json prefix map without breaking v1 readers.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "spec",
+    "registry_ref",
+    "registry_version",
+    "compatibility",
+    "link_types",
+    "resolution_rules",
+    "negative_pairs",
+    "error_codes"
+  ],
+  "properties": {
+    "spec": {
+      "const": "axioma.identifier-bindings.v1"
+    },
+    "registry_ref": {
+      "const": "spec/v1/identifier-registry.v1.json"
+    },
+    "registry_version": {
+      "const": "v1"
+    },
+    "compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "legacy_registry_format",
+        "allow_id_reencoding",
+        "legacy_axlic_account_id_prefix",
+        "fallback_on_incompatible_consumer"
+      ],
+      "properties": {
+        "legacy_registry_format": {
+          "const": "flat-prefix-to-domain-v1"
+        },
+        "allow_id_reencoding": {
+          "const": false
+        },
+        "legacy_axlic_account_id_prefix": {
+          "const": "ten_"
+        },
+        "fallback_on_incompatible_consumer": {
+          "const": "hold-previous-contract-and-retain-rejected-example"
+        }
+      }
+    },
+    "link_types": {
+      "type": "object",
+      "minProperties": 6,
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "prefix",
+          "registry_domain",
+          "source",
+          "owner",
+          "scope_role",
+          "required_binding_fields",
+          "requires_confirmed_link"
+        ],
+        "properties": {
+          "prefix": {
+            "type": ["string", "null"],
+            "pattern": "^([a-z]{3,4}|op)_$"
+          },
+          "registry_domain": {
+            "type": ["string", "null"],
+            "minLength": 1
+          },
+          "source": {
+            "type": "string",
+            "minLength": 1
+          },
+          "owner": {
+            "type": "string",
+            "minLength": 1
+          },
+          "scope_role": {
+            "type": "string",
+            "minLength": 1
+          },
+          "required_binding_fields": {
+            "type": "array",
+            "minItems": 1,
+            "uniqueItems": true,
+            "items": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "requires_confirmed_link": {
+            "type": "boolean"
+          }
+        }
+      }
+    },
+    "resolution_rules": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "zero_active",
+        "one_active",
+        "multiple_active",
+        "expired_or_inactive",
+        "namespace_mismatch",
+        "prefix_substitution",
+        "reserved_local_id",
+        "explicit_central"
+      ],
+      "properties": {
+        "zero_active": { "$ref": "#/$defs/rule" },
+        "one_active": { "$ref": "#/$defs/rule" },
+        "multiple_active": { "$ref": "#/$defs/rule" },
+        "expired_or_inactive": { "$ref": "#/$defs/rule" },
+        "namespace_mismatch": { "$ref": "#/$defs/rule" },
+        "prefix_substitution": { "$ref": "#/$defs/rule" },
+        "reserved_local_id": { "$ref": "#/$defs/rule" },
+        "explicit_central": { "$ref": "#/$defs/rule" }
+      }
+    },
+    "negative_pairs": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["left", "right", "reason", "error_code", "http_status"],
+        "properties": {
+          "left": { "type": "string", "minLength": 1 },
+          "right": { "type": "string", "minLength": 1 },
+          "reason": { "type": "string", "minLength": 1 },
+          "error_code": { "type": "string", "minLength": 1 },
+          "http_status": { "type": "integer", "minimum": 400, "maximum": 599 }
+        }
+      }
+    },
+    "error_codes": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "integer",
+        "minimum": 400,
+        "maximum": 599
+      }
+    }
+  },
+  "$defs": {
+    "rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "decision",
+        "http_status",
+        "requires_settings_selection",
+        "auto_select",
+        "fallback_to_central"
+      ],
+      "properties": {
+        "decision": { "type": "string", "minLength": 1 },
+        "error_code": { "type": "string", "minLength": 1 },
+        "http_status": { "type": "integer", "minimum": 200, "maximum": 599 },
+        "requires_settings_selection": { "type": "boolean" },
+        "auto_select": { "type": "boolean" },
+        "fallback_to_central": { "type": "boolean" }
+      }
+    }
+  }
+}

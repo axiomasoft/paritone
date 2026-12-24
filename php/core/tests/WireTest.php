@@ -33,6 +33,33 @@ final class WireTest extends TestCase
         self::assertIsArray($sibling['header'] ?? null);
         self::assertSame('X-Axioma-Sibling-Token', $sibling['header']['canonical'] ?? null);
         self::assertSame(['X-Sibling-Token'], $sibling['header']['transition_aliases'] ?? null);
+
+        $bindings = $wire->registry('identifier-bindings.v1');
+        self::assertSame('axioma.identifier-bindings.v1', $bindings['spec'] ?? null);
+        self::assertSame('spec/v1/identifier-registry.v1.json', $bindings['registry_ref'] ?? null);
+        $linkTypes = $bindings['link_types'] ?? null;
+        self::assertIsArray($linkTypes);
+        foreach (['external_uuid', 'pac_', 'ten_', 'inst_', 'org_', 'acc_'] as $linkKey) {
+            self::assertArrayHasKey($linkKey, $linkTypes);
+            self::assertIsArray($linkTypes[$linkKey]);
+            self::assertNotEmpty($linkTypes[$linkKey]['source'] ?? '');
+            self::assertNotEmpty($linkTypes[$linkKey]['owner'] ?? '');
+            if ($linkKey !== 'external_uuid') {
+                self::assertSame($registry[$linkKey], $linkTypes[$linkKey]['registry_domain'] ?? null);
+                self::assertSame(
+                    $registry[$linkKey],
+                    $wire->identifier($linkKey.'01ARZ3NDEKTSV4RRFFQ69G5FAV')
+                );
+            }
+        }
+        $rules = $bindings['resolution_rules'] ?? null;
+        self::assertIsArray($rules);
+        foreach (['zero_active', 'multiple_active', 'expired_or_inactive'] as $failClosedRule) {
+            self::assertSame('deny', $rules[$failClosedRule]['decision'] ?? null);
+            self::assertFalse($rules[$failClosedRule]['auto_select'] ?? true);
+            self::assertFalse($rules[$failClosedRule]['fallback_to_central'] ?? true);
+        }
+        self::assertNotEmpty($bindings['negative_pairs'] ?? []);
     }
 
     public function testDuplicateEscapedKeyIsRejected(): void

@@ -1,0 +1,265 @@
+{
+  "spec": "axioma.identifier-bindings.v1",
+  "registry_ref": "spec/v1/identifier-registry.v1.json",
+  "registry_version": "v1",
+  "compatibility": {
+    "legacy_registry_format": "flat-prefix-to-domain-v1",
+    "allow_id_reencoding": false,
+    "legacy_axlic_account_id_prefix": "ten_",
+    "fallback_on_incompatible_consumer": "hold-previous-contract-and-retain-rejected-example"
+  },
+  "link_types": {
+    "external_uuid": {
+      "prefix": null,
+      "registry_domain": null,
+      "source": "FlexCRM host identity (CellTenantBinding.accountId / TenantRefBridge::toHostUuid)",
+      "owner": "flexcrm (packages/runtime/src/Tenancy)",
+      "scope_role": "External host UUIDv7 requiring an explicit confirmed link to pac_, ten_, and org_ before entering accounting",
+      "required_binding_fields": [
+        "external_id",
+        "target_type",
+        "target_id",
+        "binding_version",
+        "status",
+        "valid_from",
+        "valid_until"
+      ],
+      "requires_confirmed_link": true
+    },
+    "pac_": {
+      "prefix": "pac_",
+      "registry_domain": "Portal Account",
+      "source": "Commercial portal account directory (Tariffler / Flex Central)",
+      "owner": "tariffler / flexcrm/apps/central",
+      "scope_role": "Commercial billing account; never substituted for ten_, org_, or acc_",
+      "required_binding_fields": [
+        "link_type",
+        "source_id",
+        "target_id",
+        "binding_version",
+        "status",
+        "valid_from",
+        "valid_until"
+      ],
+      "requires_confirmed_link": true
+    },
+    "ten_": {
+      "prefix": "ten_",
+      "registry_domain": "Tenant / .axlic.accountId",
+      "source": "Tenant placement registry and .axlic v1.1 envelope payload.accountId",
+      "owner": "axioma-licensing / host tenant runtime",
+      "scope_role": "Isolated data-plane tenant boundary; legacy .axlic.accountId carries ten_ semantics",
+      "required_binding_fields": [
+        "link_type",
+        "source_id",
+        "target_id",
+        "binding_version",
+        "status",
+        "valid_from",
+        "valid_until"
+      ],
+      "requires_confirmed_link": true
+    },
+    "inst_": {
+      "prefix": "inst_",
+      "registry_domain": "Instance",
+      "source": "Deployment instance registry and CellTenantBinding (resourceRef, incarnation)",
+      "owner": "platform deployment / host runtime",
+      "scope_role": "Concrete deployed runtime instance serving one isolated binding",
+      "required_binding_fields": [
+        "link_type",
+        "source_id",
+        "target_id",
+        "binding_version",
+        "status",
+        "valid_from",
+        "valid_until"
+      ],
+      "requires_confirmed_link": true
+    },
+    "org_": {
+      "prefix": "org_",
+      "registry_domain": "Organization",
+      "source": "Organization directory (FlexCRM modules/crm/Organization and ERP org registry)",
+      "owner": "flexcrm/apps/crm / aifina",
+      "scope_role": "Legal and accounting organization linked to a company and tenant via an active confirmed mapping",
+      "required_binding_fields": [
+        "link_type",
+        "source_id",
+        "target_id",
+        "binding_version",
+        "status",
+        "valid_from",
+        "valid_until"
+      ],
+      "requires_confirmed_link": true
+    },
+    "acc_": {
+      "prefix": "acc_",
+      "registry_domain": "GL Account",
+      "source": "Chart of accounts / general ledger",
+      "owner": "aifina (ERP accounting)",
+      "scope_role": "General ledger account only; never equated with .axlic.accountId (ten_), pac_, or org_",
+      "required_binding_fields": [
+        "link_type",
+        "source_id",
+        "target_id",
+        "binding_version",
+        "status",
+        "valid_from",
+        "valid_until"
+      ],
+      "requires_confirmed_link": true
+    }
+  },
+  "resolution_rules": {
+    "zero_active": {
+      "decision": "deny",
+      "error_code": "BINDING_MISSING",
+      "http_status": 422,
+      "requires_settings_selection": true,
+      "auto_select": false,
+      "fallback_to_central": false
+    },
+    "one_active": {
+      "decision": "allow",
+      "http_status": 200,
+      "requires_settings_selection": false,
+      "auto_select": false,
+      "fallback_to_central": false
+    },
+    "multiple_active": {
+      "decision": "deny",
+      "error_code": "BINDING_AMBIGUOUS",
+      "http_status": 409,
+      "requires_settings_selection": true,
+      "auto_select": false,
+      "fallback_to_central": false
+    },
+    "expired_or_inactive": {
+      "decision": "deny",
+      "error_code": "BINDING_MISSING",
+      "http_status": 422,
+      "requires_settings_selection": true,
+      "auto_select": false,
+      "fallback_to_central": false
+    },
+    "namespace_mismatch": {
+      "decision": "deny",
+      "error_code": "NAMESPACE_MISMATCH",
+      "http_status": 403,
+      "requires_settings_selection": false,
+      "auto_select": false,
+      "fallback_to_central": false
+    },
+    "prefix_substitution": {
+      "decision": "deny",
+      "error_code": "PREFIX_SUBSTITUTION_FORBIDDEN",
+      "http_status": 422,
+      "requires_settings_selection": false,
+      "auto_select": false,
+      "fallback_to_central": false
+    },
+    "reserved_local_id": {
+      "decision": "deny",
+      "error_code": "RESERVED_LOCAL_ID",
+      "http_status": 403,
+      "requires_settings_selection": false,
+      "auto_select": false,
+      "fallback_to_central": false
+    },
+    "explicit_central": {
+      "decision": "allow",
+      "http_status": 200,
+      "requires_settings_selection": false,
+      "auto_select": false,
+      "fallback_to_central": false
+    }
+  },
+  "negative_pairs": [
+    {
+      "left": "external_uuid",
+      "right": "org_",
+      "reason": "External host UUID does not identify an accounting organization without an active confirmed link",
+      "error_code": "BINDING_MISSING",
+      "http_status": 422
+    },
+    {
+      "left": "pac_",
+      "right": "ten_",
+      "reason": "Portal Account and Tenant/.axlic.accountId belong to different owners and cannot be rewritten by prefix swap",
+      "error_code": "PREFIX_SUBSTITUTION_FORBIDDEN",
+      "http_status": 422
+    },
+    {
+      "left": "pac_",
+      "right": "acc_",
+      "reason": "Portal Account is commercial billing state, not a GL Account",
+      "error_code": "PREFIX_SUBSTITUTION_FORBIDDEN",
+      "http_status": 422
+    },
+    {
+      "left": "ten_",
+      "right": "org_",
+      "reason": "A Tenant can contain multiple legal organizations; tenant ID never selects an organization implicitly",
+      "error_code": "PREFIX_SUBSTITUTION_FORBIDDEN",
+      "http_status": 422
+    },
+    {
+      "left": "ten_",
+      "right": "acc_",
+      "reason": "Legacy .axlic.accountId has ten_ semantics and must never be treated as a GL Account (acc_)",
+      "error_code": "PREFIX_SUBSTITUTION_FORBIDDEN",
+      "http_status": 422
+    },
+    {
+      "left": "org_",
+      "right": "acc_",
+      "reason": "Organization identity is distinct from general ledger account identity",
+      "error_code": "PREFIX_SUBSTITUTION_FORBIDDEN",
+      "http_status": 422
+    },
+    {
+      "left": "inst_",
+      "right": "ten_",
+      "reason": "Deployment instance identity is distinct from tenant isolation identity",
+      "error_code": "PREFIX_SUBSTITUTION_FORBIDDEN",
+      "http_status": 422
+    },
+    {
+      "left": "external_uuid",
+      "right": "central",
+      "reason": "Missing or unlinked external UUID must fail closed and require settings selection, never fall back to central",
+      "error_code": "BINDING_MISSING",
+      "http_status": 422
+    },
+    {
+      "left": "other:<id>",
+      "right": "acct:<id>",
+      "reason": "Cross-namespace identity cannot be projected into a pinned local namespace",
+      "error_code": "NAMESPACE_MISMATCH",
+      "http_status": 403
+    },
+    {
+      "left": "acct:global",
+      "right": "central",
+      "reason": "Local tenant ID 'global' cannot alias the reserved central scope key",
+      "error_code": "RESERVED_LOCAL_ID",
+      "http_status": 403
+    },
+    {
+      "left": "acct:system",
+      "right": "central",
+      "reason": "Local tenant ID 'system' cannot alias the reserved system scope key",
+      "error_code": "RESERVED_LOCAL_ID",
+      "http_status": 403
+    }
+  ],
+  "error_codes": {
+    "BINDING_MISSING": 422,
+    "BINDING_AMBIGUOUS": 409,
+    "NAMESPACE_MISMATCH": 403,
+    "PREFIX_SUBSTITUTION_FORBIDDEN": 422,
+    "RESERVED_LOCAL_ID": 403
+  }
+}

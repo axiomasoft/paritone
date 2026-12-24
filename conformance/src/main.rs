@@ -318,6 +318,175 @@ fn validate_sibling_auth_spec(sibling: &Json) -> Result<()> {
     Ok(())
 }
 
+fn evaluate_identifier_binding(spec: &Json, eval_at: &str, case: &Json) -> Result<Json> {
+    let mode = case["mode"].as_str().context("case mode")?;
+    let rules = &spec["resolution_rules"];
+    let as_outcome = |rule_name: &str, selected: Option<&str>| -> Result<Json> {
+        let rule = rules
+            .get(rule_name)
+            .with_context(|| format!("missing resolution rule '{rule_name}'"))?;
+        Ok(json!({
+            "decision": rule["decision"],
+            "error_code": rule.get("error_code").cloned().unwrap_or(Json::Null),
+            "http_status": rule["http_status"],
+            "requires_settings_selection": rule["requires_settings_selection"],
+            "auto_select": rule["auto_select"],
+            "fallback_to_central": rule["fallback_to_central"],
+            "selected_target": selected,
+        }))
+    };
+
+    if mode == "central" {
+        ensure!(
+            case["source_id"].is_null() && case["assignments"].as_array().is_some_and(Vec::is_empty),
+            "explicit central mode must not carry source_id or assignments"
+        );
+        return as_outcome("explicit_central", Some("global"));
+    }
+
+    let source_id = case["source_id"].as_str().context("case source_id")?;
+    if matches!(source_id, "global" | "system") {
+        return as_outcome("reserved_local_id", None);
+    }
+
+    let expected_ns = case["expected_namespace"].as_str();
+    let actual_ns = case["actual_namespace"].as_str();
+    if expected_ns != actual_ns {
+        return as_outcome("namespace_mismatch", None);
+    }
+
+    let link_type = case["link_type"].as_str().context("case link_type")?;
+    let lt = spec["link_types"]
+        .get(link_type)
+        .with_context(|| format!("unknown link_type '{link_type}'"))?;
+    if let Some(prefix) = lt["prefix"].as_str()
+        && !source_id.starts_with(prefix)
+    {
+        return as_outcome("prefix_substitution", None);
+    }
+
+    let assignments = case["assignments"].as_array().context("case assignments")?;
+    let active: Vec<&str> = assignments
+        .iter()
+        .filter(|a| {
+            a["status"].as_str() == Some("active")
+                && a["valid_from"].as_str().is_some_and(|from| from <= eval_at)
+                && a["valid_until"].as_str().is_some_and(|until| eval_at < until)
+        })
+        .filter_map(|a| a["target_id"].as_str())
+        .collect();
+
+    match active.as_slice() {
+        [] => as_outcome("zero_active", None),
+        [only] => as_outcome("one_active", Some(only)),
+        _ => as_outcome("multiple_active", None),
+    }
+}
+
+fn validate_identifier_bindings(
+    bindings: &Json,
+    schema: &Json,
+    registry: &Json,
+    fixtures: &Json,
+) -> Result<()> {
+    let validator = jsonschema::validator_for(schema)?;
+    ensure!(
+        validator.is_valid(bindings),
+        "identifier-bindings.v1.json failed schema validation"
+    );
+
+    let link_types = bindings["link_types"]
+        .as_object()
+        .context("identifier-bindings link_types")?;
+    for (name, entry) in link_types {
+        match entry["prefix"].as_str() {
+            Some(prefix) => {
+                ensure!(
+                    prefix == name,
+                    "link_type '{name}' prefix '{prefix}' mismatch"
+                );
+                let expected_domain = registry
+                    .get(prefix)
+                    .and_then(Json::as_str)
+                    .with_context(|| format!("prefix '{prefix}' absent from identifier-registry.v1.json"))?;
+                ensure!(
+                    entry["registry_domain"].as_str() == Some(expected_domain),
+                    "link_type '{name}' registry_domain mismatch with identifier-registry.v1.json"
+                );
+            }
+            None => {
+                ensure!(
+                    entry["registry_domain"].is_null(),
+                    "external link_type '{name}' must have null registry_domain"
+                );
+            }
+        }
+    }
+
+    for rule_name in ["zero_active", "multiple_active", "expired_or_inactive"] {
+        let rule = &bindings["resolution_rules"][rule_name];
+        ensure!(
+            rule["decision"].as_str() == Some("deny")
+                && rule["auto_select"].as_bool() == Some(false)
+                && rule["fallback_to_central"].as_bool() == Some(false),
+            "resolution rule '{rule_name}' must fail closed without auto-select or central fallback"
+        );
+    }
+
+    let eval_at = fixtures["evaluation_at"]
+        .as_str()
+        .context("identifier-bindings fixtures evaluation_at")?;
+    let cases = fixtures["cases"]
+        .as_array()
+        .context("identifier-bindings fixtures cases")?;
+    let mut coverage: std::collections::BTreeMap<String, BTreeSet<usize>> =
+        std::collections::BTreeMap::new();
+    let mut seen_ids = BTreeSet::new();
+    for case in cases {
+        let id = case["id"].as_str().context("binding fixture case id")?;
+        ensure!(seen_ids.insert(id.to_string()), "duplicate binding case '{id}'");
+        let actual = evaluate_identifier_binding(bindings, eval_at, case)?;
+        let expected = &case["expected"];
+        ensure!(
+            actual == *expected,
+            "identifier-bindings case '{id}': expected={expected}, actual={actual}"
+        );
+        if case["mode"].as_str() == Some("tenant")
+            && case["expected_namespace"] == case["actual_namespace"]
+            && !matches!(case["source_id"].as_str(), Some("global" | "system"))
+            && let Some(link_type) = case["link_type"].as_str()
+            && bindings["link_types"][link_type]["prefix"]
+                .as_str()
+                .is_none_or(|p| case["source_id"].as_str().is_some_and(|s| s.starts_with(p)))
+        {
+            let active_count = case["assignments"]
+                .as_array()
+                .context("assignments")?
+                .iter()
+                .filter(|a| {
+                    a["status"].as_str() == Some("active")
+                        && a["valid_from"].as_str().is_some_and(|from| from <= eval_at)
+                        && a["valid_until"].as_str().is_some_and(|until| eval_at < until)
+                })
+                .count();
+            coverage
+                .entry(link_type.to_string())
+                .or_default()
+                .insert(active_count);
+        }
+    }
+    for link_type in link_types.keys() {
+        let seen = coverage.get(link_type);
+        for count in [0usize, 1, 2] {
+            ensure!(
+                seen.is_some_and(|s| s.contains(&count)),
+                "identifier-bindings fixtures missing {count}-active case for '{link_type}'"
+            );
+        }
+    }
+    Ok(())
+}
+
 fn adapt(root: &Path, kind: &str, v: &Json, axlic: &jsonschema::Validator) -> Result<Json> {
     let s = v.as_str().unwrap_or_default();
     let iso = || read(&root.join("spec/v1/iso4217-active.json"));
@@ -392,7 +561,14 @@ fn run_offline(root: &Path) -> Result<()> {
     jsonschema::options()
         .should_validate_formats(true)
         .build(&read(&root.join("spec/v1/entitlement-snapshot.v1.json"))?)?;
-    validate_identifier_registry(&read(&root.join("spec/v1/identifier-registry.v1.json"))?)?;
+    let registry = read(&root.join("spec/v1/identifier-registry.v1.json"))?;
+    validate_identifier_registry(&registry)?;
+    validate_identifier_bindings(
+        &read(&root.join("spec/v1/identifier-bindings.v1.json"))?,
+        &read(&root.join("schemas/identifier-bindings.v1.schema.json"))?,
+        &registry,
+        &read(&root.join("fixtures/v1/identifier-bindings.v1.json"))?,
+    )?;
     validate_tenant_guc_spec(&read(&root.join("spec/v1/tenant-guc.v1.json"))?)?;
     validate_sibling_auth_spec(&read(&root.join("spec/v1/sibling-auth.v1.json"))?)?;
     for required in [
@@ -743,5 +919,56 @@ mod tests {
 
         let sibling = read(&root.join("spec/v1/sibling-auth.v1.json")).unwrap();
         validate_sibling_auth_spec(&sibling).unwrap();
+    }
+
+    #[test]
+    fn validates_identifier_bindings_and_rejects_ambiguous_or_substituted_links() {
+        let root = pg19::resolve_paritone_root().unwrap();
+        let registry = read(&root.join("spec/v1/identifier-registry.v1.json")).unwrap();
+        let bindings = read(&root.join("spec/v1/identifier-bindings.v1.json")).unwrap();
+        let schema = read(&root.join("schemas/identifier-bindings.v1.schema.json")).unwrap();
+        let fixtures = read(&root.join("fixtures/v1/identifier-bindings.v1.json")).unwrap();
+
+        validate_identifier_bindings(&bindings, &schema, &registry, &fixtures).unwrap();
+
+        // Reject legacy registry domain drift.
+        let mut bad_domain = bindings.clone();
+        bad_domain["link_types"]["ten_"]["registry_domain"] = json!("Wrong Domain");
+        assert!(validate_identifier_bindings(&bad_domain, &schema, &registry, &fixtures).is_err());
+
+        // Reject auto-select or central fallback on ambiguous binding.
+        let mut bad_rule = bindings.clone();
+        bad_rule["resolution_rules"]["multiple_active"]["auto_select"] = json!(true);
+        assert!(validate_identifier_bindings(&bad_rule, &schema, &registry, &fixtures).is_err());
+
+        // Reject missing owner field.
+        let mut missing_owner = bindings.clone();
+        missing_owner["link_types"]["org_"]
+            .as_object_mut()
+            .unwrap()
+            .remove("owner");
+        assert!(validate_identifier_bindings(&missing_owner, &schema, &registry, &fixtures).is_err());
+
+        // Reject prefix substitution fixture mutated to allow.
+        let mut bad_fixture = fixtures.clone();
+        let case = bad_fixture["cases"]
+            .as_array_mut()
+            .unwrap()
+            .iter_mut()
+            .find(|c| c["id"] == "negative_prefix_substitution_ten_to_acc")
+            .unwrap();
+        case["expected"]["decision"] = json!("allow");
+        assert!(validate_identifier_bindings(&bindings, &schema, &registry, &bad_fixture).is_err());
+
+        // Reject ambiguous binding mutated to auto-select first org.
+        let mut bad_ambig = fixtures.clone();
+        let ambig_case = bad_ambig["cases"]
+            .as_array_mut()
+            .unwrap()
+            .iter_mut()
+            .find(|c| c["id"] == "external_uuid_two_active")
+            .unwrap();
+        ambig_case["expected"]["selected_target"] = json!("org_01ARZ3NDEKTSV4RRFFQ69G5FA1");
+        assert!(validate_identifier_bindings(&bindings, &schema, &registry, &bad_ambig).is_err());
     }
 }
