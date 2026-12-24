@@ -54,7 +54,7 @@ final class WireTest extends TestCase
         }
         $rules = $bindings['resolution_rules'] ?? null;
         self::assertIsArray($rules);
-        foreach (['zero_active', 'multiple_active', 'expired_or_inactive'] as $failClosedRule) {
+        foreach (['zero_active', 'multiple_active', 'expired_or_inactive', 'invalid_binding'] as $failClosedRule) {
             self::assertSame('deny', $rules[$failClosedRule]['decision'] ?? null);
             self::assertFalse($rules[$failClosedRule]['auto_select'] ?? true);
             self::assertFalse($rules[$failClosedRule]['fallback_to_central'] ?? true);

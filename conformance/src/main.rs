@@ -366,15 +366,61 @@ fn evaluate_identifier_binding(spec: &Json, eval_at: &str, case: &Json) -> Resul
     }
 
     let assignments = case["assignments"].as_array().context("case assignments")?;
-    let active: Vec<&str> = assignments
-        .iter()
-        .filter(|a| {
-            a["status"].as_str() == Some("active")
-                && a["valid_from"].as_str().is_some_and(|from| from <= eval_at)
-                && a["valid_until"].as_str().is_some_and(|until| eval_at < until)
-        })
-        .filter_map(|a| a["target_id"].as_str())
-        .collect();
+    let expected_version = case.get("expected_binding_version");
+    let mut active: Vec<&str> = Vec::new();
+    for a in assignments {
+        let is_active_window = a["status"].as_str() == Some("active")
+            && a["valid_from"].as_str().is_some_and(|from| from <= eval_at)
+            && a["valid_until"].as_str().is_some_and(|until| eval_at < until);
+        if !is_active_window {
+            continue;
+        }
+
+        // Validate ownership, required fields, version, and target type/prefix BEFORE counting
+        // so incomplete or substituted active assignments can never collapse into one allowed target.
+        if link_type == "external_uuid" {
+            let ext_ok = a.get("external_id").and_then(Json::as_str) == Some(source_id);
+            if !ext_ok {
+                return as_outcome("invalid_binding", None);
+            }
+        } else {
+            let lt_ok = a.get("link_type").and_then(Json::as_str) == Some(link_type);
+            let src_ok = a.get("source_id").and_then(Json::as_str) == Some(source_id);
+            if !lt_ok || !src_ok {
+                return as_outcome("invalid_binding", None);
+            }
+        }
+
+        let version = match a.get("binding_version").and_then(Json::as_u64) {
+            Some(v) if v > 0 => v,
+            _ => return as_outcome("invalid_binding", None),
+        };
+        if let Some(exp_v) = expected_version
+            && exp_v.as_u64() != Some(version)
+        {
+            return as_outcome("invalid_binding", None);
+        }
+
+        let target_type = match a.get("target_type").and_then(Json::as_str) {
+            Some(tt) => tt,
+            None => return as_outcome("invalid_binding", None),
+        };
+        let target_spec = match spec["link_types"].get(target_type) {
+            Some(ts) => ts,
+            None => return as_outcome("invalid_binding", None),
+        };
+        let target_id = match a.get("target_id").and_then(Json::as_str) {
+            Some(tid) if !tid.is_empty() => tid,
+            _ => return as_outcome("invalid_binding", None),
+        };
+        if let Some(target_prefix) = target_spec["prefix"].as_str()
+            && !target_id.starts_with(target_prefix)
+        {
+            return as_outcome("prefix_substitution", None);
+        }
+
+        active.push(target_id);
+    }
 
     match active.as_slice() {
         [] => as_outcome("zero_active", None),
@@ -423,7 +469,12 @@ fn validate_identifier_bindings(
         }
     }
 
-    for rule_name in ["zero_active", "multiple_active", "expired_or_inactive"] {
+    for rule_name in [
+        "zero_active",
+        "multiple_active",
+        "expired_or_inactive",
+        "invalid_binding",
+    ] {
         let rule = &bindings["resolution_rules"][rule_name];
         ensure!(
             rule["decision"].as_str() == Some("deny")
@@ -454,6 +505,7 @@ fn validate_identifier_bindings(
         if case["mode"].as_str() == Some("tenant")
             && case["expected_namespace"] == case["actual_namespace"]
             && !matches!(case["source_id"].as_str(), Some("global" | "system"))
+            && !case["id"].as_str().is_some_and(|cid| cid.starts_with("negative_"))
             && let Some(link_type) = case["link_type"].as_str()
             && bindings["link_types"][link_type]["prefix"]
                 .as_str()
@@ -482,6 +534,41 @@ fn validate_identifier_bindings(
                 seen.is_some_and(|s| s.contains(&count)),
                 "identifier-bindings fixtures missing {count}-active case for '{link_type}'"
             );
+        }
+    }
+    for required in [
+        "negative_target_prefix_mismatch_org_vs_acc",
+        "negative_external_id_mismatch",
+        "negative_missing_external_id",
+        "negative_binding_version_mismatch",
+        "negative_binding_version_zero",
+        "negative_two_active_one_missing_target_id",
+        "negative_assignment_link_type_mismatch",
+        "negative_assignment_source_id_mismatch",
+    ] {
+        ensure!(
+            seen_ids.contains(required),
+            "identifier-bindings fixtures missing required negative case '{required}'"
+        );
+    }
+    for case in cases {
+        if case["expected"]["decision"].as_str() == Some("allow")
+            && case["mode"].as_str() == Some("tenant")
+            && let Some(link_type) = case["link_type"].as_str()
+            && let Some(req_fields) = bindings["link_types"][link_type]["required_binding_fields"].as_array()
+        {
+            for a in case["assignments"].as_array().context("assignments")? {
+                if a["status"].as_str() == Some("active") {
+                    for f in req_fields {
+                        let key = f.as_str().context("required field name")?;
+                        ensure!(
+                            a.get(key).is_some_and(|v| !v.is_null()),
+                            "positive case '{}' missing required assignment field '{key}'",
+                            case["id"]
+                        );
+                    }
+                }
+            }
         }
     }
     Ok(())
@@ -513,15 +600,35 @@ fn evaluate_resource_binding(spec: &Json, case: &Json) -> Result<Json> {
         .as_object()
         .context("current_versions")?;
 
+    let missing_reaction = if is_legacy {
+        "legacy_incomplete"
+    } else {
+        "unknown_version"
+    };
+
+    // Every mandatory version field MUST be present as an integer on BOTH sides
+    // before any comparison runs; unknown/missing current values always forbid writes.
     let core_fields = ["binding_version", "placement_epoch", "policy_epoch", "staff_epoch"];
     for field in core_fields {
-        if !req_v.get(field).is_some_and(Json::is_u64) {
-            return as_reaction(if is_legacy {
-                "legacy_incomplete"
-            } else {
-                "unknown_version"
-            });
+        if !req_v.get(field).is_some_and(Json::is_u64)
+            || !cur_v.get(field).is_some_and(Json::is_u64)
+        {
+            return as_reaction(missing_reaction);
         }
+    }
+
+    // Distinguish two resource assignments even when numeric version counters match.
+    match (
+        case.get("request_resource_scope"),
+        case.get("current_resource_scope"),
+    ) {
+        (None, None) => {}
+        (Some(r), Some(c)) if r.is_string() && c.is_string() => {
+            if r != c {
+                return as_reaction("placement_changed");
+            }
+        }
+        _ => return as_reaction(missing_reaction),
     }
 
     let checks = [
@@ -533,12 +640,14 @@ fn evaluate_resource_binding(spec: &Json, case: &Json) -> Result<Json> {
         ("binding_version", "route_changed"),
     ];
     for (field, reaction_key) in checks {
-        if let Some(current_val) = cur_v.get(field) {
-            match req_v.get(field) {
-                Some(req_val) if req_val == current_val => {}
-                Some(_) => return as_reaction(reaction_key),
-                None => return as_reaction("unknown_version"),
+        match (req_v.get(field), cur_v.get(field)) {
+            (None, None) => {}
+            (Some(req_val), Some(current_val)) if req_val.is_u64() && current_val.is_u64() => {
+                if req_val != current_val {
+                    return as_reaction(reaction_key);
+                }
             }
+            _ => return as_reaction(missing_reaction),
         }
     }
 
@@ -619,6 +728,14 @@ fn validate_resource_binding(
         "negative_unknown_context_version",
         "legacy_format_incomplete_missing_policy_and_staff",
         "legacy_format_complete_meaning_recovered",
+        "negative_missing_current_binding_version",
+        "negative_missing_current_placement_epoch",
+        "negative_missing_current_policy_epoch",
+        "negative_missing_current_staff_epoch",
+        "negative_null_current_policy_epoch",
+        "negative_missing_current_recovery_generation_when_requested",
+        "legacy_format_missing_current_policy_epoch",
+        "negative_resource_scope_mismatch_A_vs_B",
         "i2_retry_without_reconciliation_denied",
         "i2_retry_after_reconciliation_allowed",
     ] {
@@ -1122,6 +1239,51 @@ mod tests {
             .unwrap();
         ambig_case["expected"]["selected_target"] = json!("org_01ARZ3NDEKTSV4RRFFQ69G5FA1");
         assert!(validate_identifier_bindings(&bindings, &schema, &registry, &bad_ambig).is_err());
+
+        // C01-01 regression: replacing target_id org_->acc_ on external_uuid_one_active MUST deny.
+        let eval_at = fixtures["evaluation_at"].as_str().unwrap();
+        let mut swapped_target = fixtures["cases"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|c| c["id"] == "external_uuid_one_active")
+            .unwrap()
+            .clone();
+        swapped_target["assignments"][0]["target_id"] = json!("acc_01ARZ3NDEKTSV4RRFFQ69G5FA1");
+        let swapped_out = evaluate_identifier_binding(&bindings, eval_at, &swapped_target).unwrap();
+        assert_eq!(swapped_out["decision"], json!("deny"));
+        assert_eq!(swapped_out["error_code"], json!("PREFIX_SUBSTITUTION_FORBIDDEN"));
+        assert_eq!(swapped_out["selected_target"], Json::Null);
+
+        // C01-01 regression: dropping target_id from second active record MUST NOT collapse to 1 allowed.
+        let mut partial_second = fixtures["cases"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|c| c["id"] == "external_uuid_two_active")
+            .unwrap()
+            .clone();
+        partial_second["assignments"][1]
+            .as_object_mut()
+            .unwrap()
+            .remove("target_id");
+        let partial_out = evaluate_identifier_binding(&bindings, eval_at, &partial_second).unwrap();
+        assert_eq!(partial_out["decision"], json!("deny"));
+        assert_eq!(partial_out["error_code"], json!("BINDING_INVALID"));
+        assert_eq!(partial_out["selected_target"], Json::Null);
+
+        // C01-01 regression: mismatched external_id or missing external_id MUST deny.
+        let mut bad_ext = fixtures["cases"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|c| c["id"] == "external_uuid_one_active")
+            .unwrap()
+            .clone();
+        bad_ext["assignments"][0]["external_id"] = json!("01944b50-0000-7000-8000-000000009999");
+        let ext_out = evaluate_identifier_binding(&bindings, eval_at, &bad_ext).unwrap();
+        assert_eq!(ext_out["decision"], json!("deny"));
+        assert_eq!(ext_out["error_code"], json!("BINDING_INVALID"));
     }
 
     #[test]
@@ -1172,5 +1334,41 @@ mod tests {
             .unwrap();
         leg_case["expected"]["decision"] = json!("allow");
         assert!(validate_resource_binding(&spec, &schema, &guc, &sibling, &bad_legacy).is_err());
+
+        // C02-01 regression: removing ANY mandatory field from current_versions MUST deny with write_allowed=false.
+        let baseline = fixtures["cases"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|c| c["id"] == "i2_baseline_all_versions_match")
+            .unwrap();
+        for field in ["binding_version", "placement_epoch", "policy_epoch", "staff_epoch"] {
+            let mut missing_cur = baseline.clone();
+            missing_cur["current_versions"]
+                .as_object_mut()
+                .unwrap()
+                .remove(field);
+            let out = evaluate_resource_binding(&spec, &missing_cur).unwrap();
+            assert_eq!(out["decision"], json!("deny"), "missing current {field}");
+            assert_eq!(out["write_allowed"], json!(false), "missing current {field}");
+            assert_eq!(out["error_code"], json!("UNKNOWN_CONTEXT_VERSION"), "missing current {field}");
+        }
+
+        // C02-01 regression: legacy with filled request fields but missing current policy_epoch MUST deny.
+        let mut legacy_no_cur = fixtures["cases"]
+            .as_array()
+            .unwrap()
+            .iter()
+            .find(|c| c["id"] == "legacy_format_complete_meaning_recovered")
+            .unwrap()
+            .clone();
+        legacy_no_cur["current_versions"]
+            .as_object_mut()
+            .unwrap()
+            .remove("policy_epoch");
+        let legacy_out = evaluate_resource_binding(&spec, &legacy_no_cur).unwrap();
+        assert_eq!(legacy_out["decision"], json!("deny"));
+        assert_eq!(legacy_out["error_code"], json!("LEGACY_MEANING_INCOMPLETE"));
+        assert_eq!(legacy_out["write_allowed"], json!(false));
     }
 }

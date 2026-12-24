@@ -35,7 +35,8 @@
           "binding_version": 12,
           "status": "active",
           "valid_from": "2026-01-01T00:00:00Z",
-          "valid_until": "2027-01-01T00:00:00Z"
+          "valid_until": "2027-01-01T00:00:00Z",
+          "external_id": "01944b50-0000-7000-8000-000000000001"
         }
       ],
       "expected": {
@@ -62,7 +63,8 @@
           "binding_version": 12,
           "status": "active",
           "valid_from": "2026-01-01T00:00:00Z",
-          "valid_until": "2027-01-01T00:00:00Z"
+          "valid_until": "2027-01-01T00:00:00Z",
+          "external_id": "01944b50-0000-7000-8000-000000000001"
         },
         {
           "target_type": "org_",
@@ -70,7 +72,8 @@
           "binding_version": 13,
           "status": "active",
           "valid_from": "2026-02-01T00:00:00Z",
-          "valid_until": "2027-01-01T00:00:00Z"
+          "valid_until": "2027-01-01T00:00:00Z",
+          "external_id": "01944b50-0000-7000-8000-000000000001"
         }
       ],
       "expected": {
@@ -115,7 +118,9 @@
           "binding_version": 12,
           "status": "active",
           "valid_from": "2026-01-01T00:00:00Z",
-          "valid_until": "2027-01-01T00:00:00Z"
+          "valid_until": "2027-01-01T00:00:00Z",
+          "link_type": "pac_",
+          "source_id": "pac_01ARZ3NDEKTSV4RRFFQ69G5FA1"
         }
       ],
       "expected": {
@@ -142,7 +147,9 @@
           "binding_version": 12,
           "status": "active",
           "valid_from": "2026-01-01T00:00:00Z",
-          "valid_until": "2027-01-01T00:00:00Z"
+          "valid_until": "2027-01-01T00:00:00Z",
+          "link_type": "pac_",
+          "source_id": "pac_01ARZ3NDEKTSV4RRFFQ69G5FA1"
         },
         {
           "target_type": "ten_",
@@ -150,7 +157,9 @@
           "binding_version": 13,
           "status": "active",
           "valid_from": "2026-02-01T00:00:00Z",
-          "valid_until": "2027-01-01T00:00:00Z"
+          "valid_until": "2027-01-01T00:00:00Z",
+          "link_type": "pac_",
+          "source_id": "pac_01ARZ3NDEKTSV4RRFFQ69G5FA1"
         }
       ],
       "expected": {
@@ -195,7 +204,9 @@
           "binding_version": 12,
           "status": "active",
           "valid_from": "2026-01-01T00:00:00Z",
-          "valid_until": "2027-01-01T00:00:00Z"
+          "valid_until": "2027-01-01T00:00:00Z",
+          "link_type": "ten_",
+          "source_id": "ten_01ARZ3NDEKTSV4RRFFQ69G5FA1"
         }
       ],
       "expected": {
@@ -222,7 +233,9 @@
           "binding_version": 12,
           "status": "active",
           "valid_from": "2026-01-01T00:00:00Z",
-          "valid_until": "2027-01-01T00:00:00Z"
+          "valid_until": "2027-01-01T00:00:00Z",
+          "link_type": "ten_",
+          "source_id": "ten_01ARZ3NDEKTSV4RRFFQ69G5FA1"
         },
         {
           "target_type": "org_",
@@ -230,7 +243,9 @@
           "binding_version": 13,
           "status": "active",
           "valid_from": "2026-02-01T00:00:00Z",
-          "valid_until": "2027-01-01T00:00:00Z"
+          "valid_until": "2027-01-01T00:00:00Z",
+          "link_type": "ten_",
+          "source_id": "ten_01ARZ3NDEKTSV4RRFFQ69G5FA1"
         }
       ],
       "expected": {
@@ -275,7 +290,9 @@
           "binding_version": 12,
           "status": "active",
           "valid_from": "2026-01-01T00:00:00Z",
-          "valid_until": "2027-01-01T00:00:00Z"
+          "valid_until": "2027-01-01T00:00:00Z",
+          "link_type": "inst_",
+          "source_id": "inst_01ARZ3NDEKTSV4RRFFQ69G5FA1"
         }
       ],
       "expected": {
@@ -302,7 +319,9 @@
           "binding_version": 12,
           "status": "active",
           "valid_from": "2026-01-01T00:00:00Z",
-          "valid_until": "2027-01-01T00:00:00Z"
+          "valid_until": "2027-01-01T00:00:00Z",
+          "link_type": "inst_",
+          "source_id": "inst_01ARZ3NDEKTSV4RRFFQ69G5FA1"
         },
         {
           "target_type": "ten_",
@@ -310,7 +329,9 @@
           "binding_version": 13,
           "status": "active",
           "valid_from": "2026-02-01T00:00:00Z",
-          "valid_until": "2027-01-01T00:00:00Z"
+          "valid_until": "2027-01-01T00:00:00Z",
+          "link_type": "inst_",
+          "source_id": "inst_01ARZ3NDEKTSV4RRFFQ69G5FA1"
         }
       ],
       "expected": {
@@ -355,7 +376,9 @@
           "binding_version": 12,
           "status": "active",
           "valid_from": "2026-01-01T00:00:00Z",
-          "valid_until": "2027-01-01T00:00:00Z"
+          "valid_until": "2027-01-01T00:00:00Z",
+          "link_type": "org_",
+          "source_id": "org_01ARZ3NDEKTSV4RRFFQ69G5FA1"
         }
       ],
       "expected": {
@@ -382,7 +405,9 @@
           "binding_version": 12,
           "status": "active",
           "valid_from": "2026-01-01T00:00:00Z",
-          "valid_until": "2027-01-01T00:00:00Z"
+          "valid_until": "2027-01-01T00:00:00Z",
+          "link_type": "org_",
+          "source_id": "org_01ARZ3NDEKTSV4RRFFQ69G5FA1"
         },
         {
           "target_type": "ten_",
@@ -390,7 +415,9 @@
           "binding_version": 13,
           "status": "active",
           "valid_from": "2026-02-01T00:00:00Z",
-          "valid_until": "2027-01-01T00:00:00Z"
+          "valid_until": "2027-01-01T00:00:00Z",
+          "link_type": "org_",
+          "source_id": "org_01ARZ3NDEKTSV4RRFFQ69G5FA1"
         }
       ],
       "expected": {
@@ -435,7 +462,9 @@
           "binding_version": 12,
           "status": "active",
           "valid_from": "2026-01-01T00:00:00Z",
-          "valid_until": "2027-01-01T00:00:00Z"
+          "valid_until": "2027-01-01T00:00:00Z",
+          "link_type": "acc_",
+          "source_id": "acc_01ARZ3NDEKTSV4RRFFQ69G5FA1"
         }
       ],
       "expected": {
@@ -462,7 +491,9 @@
           "binding_version": 12,
           "status": "active",
           "valid_from": "2026-01-01T00:00:00Z",
-          "valid_until": "2027-01-01T00:00:00Z"
+          "valid_until": "2027-01-01T00:00:00Z",
+          "link_type": "acc_",
+          "source_id": "acc_01ARZ3NDEKTSV4RRFFQ69G5FA1"
         },
         {
           "target_type": "org_",
@@ -470,7 +501,9 @@
           "binding_version": 13,
           "status": "active",
           "valid_from": "2026-02-01T00:00:00Z",
-          "valid_until": "2027-01-01T00:00:00Z"
+          "valid_until": "2027-01-01T00:00:00Z",
+          "link_type": "acc_",
+          "source_id": "acc_01ARZ3NDEKTSV4RRFFQ69G5FA1"
         }
       ],
       "expected": {
@@ -497,7 +530,8 @@
           "binding_version": 11,
           "status": "active",
           "valid_from": "2025-01-01T00:00:00Z",
-          "valid_until": "2026-01-01T00:00:00Z"
+          "valid_until": "2026-01-01T00:00:00Z",
+          "external_id": "01944b50-0000-7000-8000-000000000001"
         }
       ],
       "expected": {
@@ -524,7 +558,8 @@
           "binding_version": 12,
           "status": "active",
           "valid_from": "2026-01-01T00:00:00Z",
-          "valid_until": "2027-01-01T00:00:00Z"
+          "valid_until": "2027-01-01T00:00:00Z",
+          "external_id": "01944b50-0000-7000-8000-000000000001"
         },
         {
           "target_type": "org_",
@@ -532,7 +567,8 @@
           "binding_version": 13,
           "status": "revoked",
           "valid_from": "2026-02-01T00:00:00Z",
-          "valid_until": "2026-12-01T00:00:00Z"
+          "valid_until": "2026-12-01T00:00:00Z",
+          "external_id": "01944b50-0000-7000-8000-000000000001"
         }
       ],
       "expected": {
@@ -559,7 +595,9 @@
           "binding_version": 12,
           "status": "active",
           "valid_from": "2026-01-01T00:00:00Z",
-          "valid_until": "2027-01-01T00:00:00Z"
+          "valid_until": "2027-01-01T00:00:00Z",
+          "link_type": "pac_",
+          "source_id": "ten_01ARZ3NDEKTSV4RRFFQ69G5FA1"
         }
       ],
       "expected": {
@@ -586,7 +624,9 @@
           "binding_version": 12,
           "status": "active",
           "valid_from": "2026-01-01T00:00:00Z",
-          "valid_until": "2027-01-01T00:00:00Z"
+          "valid_until": "2027-01-01T00:00:00Z",
+          "link_type": "ten_",
+          "source_id": "acc_01ARZ3NDEKTSV4RRFFQ69G5FA1"
         }
       ],
       "expected": {
@@ -613,7 +653,8 @@
           "binding_version": 12,
           "status": "active",
           "valid_from": "2026-01-01T00:00:00Z",
-          "valid_until": "2027-01-01T00:00:00Z"
+          "valid_until": "2027-01-01T00:00:00Z",
+          "external_id": "01944b50-0000-7000-8000-000000000001"
         }
       ],
       "expected": {
@@ -678,6 +719,240 @@
         "auto_select": false,
         "fallback_to_central": false,
         "selected_target": "global"
+      }
+    },
+    {
+      "id": "negative_target_prefix_mismatch_org_vs_acc",
+      "link_type": "external_uuid",
+      "mode": "tenant",
+      "source_id": "01944b50-0000-7000-8000-000000000001",
+      "expected_namespace": "acct",
+      "actual_namespace": "acct",
+      "assignments": [
+        {
+          "external_id": "01944b50-0000-7000-8000-000000000001",
+          "target_type": "org_",
+          "target_id": "acc_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+          "binding_version": 12,
+          "status": "active",
+          "valid_from": "2026-01-01T00:00:00Z",
+          "valid_until": "2027-01-01T00:00:00Z"
+        }
+      ],
+      "expected": {
+        "decision": "deny",
+        "error_code": "PREFIX_SUBSTITUTION_FORBIDDEN",
+        "http_status": 422,
+        "requires_settings_selection": false,
+        "auto_select": false,
+        "fallback_to_central": false,
+        "selected_target": null
+      }
+    },
+    {
+      "id": "negative_external_id_mismatch",
+      "link_type": "external_uuid",
+      "mode": "tenant",
+      "source_id": "01944b50-0000-7000-8000-000000000001",
+      "expected_namespace": "acct",
+      "actual_namespace": "acct",
+      "assignments": [
+        {
+          "external_id": "01944b50-0000-7000-8000-000000000002",
+          "target_type": "org_",
+          "target_id": "org_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+          "binding_version": 12,
+          "status": "active",
+          "valid_from": "2026-01-01T00:00:00Z",
+          "valid_until": "2027-01-01T00:00:00Z"
+        }
+      ],
+      "expected": {
+        "decision": "deny",
+        "error_code": "BINDING_INVALID",
+        "http_status": 422,
+        "requires_settings_selection": true,
+        "auto_select": false,
+        "fallback_to_central": false,
+        "selected_target": null
+      }
+    },
+    {
+      "id": "negative_missing_external_id",
+      "link_type": "external_uuid",
+      "mode": "tenant",
+      "source_id": "01944b50-0000-7000-8000-000000000001",
+      "expected_namespace": "acct",
+      "actual_namespace": "acct",
+      "assignments": [
+        {
+          "target_type": "org_",
+          "target_id": "org_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+          "binding_version": 12,
+          "status": "active",
+          "valid_from": "2026-01-01T00:00:00Z",
+          "valid_until": "2027-01-01T00:00:00Z"
+        }
+      ],
+      "expected": {
+        "decision": "deny",
+        "error_code": "BINDING_INVALID",
+        "http_status": 422,
+        "requires_settings_selection": true,
+        "auto_select": false,
+        "fallback_to_central": false,
+        "selected_target": null
+      }
+    },
+    {
+      "id": "negative_binding_version_mismatch",
+      "link_type": "external_uuid",
+      "mode": "tenant",
+      "source_id": "01944b50-0000-7000-8000-000000000001",
+      "expected_namespace": "acct",
+      "actual_namespace": "acct",
+      "expected_binding_version": 12,
+      "assignments": [
+        {
+          "external_id": "01944b50-0000-7000-8000-000000000001",
+          "target_type": "org_",
+          "target_id": "org_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+          "binding_version": 13,
+          "status": "active",
+          "valid_from": "2026-01-01T00:00:00Z",
+          "valid_until": "2027-01-01T00:00:00Z"
+        }
+      ],
+      "expected": {
+        "decision": "deny",
+        "error_code": "BINDING_INVALID",
+        "http_status": 422,
+        "requires_settings_selection": true,
+        "auto_select": false,
+        "fallback_to_central": false,
+        "selected_target": null
+      }
+    },
+    {
+      "id": "negative_binding_version_zero",
+      "link_type": "external_uuid",
+      "mode": "tenant",
+      "source_id": "01944b50-0000-7000-8000-000000000001",
+      "expected_namespace": "acct",
+      "actual_namespace": "acct",
+      "assignments": [
+        {
+          "external_id": "01944b50-0000-7000-8000-000000000001",
+          "target_type": "org_",
+          "target_id": "org_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+          "binding_version": 0,
+          "status": "active",
+          "valid_from": "2026-01-01T00:00:00Z",
+          "valid_until": "2027-01-01T00:00:00Z"
+        }
+      ],
+      "expected": {
+        "decision": "deny",
+        "error_code": "BINDING_INVALID",
+        "http_status": 422,
+        "requires_settings_selection": true,
+        "auto_select": false,
+        "fallback_to_central": false,
+        "selected_target": null
+      }
+    },
+    {
+      "id": "negative_two_active_one_missing_target_id",
+      "link_type": "external_uuid",
+      "mode": "tenant",
+      "source_id": "01944b50-0000-7000-8000-000000000001",
+      "expected_namespace": "acct",
+      "actual_namespace": "acct",
+      "assignments": [
+        {
+          "external_id": "01944b50-0000-7000-8000-000000000001",
+          "target_type": "org_",
+          "target_id": "org_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+          "binding_version": 12,
+          "status": "active",
+          "valid_from": "2026-01-01T00:00:00Z",
+          "valid_until": "2027-01-01T00:00:00Z"
+        },
+        {
+          "external_id": "01944b50-0000-7000-8000-000000000001",
+          "target_type": "org_",
+          "binding_version": 13,
+          "status": "active",
+          "valid_from": "2026-02-01T00:00:00Z",
+          "valid_until": "2027-01-01T00:00:00Z"
+        }
+      ],
+      "expected": {
+        "decision": "deny",
+        "error_code": "BINDING_INVALID",
+        "http_status": 422,
+        "requires_settings_selection": true,
+        "auto_select": false,
+        "fallback_to_central": false,
+        "selected_target": null
+      }
+    },
+    {
+      "id": "negative_assignment_link_type_mismatch",
+      "link_type": "pac_",
+      "mode": "tenant",
+      "source_id": "pac_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+      "expected_namespace": "pac",
+      "actual_namespace": "pac",
+      "assignments": [
+        {
+          "link_type": "ten_",
+          "source_id": "pac_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+          "target_type": "ten_",
+          "target_id": "ten_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+          "binding_version": 12,
+          "status": "active",
+          "valid_from": "2026-01-01T00:00:00Z",
+          "valid_until": "2027-01-01T00:00:00Z"
+        }
+      ],
+      "expected": {
+        "decision": "deny",
+        "error_code": "BINDING_INVALID",
+        "http_status": 422,
+        "requires_settings_selection": true,
+        "auto_select": false,
+        "fallback_to_central": false,
+        "selected_target": null
+      }
+    },
+    {
+      "id": "negative_assignment_source_id_mismatch",
+      "link_type": "ten_",
+      "mode": "tenant",
+      "source_id": "ten_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+      "expected_namespace": "ten",
+      "actual_namespace": "ten",
+      "assignments": [
+        {
+          "link_type": "ten_",
+          "source_id": "ten_01ARZ3NDEKTSV4RRFFQ69G5FA2",
+          "target_type": "org_",
+          "target_id": "org_01ARZ3NDEKTSV4RRFFQ69G5FA1",
+          "binding_version": 12,
+          "status": "active",
+          "valid_from": "2026-01-01T00:00:00Z",
+          "valid_until": "2027-01-01T00:00:00Z"
+        }
+      ],
+      "expected": {
+        "decision": "deny",
+        "error_code": "BINDING_INVALID",
+        "http_status": 422,
+        "requires_settings_selection": true,
+        "auto_select": false,
+        "fallback_to_central": false,
+        "selected_target": null
       }
     }
   ]

@@ -111,7 +111,8 @@
         "namespace_mismatch",
         "prefix_substitution",
         "reserved_local_id",
-        "explicit_central"
+        "explicit_central",
+        "invalid_binding"
       ],
       "properties": {
         "zero_active": { "$ref": "#/$defs/rule" },
@@ -121,7 +122,8 @@
         "namespace_mismatch": { "$ref": "#/$defs/rule" },
         "prefix_substitution": { "$ref": "#/$defs/rule" },
         "reserved_local_id": { "$ref": "#/$defs/rule" },
-        "explicit_central": { "$ref": "#/$defs/rule" }
+        "explicit_central": { "$ref": "#/$defs/rule" },
+        "invalid_binding": { "$ref": "#/$defs/rule" }
       }
     },
     "negative_pairs": {
