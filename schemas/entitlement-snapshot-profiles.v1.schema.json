@@ -1,0 +1,162 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.axioma.dev/paritone/entitlement-snapshot-profiles.v1.schema.json",
+  "title": "Paritone Entitlement Snapshot Profiles Contract v1",
+  "description": "Additive format profile matrix documenting the two readable entitlement.snapshot.v1 wire formats (closed Paritone v1 camelCase and extended Tariffler PHP snake_case), field mappings, allowed extensions, unknown-field reactions, and consumer compatibility without altering spec/v1/entitlement-snapshot.v1.json.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "spec",
+    "version",
+    "wire_schema",
+    "compatibility",
+    "profiles",
+    "field_mapping",
+    "consumers",
+    "rollback"
+  ],
+  "properties": {
+    "spec": { "const": "axioma.entitlement-snapshot-profiles.v1" },
+    "version": { "const": "v1" },
+    "wire_schema": { "const": "entitlement.snapshot.v1" },
+    "compatibility": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "closed_schema_ref",
+        "closed_schema_sha256",
+        "php_extended_schema_ref",
+        "preserves_closed_v1_bytes",
+        "allow_silent_key_rename",
+        "allow_silent_profile_fallback",
+        "compatibility_declared_before_s04",
+        "unknown_format_policy"
+      ],
+      "properties": {
+        "closed_schema_ref": { "const": "spec/v1/entitlement-snapshot.v1.json" },
+        "closed_schema_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "php_extended_schema_ref": { "const": "schemas/entitlement-snapshot-php-extended.v1.schema.json" },
+        "preserves_closed_v1_bytes": { "const": true },
+        "allow_silent_key_rename": { "const": false },
+        "allow_silent_profile_fallback": { "const": false },
+        "compatibility_declared_before_s04": { "const": false },
+        "unknown_format_policy": { "const": "reject_fail_closed" }
+      }
+    },
+    "profiles": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["paritone_closed_v1", "tariffler_php_extended_v1"],
+      "properties": {
+        "paritone_closed_v1": { "$ref": "#/$defs/profile" },
+        "tariffler_php_extended_v1": { "$ref": "#/$defs/profile" }
+      }
+    },
+    "field_mapping": {
+      "type": "array",
+      "minItems": 10,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "concept",
+          "paritone_closed_v1",
+          "tariffler_php_extended_v1",
+          "rust_erp_sdk_field",
+          "required_in_closed_v1",
+          "required_in_php_extended_v1",
+          "note"
+        ],
+        "properties": {
+          "concept": { "type": "string", "minLength": 1 },
+          "paritone_closed_v1": { "type": ["string", "null"] },
+          "tariffler_php_extended_v1": { "type": ["string", "null"] },
+          "rust_erp_sdk_field": { "type": ["string", "null"] },
+          "required_in_closed_v1": { "type": "boolean" },
+          "required_in_php_extended_v1": { "type": "boolean" },
+          "note": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "consumers": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "consumer",
+          "repo_path",
+          "pinned_commit",
+          "entrypoint",
+          "accepted_profiles",
+          "rejects_unknown_format",
+          "unknown_field_behavior"
+        ],
+        "properties": {
+          "consumer": { "type": "string", "minLength": 1 },
+          "repo_path": { "type": "string", "minLength": 1 },
+          "pinned_commit": { "type": "string", "pattern": "^[0-9a-f]{7,40}$" },
+          "entrypoint": { "type": "string", "minLength": 1 },
+          "accepted_profiles": {
+            "type": "array",
+            "items": {
+              "enum": ["paritone_closed_v1", "tariffler_php_extended_v1", "tariffler_php_legacy_non_commercial"]
+            }
+          },
+          "rejects_unknown_format": { "type": "boolean" },
+          "unknown_field_behavior": { "type": "string", "minLength": 1 }
+        }
+      }
+    },
+    "rollback": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["strategy", "closed_schema_path", "verification_owner", "s04_gate_required"],
+      "properties": {
+        "strategy": { "type": "string", "minLength": 1 },
+        "closed_schema_path": { "const": "spec/v1/entitlement-snapshot.v1.json" },
+        "verification_owner": { "type": "string", "minLength": 1 },
+        "s04_gate_required": { "const": true }
+      }
+    }
+  },
+  "$defs": {
+    "profile": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema_ref",
+        "naming_style",
+        "signed_bytes_rule",
+        "envelope_required",
+        "envelope_optional",
+        "envelope_additional_properties",
+        "payload_required",
+        "payload_optional",
+        "payload_additional_properties",
+        "scope_definition",
+        "expiry_definition",
+        "slots_definition",
+        "unknown_field_reaction",
+        "allowed_extensions"
+      ],
+      "properties": {
+        "schema_ref": { "type": "string", "minLength": 1 },
+        "naming_style": { "enum": ["camelCase", "snake_case"] },
+        "signed_bytes_rule": { "type": "string", "minLength": 1 },
+        "envelope_required": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "envelope_optional": { "type": "array", "items": { "type": "string" } },
+        "envelope_additional_properties": { "type": "boolean" },
+        "payload_required": { "type": "array", "minItems": 1, "items": { "type": "string" } },
+        "payload_optional": { "type": "array", "items": { "type": "string" } },
+        "payload_additional_properties": { "type": "boolean" },
+        "scope_definition": { "type": "string", "minLength": 1 },
+        "expiry_definition": { "type": "string", "minLength": 1 },
+        "slots_definition": { "type": "string", "minLength": 1 },
+        "unknown_field_reaction": { "type": "string", "minLength": 1 },
+        "allowed_extensions": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  }
+}

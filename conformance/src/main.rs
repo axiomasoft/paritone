@@ -6,11 +6,13 @@ use axioma_core::{
     scan_json_strict,
 };
 use axioma_licensing::{
-    EnvelopeSeqOutcome as Outcome, TrustedKeyRing, decode_ed25519_verifying_key_b64,
-    evaluate_envelope_seq, parse_and_verify_axlic_for_product,
+    AxlicIssueParams, AxlicIssuerService, EnvelopeSeqOutcome as Outcome, InstanceContour,
+    LeaseMode, TarifflerSignedSnapshotV1, TksSubmissionProvider, TrustedKeyRing,
+    decode_ed25519_verifying_key_b64, evaluate_envelope_seq, parse_and_verify_axlic_for_product,
 };
 use axioma_paritone_migrate::validate_prefixes;
 use base64::{Engine, engine::general_purpose::STANDARD};
+use ed25519_dalek::SigningKey;
 use serde::Deserialize;
 use serde_json::{Value as Json, json};
 use std::collections::BTreeSet;
@@ -806,6 +808,214 @@ fn adapt(root: &Path, kind: &str, v: &Json, axlic: &jsonschema::Validator) -> Re
     problem_json(root, code)
 }
 
+fn validate_entitlement_snapshot_profiles(
+    profiles_spec: &Json,
+    profiles_schema: &Json,
+    closed_schema: &Json,
+    php_extended_schema: &Json,
+    fixtures: &Json,
+) -> Result<()> {
+    let profiles_validator = jsonschema::validator_for(profiles_schema)?;
+    ensure!(
+        profiles_validator.is_valid(profiles_spec),
+        "entitlement-snapshot-profiles.v1.json failed schema validation"
+    );
+    let closed_validator = jsonschema::options()
+        .should_validate_formats(true)
+        .build(closed_schema)?;
+    let php_ext_validator = jsonschema::options()
+        .should_validate_formats(true)
+        .build(php_extended_schema)?;
+
+    ensure!(
+        profiles_spec["compatibility"]["preserves_closed_v1_bytes"].as_bool() == Some(true),
+        "preserves_closed_v1_bytes must be true"
+    );
+    ensure!(
+        profiles_spec["compatibility"]["allow_silent_key_rename"].as_bool() == Some(false),
+        "allow_silent_key_rename must be false"
+    );
+    ensure!(
+        profiles_spec["compatibility"]["allow_silent_profile_fallback"].as_bool() == Some(false),
+        "allow_silent_profile_fallback must be false"
+    );
+    ensure!(
+        profiles_spec["compatibility"]["compatibility_declared_before_s04"].as_bool()
+            == Some(false),
+        "compatibility_declared_before_s04 must be false"
+    );
+    ensure!(
+        profiles_spec["compatibility"]["unknown_format_policy"].as_str()
+            == Some("reject_fail_closed"),
+        "unknown_format_policy must be reject_fail_closed"
+    );
+    ensure!(
+        closed_schema["additionalProperties"].as_bool() == Some(false)
+            && closed_schema["properties"]["payload"]["additionalProperties"].as_bool()
+                == Some(false)
+            && closed_schema["properties"]["payload"]["properties"]["quotas"]
+                ["additionalProperties"]
+                .as_bool()
+                == Some(false),
+        "closed entitlement-snapshot.v1.json must stay closed (additionalProperties: false)"
+    );
+
+    let key_id = fixtures["signing_key_id"]
+        .as_str()
+        .context("signing_key_id")?;
+    let pub_b64 = fixtures["signing_public_key_b64"]
+        .as_str()
+        .context("signing_public_key_b64")?;
+    let vk = decode_ed25519_verifying_key_b64(pub_b64)
+        .map_err(|e| anyhow::anyhow!("invalid fixture signing_public_key_b64: {e}"))?;
+    let mut ring = TrustedKeyRing::empty();
+    ring.insert(key_id, vk);
+    let issuer = AxlicIssuerService::new("issuer-y3-test", SigningKey::from_bytes(&[7u8; 32]), ring);
+
+    let base_params = AxlicIssueParams {
+        product_code: Some("aifina".to_owned()),
+        edition: None,
+        envelope_id: "ext_01JEC9P0A4B8C2D6E1F5G9H3JN".to_owned(),
+        previous_envelope_seq: 0,
+        issued_at: "2026-12-15T10:05:00Z".to_owned(),
+        contour: InstanceContour::CorpHolding,
+        instance_id: Some("inst_01JEC9Q7K1M4N8P2R6S9T3V5WX".to_owned()),
+        lease_mode: LeaseMode::MonthlyCloudSlice,
+        expires_at: Some("2027-12-15T23:59:59Z".to_owned()),
+        paid_through_period: Some("2027-12".to_owned()),
+        grace_days: 14,
+        warn_before_days: 14,
+        monotonic_clock_anchor_epoch_sec: 1_797_329_100,
+        hw_binding: None,
+        hub_identity_pub_key: None,
+        online_lease_until: None,
+        activation_hold_until: None,
+        rebind_lineage_parent: None,
+        channels: vec![],
+        updates_until: "2027-12-15T23:59:59Z".to_owned(),
+        law_watch_deltas_enabled: false,
+        tks_submission_provider: TksSubmissionProvider::OfflineXmlPdf417Only,
+        tks_submission_orgs_quota: 0,
+    };
+
+    let cases = fixtures["cases"].as_array().context("y3 fixture cases")?;
+    let mut seen_ids = BTreeSet::new();
+    for case in cases {
+        let id = case["id"].as_str().context("y3 case id")?;
+        ensure!(seen_ids.insert(id.to_string()), "duplicate y3 case '{id}'");
+        let raw_json = case["raw_json"].as_str().context("y3 raw_json")?;
+        let raw_sha = case["raw_sha256"].as_str().context("y3 raw_sha256")?;
+        let parsed: Json = serde_json::from_str(raw_json)
+            .with_context(|| format!("y3 case '{id}' invalid raw_json"))?;
+        ensure!(
+            jcs_sha256_hex(&parsed)? == raw_sha,
+            "y3 case '{id}' jcs sha256 mismatch against raw_sha256"
+        );
+
+        let exp_closed = case["closed_schema_valid"]
+            .as_bool()
+            .context("closed_schema_valid")?;
+        let exp_php_ext = case["php_extended_schema_valid"]
+            .as_bool()
+            .context("php_extended_schema_valid")?;
+        let exp_rust = case["rust_erp_sdk_accepts"]
+            .as_bool()
+            .context("rust_erp_sdk_accepts")?;
+
+        let act_closed = closed_validator.is_valid(&parsed);
+        let act_php_ext = php_ext_validator.is_valid(&parsed);
+        ensure!(
+            act_closed == exp_closed,
+            "y3 case '{id}': closed_schema_valid expected={exp_closed}, actual={act_closed}"
+        );
+        ensure!(
+            act_php_ext == exp_php_ext,
+            "y3 case '{id}': php_extended_schema_valid expected={exp_php_ext}, actual={act_php_ext}"
+        );
+
+        let rust_res = serde_json::from_str::<TarifflerSignedSnapshotV1>(raw_json)
+            .map_err(|e| format!("deserialize: {e}"))
+            .and_then(|snap| {
+                issuer
+                    .compile_and_sign(&snap, &base_params)
+                    .map(|compiled| (snap, compiled))
+                    .map_err(|e| format!("compile_and_sign: {e}"))
+            });
+        let act_rust = rust_res.is_ok();
+        ensure!(
+            act_rust == exp_rust,
+            "y3 case '{id}': rust_erp_sdk_accepts expected={exp_rust}, actual={act_rust}, err={:?}",
+            rust_res.as_ref().err()
+        );
+
+        if let (Ok((snap, _)), Some(exp_fields)) = (rust_res, case["expected_fields"].as_object()) {
+            ensure!(
+                snap.payload.account_id
+                    == exp_fields["account_id"].as_str().context("exp account_id")?,
+                "y3 case '{id}': account_id mismatch"
+            );
+            ensure!(
+                snap.payload.assignment_revision_id
+                    == exp_fields["assignment_revision_id"]
+                        .as_str()
+                        .context("exp assignment_revision_id")?,
+                "y3 case '{id}': assignment_revision_id mismatch"
+            );
+            ensure!(
+                snap.payload.policy_epoch
+                    == exp_fields["policy_epoch"]
+                        .as_i64()
+                        .context("exp policy_epoch")?,
+                "y3 case '{id}': policy_epoch mismatch"
+            );
+            ensure!(
+                snap.payload.scope_key.as_deref() == exp_fields["scope_key"].as_str(),
+                "y3 case '{id}': scope_key mismatch"
+            );
+            ensure!(
+                snap.payload.product_code.as_deref() == exp_fields["product_code"].as_str(),
+                "y3 case '{id}': product_code mismatch"
+            );
+            ensure!(
+                snap.payload.edition.as_deref() == exp_fields["edition"].as_str(),
+                "y3 case '{id}': edition mismatch"
+            );
+            let exp_slots: BTreeSet<String> = exp_fields["active_slots"]
+                .as_array()
+                .context("exp active_slots")?
+                .iter()
+                .map(|v| v.as_str().context("slot str").map(ToOwned::to_owned))
+                .collect::<Result<_>>()?;
+            ensure!(
+                snap.payload.active_slots == exp_slots,
+                "y3 case '{id}': active_slots mismatch"
+            );
+        }
+    }
+
+    for required in [
+        "y3_closed_paritone_v1_valid",
+        "y3_closed_paritone_v1_with_optional_fields",
+        "y3_php_extended_v1_valid",
+        "y3_php_extended_v1_non_commercial_legacy",
+        "y3_closed_paritone_v1_negative_extra_field",
+        "y3_closed_paritone_v1_negative_missing_required",
+        "y3_closed_paritone_v1_negative_unknown_schema",
+        "y3_php_extended_v1_negative_missing_required",
+        "y3_php_extended_v1_negative_tampered_scope",
+        "y3_php_extended_v1_negative_product_code_mismatch",
+        "y3_mixed_root_negative",
+        "y3_unknown_format_negative",
+    ] {
+        ensure!(
+            seen_ids.contains(required),
+            "missing required y3 fixture case '{required}'"
+        );
+    }
+
+    Ok(())
+}
+
 fn run_offline(root: &Path) -> Result<()> {
     let manifest = read(&root.join("paritone.json"))?;
     ensure!(jsonschema::is_valid(
@@ -818,9 +1028,17 @@ fn run_offline(root: &Path) -> Result<()> {
     let axlic = jsonschema::options()
         .should_validate_formats(true)
         .build(&read(&root.join("schemas/axlic.v1.1.schema.json"))?)?;
+    let closed_snapshot_schema = read(&root.join("spec/v1/entitlement-snapshot.v1.json"))?;
     jsonschema::options()
         .should_validate_formats(true)
-        .build(&read(&root.join("spec/v1/entitlement-snapshot.v1.json"))?)?;
+        .build(&closed_snapshot_schema)?;
+    validate_entitlement_snapshot_profiles(
+        &read(&root.join("spec/v1/entitlement-snapshot-profiles.v1.json"))?,
+        &read(&root.join("schemas/entitlement-snapshot-profiles.v1.schema.json"))?,
+        &closed_snapshot_schema,
+        &read(&root.join("schemas/entitlement-snapshot-php-extended.v1.schema.json"))?,
+        &read(&root.join("fixtures/v1/entitlement-snapshot-y3.v1.json"))?,
+    )?;
     let registry = read(&root.join("spec/v1/identifier-registry.v1.json"))?;
     validate_identifier_registry(&registry)?;
     validate_identifier_bindings(
@@ -1370,5 +1588,89 @@ mod tests {
         assert_eq!(legacy_out["decision"], json!("deny"));
         assert_eq!(legacy_out["error_code"], json!("LEGACY_MEANING_INCOMPLETE"));
         assert_eq!(legacy_out["write_allowed"], json!(false));
+    }
+
+    #[test]
+    fn validates_entitlement_snapshot_profiles_y3_and_rejects_invalid_or_unknown() {
+        let root = pg19::resolve_paritone_root().unwrap();
+        let closed_bytes = std::fs::read(root.join("spec/v1/entitlement-snapshot.v1.json")).unwrap();
+        let closed_sha = sha256_hex(&String::from_utf8(closed_bytes.clone()).unwrap());
+        let profiles_spec = read(&root.join("spec/v1/entitlement-snapshot-profiles.v1.json")).unwrap();
+        let profiles_schema =
+            read(&root.join("schemas/entitlement-snapshot-profiles.v1.schema.json")).unwrap();
+        let closed_schema: Json = serde_json::from_slice(&closed_bytes).unwrap();
+        let php_ext_schema =
+            read(&root.join("schemas/entitlement-snapshot-php-extended.v1.schema.json")).unwrap();
+        let fixtures = read(&root.join("fixtures/v1/entitlement-snapshot-y3.v1.json")).unwrap();
+
+        assert_eq!(
+            closed_sha,
+            profiles_spec["compatibility"]["closed_schema_sha256"]
+                .as_str()
+                .unwrap()
+        );
+        validate_entitlement_snapshot_profiles(
+            &profiles_spec,
+            &profiles_schema,
+            &closed_schema,
+            &php_ext_schema,
+            &fixtures,
+        )
+        .unwrap();
+
+        // Exact raw byte SHA-256 verification for every fixture sample.
+        for case in fixtures["cases"].as_array().unwrap() {
+            let raw_json = case["raw_json"].as_str().unwrap();
+            let raw_sha = case["raw_sha256"].as_str().unwrap();
+            assert_eq!(sha256_hex(raw_json), raw_sha, "case {}", case["id"]);
+        }
+
+        // Negative: declaring compatibility before S04 must be rejected.
+        let mut bad_spec = profiles_spec.clone();
+        bad_spec["compatibility"]["compatibility_declared_before_s04"] = json!(true);
+        assert!(
+            validate_entitlement_snapshot_profiles(
+                &bad_spec,
+                &profiles_schema,
+                &closed_schema,
+                &php_ext_schema,
+                &fixtures,
+            )
+            .is_err()
+        );
+
+        // Negative: opening closed v1 schema (additionalProperties: true) must be rejected.
+        let mut opened_closed = closed_schema.clone();
+        opened_closed["properties"]["payload"]["additionalProperties"] = json!(true);
+        assert!(
+            validate_entitlement_snapshot_profiles(
+                &profiles_spec,
+                &profiles_schema,
+                &opened_closed,
+                &php_ext_schema,
+                &fixtures,
+            )
+            .is_err()
+        );
+
+        // Negative: accepting extra field in closed v1 fixture must fail validation.
+        let mut bad_fixture = fixtures.clone();
+        let extra = bad_fixture["cases"]
+            .as_array_mut()
+            .unwrap()
+            .iter_mut()
+            .find(|c| c["id"] == "y3_closed_paritone_v1_negative_extra_field")
+            .unwrap();
+        extra["closed_schema_valid"] = json!(true);
+        assert!(
+            validate_entitlement_snapshot_profiles(
+                &profiles_spec,
+                &profiles_schema,
+                &closed_schema,
+                &php_ext_schema,
+                &bad_fixture,
+            )
+            .is_err()
+        );
     }
 }

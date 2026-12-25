@@ -1,0 +1,328 @@
+{
+  "spec": "axioma.entitlement-snapshot-profiles.v1",
+  "version": "v1",
+  "wire_schema": "entitlement.snapshot.v1",
+  "compatibility": {
+    "closed_schema_ref": "spec/v1/entitlement-snapshot.v1.json",
+    "closed_schema_sha256": "0eb66e11e99c7b15178111e62b08a3c82fd6e10040ab961b1162de19687b974b",
+    "php_extended_schema_ref": "schemas/entitlement-snapshot-php-extended.v1.schema.json",
+    "preserves_closed_v1_bytes": true,
+    "allow_silent_key_rename": false,
+    "allow_silent_profile_fallback": false,
+    "compatibility_declared_before_s04": false,
+    "unknown_format_policy": "reject_fail_closed"
+  },
+  "profiles": {
+    "paritone_closed_v1": {
+      "schema_ref": "spec/v1/entitlement-snapshot.v1.json",
+      "naming_style": "camelCase",
+      "signed_bytes_rule": "PureEdDSA Ed25519 detached signature over RFC 8785 JCS UTF-8 bytes of the exact payload object; never rename keys or add envelope properties.",
+      "envelope_required": ["tarifflerKeyId", "payload", "signatureEd25519"],
+      "envelope_optional": [],
+      "envelope_additional_properties": false,
+      "payload_required": [
+        "schema",
+        "accountId",
+        "assignmentRevisionId",
+        "policyEpoch",
+        "fundingMode",
+        "activeSlots",
+        "quotas"
+      ],
+      "payload_optional": [
+        "productCode",
+        "slotPaidThrough",
+        "airgapLocalAiEd25519Pub"
+      ],
+      "payload_additional_properties": false,
+      "scope_definition": "Account-scoped only via payload.accountId (optional payload.productCode). Does NOT carry space_id, edition, scopeKey, or scopeAttrs.",
+      "expiry_definition": "No top-level issuedAt/expiresAt or paidThroughPeriod. Optional per-slot YYYY-MM horizon in payload.slotPaidThrough.",
+      "slots_definition": "payload.activeSlots is a non-empty unique array of strings matching ^[a-z][a-z0-9_]*:[a-z0-9_:-]+$.",
+      "unknown_field_reaction": "reject_fail_closed (additionalProperties: false at root, payload, slotPaidThrough, and quotas; productLimits allows declared extra keys).",
+      "allowed_extensions": ["productCode", "slotPaidThrough", "airgapLocalAiEd25519Pub", "quotas.productLimits"]
+    },
+    "tariffler_php_extended_v1": {
+      "schema_ref": "schemas/entitlement-snapshot-php-extended.v1.schema.json",
+      "naming_style": "snake_case",
+      "signed_bytes_rule": "PureEdDSA Ed25519 detached signature over canonical_json (RFC 8785 JCS UTF-8 bytes of payload), verified alongside policy_content_sha256, merkle_root, and merkle_proofs without converting field names.",
+      "envelope_required": [
+        "schema",
+        "algorithm",
+        "canonicalization",
+        "key_id",
+        "canonical_json",
+        "signature",
+        "policy_content_sha256",
+        "merkle_root",
+        "merkle_proofs",
+        "payload"
+      ],
+      "envelope_optional": [],
+      "envelope_additional_properties": false,
+      "payload_required": [
+        "schema",
+        "space_id",
+        "subject",
+        "assignment_revision_id",
+        "policy_epoch",
+        "funding_mode",
+        "active_slots",
+        "issued_at",
+        "expires_at",
+        "features",
+        "quotas",
+        "policy_content_sha256"
+      ],
+      "payload_optional": [
+        "paid_through_period",
+        "slot_paid_through",
+        "metadata",
+        "product_code",
+        "edition",
+        "scope_key",
+        "scope_attrs",
+        "airgap_local_ai_ed25519_pub"
+      ],
+      "payload_additional_properties": false,
+      "scope_definition": "Space and subject via payload.space_id + payload.subject.{namespace,type,external_id}, plus optional mirrored product_code, edition, scope_key, scope_attrs matching metadata.",
+      "expiry_definition": "Explicit RFC 3339 UTC payload.issued_at and payload.expires_at (expires_at > issued_at), optional payload.paid_through_period (YYYY-MM), and optional per-slot payload.slot_paid_through (YYYY-MM).",
+      "slots_definition": "payload.active_slots is a non-empty unique canonical sorted array normalized by SlotRegistry::forProduct(metadata.product_code or explicit legacy aifina).",
+      "unknown_field_reaction": "Root envelope rejects unknown keys (additionalProperties: false) and forbids Plane A/B/.axlic keys (FORBIDDEN_ENVELOPE_KEYS incl. signatureEd25519). Payload rejects unknown top-level keys; payload.metadata and payload.quotas carry declared metering sub-objects.",
+      "allowed_extensions": [
+        "algorithm",
+        "canonicalization",
+        "canonical_json",
+        "policy_content_sha256",
+        "merkle_root",
+        "merkle_proofs",
+        "space_id",
+        "subject",
+        "issued_at",
+        "expires_at",
+        "features",
+        "paid_through_period",
+        "metadata",
+        "product_code",
+        "edition",
+        "scope_key",
+        "scope_attrs",
+        "quotas.max_active_venues",
+        "quotas.occupied_seats",
+        "quotas.used_storage_bytes",
+        "quotas.remaining_storage_bytes",
+        "quotas.remaining_ai_credits_minor",
+        "quotas.storage_gauge",
+        "quotas.seat_occupancy",
+        "quotas.finite_grants"
+      ]
+    }
+  },
+  "field_mapping": [
+    {
+      "concept": "signing_key_id",
+      "paritone_closed_v1": "tarifflerKeyId",
+      "tariffler_php_extended_v1": "key_id",
+      "rust_erp_sdk_field": "tariffler_key_id",
+      "required_in_closed_v1": true,
+      "required_in_php_extended_v1": true,
+      "note": "Never mix tarifflerKeyId and key_id in the same envelope."
+    },
+    {
+      "concept": "signature_ed25519",
+      "paritone_closed_v1": "signatureEd25519",
+      "tariffler_php_extended_v1": "signature",
+      "rust_erp_sdk_field": "signature_ed25519",
+      "required_in_closed_v1": true,
+      "required_in_php_extended_v1": true,
+      "note": "PHP FORBIDDEN_ENVELOPE_KEYS rejects signatureEd25519 inside the PHP extended payload."
+    },
+    {
+      "concept": "canonical_bytes_envelope",
+      "paritone_closed_v1": null,
+      "tariffler_php_extended_v1": "canonical_json",
+      "rust_erp_sdk_field": "wire_signed.declared_canonical_json",
+      "required_in_closed_v1": false,
+      "required_in_php_extended_v1": true,
+      "note": "Rust verifies declared canonical_json equals JCS(wire.raw_value) when present."
+    },
+    {
+      "concept": "wire_schema_id",
+      "paritone_closed_v1": "payload.schema",
+      "tariffler_php_extended_v1": "schema + payload.schema",
+      "rust_erp_sdk_field": "payload.schema",
+      "required_in_closed_v1": true,
+      "required_in_php_extended_v1": true,
+      "note": "Both profiles carry const entitlement.snapshot.v1."
+    },
+    {
+      "concept": "account_identifier",
+      "paritone_closed_v1": "payload.accountId",
+      "tariffler_php_extended_v1": "payload.subject.external_id",
+      "rust_erp_sdk_field": "payload.account_id",
+      "required_in_closed_v1": true,
+      "required_in_php_extended_v1": true,
+      "note": "PHP preserves full subject.{namespace,type,external_id}; closed v1 stores only accountId."
+    },
+    {
+      "concept": "product_code",
+      "paritone_closed_v1": "payload.productCode",
+      "tariffler_php_extended_v1": "payload.product_code (mirrors payload.metadata.product_code)",
+      "rust_erp_sdk_field": "payload.product_code",
+      "required_in_closed_v1": false,
+      "required_in_php_extended_v1": false,
+      "note": "PHP verify rejects mismatch between payload.product_code and metadata.product_code."
+    },
+    {
+      "concept": "edition",
+      "paritone_closed_v1": null,
+      "tariffler_php_extended_v1": "payload.edition (mirrors payload.metadata.edition)",
+      "rust_erp_sdk_field": "payload.edition",
+      "required_in_closed_v1": false,
+      "required_in_php_extended_v1": false,
+      "note": "Extension outside closed Paritone v1 schema; rejected if added to paritone_closed_v1."
+    },
+    {
+      "concept": "sub_account_scope",
+      "paritone_closed_v1": null,
+      "tariffler_php_extended_v1": "payload.scope_key + payload.scope_attrs",
+      "rust_erp_sdk_field": "payload.scope_key + payload.scope_attrs",
+      "required_in_closed_v1": false,
+      "required_in_php_extended_v1": false,
+      "note": "Extension outside closed Paritone v1 schema; tampering invalidates canonical_json and signature."
+    },
+    {
+      "concept": "assignment_revision",
+      "paritone_closed_v1": "payload.assignmentRevisionId",
+      "tariffler_php_extended_v1": "payload.assignment_revision_id",
+      "rust_erp_sdk_field": "payload.assignment_revision_id",
+      "required_in_closed_v1": true,
+      "required_in_php_extended_v1": true,
+      "note": "Absent in legacy non-commercial SignedSnapshotExporter::exportPayload()."
+    },
+    {
+      "concept": "policy_epoch",
+      "paritone_closed_v1": "payload.policyEpoch",
+      "tariffler_php_extended_v1": "payload.policy_epoch",
+      "rust_erp_sdk_field": "payload.policy_epoch",
+      "required_in_closed_v1": true,
+      "required_in_php_extended_v1": true,
+      "note": "Safe integer 0..9007199254740991."
+    },
+    {
+      "concept": "funding_mode",
+      "paritone_closed_v1": "payload.fundingMode",
+      "tariffler_php_extended_v1": "payload.funding_mode",
+      "rust_erp_sdk_field": "payload.funding_mode",
+      "required_in_closed_v1": true,
+      "required_in_php_extended_v1": true,
+      "note": "Enum: direct | self_pay | hybrid_partner_sponsored."
+    },
+    {
+      "concept": "active_slots",
+      "paritone_closed_v1": "payload.activeSlots",
+      "tariffler_php_extended_v1": "payload.active_slots",
+      "rust_erp_sdk_field": "payload.active_slots",
+      "required_in_closed_v1": true,
+      "required_in_php_extended_v1": true,
+      "note": "Non-empty unique array of canonical slot keys; PHP verifies sorted canonical order."
+    },
+    {
+      "concept": "snapshot_validity_window",
+      "paritone_closed_v1": null,
+      "tariffler_php_extended_v1": "payload.issued_at + payload.expires_at",
+      "rust_erp_sdk_field": null,
+      "required_in_closed_v1": false,
+      "required_in_php_extended_v1": true,
+      "note": "Closed Paritone v1 has no top-level validity window; Rust AxlicIssuerService supplies envelope expiry via AxlicIssueParams."
+    },
+    {
+      "concept": "paid_through_horizon",
+      "paritone_closed_v1": "payload.slotPaidThrough",
+      "tariffler_php_extended_v1": "payload.paid_through_period + payload.slot_paid_through",
+      "rust_erp_sdk_field": "payload.slot_paid_through",
+      "required_in_closed_v1": false,
+      "required_in_php_extended_v1": false,
+      "note": "YYYY-MM horizons; slotPaidThrough is per-slot in both profiles."
+    },
+    {
+      "concept": "airgap_local_ai_pubkey",
+      "paritone_closed_v1": "payload.airgapLocalAiEd25519Pub",
+      "tariffler_php_extended_v1": "payload.metadata.airgap_local_ai_ed25519_pub (or payload.airgap_local_ai_ed25519_pub)",
+      "rust_erp_sdk_field": "payload.airgap_local_ai_ed25519_pub",
+      "required_in_closed_v1": false,
+      "required_in_php_extended_v1": false,
+      "note": "Standard Base64 32-byte Ed25519 public key (44 chars ending with =)."
+    },
+    {
+      "concept": "quotas_orgs_seats_venues",
+      "paritone_closed_v1": "payload.quotas.{maxActiveOrgs,maxConcurrentSeats}",
+      "tariffler_php_extended_v1": "payload.quotas.{max_active_orgs,max_concurrent_seats,max_active_venues,seat_occupancy}",
+      "rust_erp_sdk_field": "payload.quotas.{max_active_orgs,max_concurrent_seats,max_active_venues}",
+      "required_in_closed_v1": true,
+      "required_in_php_extended_v1": false,
+      "note": "Closed v1 requires maxActiveOrgs and maxConcurrentSeats (>=1); PHP allows null/omission and adds max_active_venues + seat_occupancy."
+    },
+    {
+      "concept": "quotas_storage_and_ai_credits",
+      "paritone_closed_v1": "payload.quotas.{maxStorageBytes,monthlyAiCreditsMinor}",
+      "tariffler_php_extended_v1": "payload.quotas.{max_storage_bytes,monthly_ai_credits_minor,storage_gauge,finite_grants}",
+      "rust_erp_sdk_field": "payload.quotas.{max_storage_bytes,monthly_ai_credits_minor}",
+      "required_in_closed_v1": true,
+      "required_in_php_extended_v1": true,
+      "note": "Canonical decimal strings; PHP cross-checks storage_gauge and finite_grants totals."
+    },
+    {
+      "concept": "quotas_extensions",
+      "paritone_closed_v1": "payload.quotas.productLimits",
+      "tariffler_php_extended_v1": "payload.quotas.{extra_quotas,productLimits}",
+      "rust_erp_sdk_field": "payload.quotas.extra_quotas",
+      "required_in_closed_v1": false,
+      "required_in_php_extended_v1": false,
+      "note": "Rust reads extraQuotas, extra_quotas, or productLimits into PlaneCQuotasV1.extra_quotas."
+    },
+    {
+      "concept": "integrity_proofs",
+      "paritone_closed_v1": null,
+      "tariffler_php_extended_v1": "policy_content_sha256 + merkle_root + merkle_proofs",
+      "rust_erp_sdk_field": null,
+      "required_in_closed_v1": false,
+      "required_in_php_extended_v1": true,
+      "note": "PHP verifies Merkle tree and content SHA-256; metadata covers mirrored product_code/edition/scope_key/scope_attrs."
+    }
+  ],
+  "consumers": [
+    {
+      "consumer": "paritone-schema-validator",
+      "repo_path": "packages/paritone",
+      "pinned_commit": "301d8d2d8fa6c9b8e5e28cfe8658f9d3499f9e7c",
+      "entrypoint": "spec/v1/entitlement-snapshot.v1.json + schemas/entitlement-snapshot-php-extended.v1.schema.json",
+      "accepted_profiles": ["paritone_closed_v1", "tariffler_php_extended_v1"],
+      "rejects_unknown_format": true,
+      "unknown_field_behavior": "Rejects additionalProperties on closed v1 root/payload/slotPaidThrough/quotas and on PHP extended root/payload."
+    },
+    {
+      "consumer": "tariffler-php-reader",
+      "repo_path": "packages/tariffler",
+      "pinned_commit": "79d2b3a644752a672d68db6d3f3d7b817d08993d",
+      "entrypoint": "SignedSnapshotExporter::verify (legacy PHP extended); explicit profile selection added in S03b",
+      "accepted_profiles": ["tariffler_php_extended_v1", "tariffler_php_legacy_non_commercial"],
+      "rejects_unknown_format": true,
+      "unknown_field_behavior": "Existing SignedSnapshotExporter::verify rejects non-canonical/forbidden keys and product_code/metadata mismatch; S03b reader enforces explicit profile selection with closed v1 rejection of unknown fields."
+    },
+    {
+      "consumer": "erp-sdk-rust-issuer",
+      "repo_path": "packages/erp-sdk",
+      "pinned_commit": "4f8a044b08d4",
+      "entrypoint": "axioma_licensing::axlic_issuer::TarifflerSignedSnapshotV1 + AxlicIssuerService::compile_and_sign",
+      "accepted_profiles": ["paritone_closed_v1", "tariffler_php_extended_v1"],
+      "rejects_unknown_format": true,
+      "unknown_field_behavior": "Serde Value parser preserves raw_value and verifies Ed25519 over JCS(raw_value) + canonical_json equality; note S03c validates exact closed/unknown-field parity in axioma-licensing."
+    }
+  ],
+  "rollback": {
+    "strategy": "Keep spec/v1/entitlement-snapshot.v1.json unmodified byte-for-byte. Do not switch exporters or drop legacy readers before all consumers pass S03b/S03c and S04 reconciliation.",
+    "closed_schema_path": "spec/v1/entitlement-snapshot.v1.json",
+    "verification_owner": "paritone / tariffler / erp-sdk maintainers (S04 gate)",
+    "s04_gate_required": true
+  }
+}

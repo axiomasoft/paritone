@@ -82,6 +82,29 @@ final class WireTest extends TestCase
             self::assertSame('deny', $reaction['decision'] ?? null);
             self::assertFalse($reaction['write_allowed'] ?? true);
         }
+
+        $snapshotProfiles = $wire->registry('entitlement-snapshot-profiles.v1');
+        self::assertSame('axioma.entitlement-snapshot-profiles.v1', $snapshotProfiles['spec'] ?? null);
+        self::assertSame('entitlement.snapshot.v1', $snapshotProfiles['wire_schema'] ?? null);
+        $snapCompat = $snapshotProfiles['compatibility'] ?? null;
+        self::assertIsArray($snapCompat);
+        self::assertTrue($snapCompat['preserves_closed_v1_bytes'] ?? false);
+        self::assertFalse($snapCompat['allow_silent_key_rename'] ?? true);
+        self::assertFalse($snapCompat['allow_silent_profile_fallback'] ?? true);
+        self::assertFalse($snapCompat['compatibility_declared_before_s04'] ?? true);
+        self::assertSame('reject_fail_closed', $snapCompat['unknown_format_policy'] ?? null);
+        $closedSchemaRaw = file_get_contents(__DIR__.'/../../../spec/v1/entitlement-snapshot.v1.json');
+        self::assertIsString($closedSchemaRaw);
+        self::assertSame(hash('sha256', $closedSchemaRaw), $snapCompat['closed_schema_sha256'] ?? null);
+        $closedSchema = json_decode($closedSchemaRaw, true, 512, JSON_THROW_ON_ERROR);
+        self::assertIsArray($closedSchema);
+        self::assertFalse($closedSchema['additionalProperties'] ?? true);
+        self::assertFalse($closedSchema['properties']['payload']['additionalProperties'] ?? true);
+        $profiles = $snapshotProfiles['profiles'] ?? null;
+        self::assertIsArray($profiles);
+        self::assertArrayHasKey('paritone_closed_v1', $profiles);
+        self::assertArrayHasKey('tariffler_php_extended_v1', $profiles);
+        self::assertFalse($profiles['paritone_closed_v1']['payload_additional_properties'] ?? true);
     }
 
     public function testDuplicateEscapedKeyIsRejected(): void

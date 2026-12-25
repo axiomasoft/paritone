@@ -1,0 +1,210 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.axioma.dev/paritone/entitlement-snapshot-php-extended.v1.schema.json",
+  "title": "Tariffler PHP Extended Signed Entitlement Snapshot v1 (entitlement.snapshot.v1)",
+  "description": "Wire schema for Plane C commercial SignedSnapshot emitted by Tariffler PHP SignedSnapshotExporter::exportCommercialSnapshot. Root envelope is closed; payload accepts explicitly documented commercial extensions (product_code, edition, scope_key, scope_attrs, metadata, gauges). Verified verbatim via Ed25519 over canonical_json (RFC 8785 JCS of payload) without key renaming.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema",
+    "algorithm",
+    "canonicalization",
+    "key_id",
+    "canonical_json",
+    "signature",
+    "policy_content_sha256",
+    "merkle_root",
+    "merkle_proofs",
+    "payload"
+  ],
+  "properties": {
+    "schema": { "const": "entitlement.snapshot.v1" },
+    "algorithm": { "const": "Ed25519" },
+    "canonicalization": { "const": "rfc8785-jcs" },
+    "key_id": {
+      "type": "string",
+      "minLength": 1,
+      "pattern": "^[a-z0-9][a-z0-9_-]{2,63}$"
+    },
+    "canonical_json": {
+      "type": "string",
+      "minLength": 2
+    },
+    "signature": {
+      "type": "string",
+      "pattern": "^[A-Za-z0-9+/]{86}==$"
+    },
+    "policy_content_sha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "merkle_root": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$"
+    },
+    "merkle_proofs": {
+      "type": "object",
+      "additionalProperties": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["index", "leaf_hash", "siblings"],
+        "properties": {
+          "index": { "type": "integer", "minimum": 0 },
+          "leaf_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+          "siblings": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["hash", "position"],
+              "properties": {
+                "hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+                "position": { "enum": ["left", "right"] }
+              }
+            }
+          }
+        }
+      }
+    },
+    "payload": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "schema",
+        "space_id",
+        "subject",
+        "assignment_revision_id",
+        "policy_epoch",
+        "funding_mode",
+        "active_slots",
+        "issued_at",
+        "expires_at",
+        "features",
+        "quotas",
+        "policy_content_sha256"
+      ],
+      "properties": {
+        "schema": { "const": "entitlement.snapshot.v1" },
+        "space_id": { "type": "string", "minLength": 1 },
+        "subject": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["external_id", "namespace", "type"],
+          "properties": {
+            "external_id": { "type": "string", "minLength": 1 },
+            "namespace": { "type": "string", "minLength": 1 },
+            "type": { "type": "string", "minLength": 1 }
+          }
+        },
+        "assignment_revision_id": {
+          "type": "string",
+          "pattern": "^(trf_rev_[0-9A-HJKMNP-TV-Z]{26}|[a-z]{2,4}_[0-7][0-9A-HJKMNP-TV-Z]{25})$"
+        },
+        "policy_epoch": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "funding_mode": {
+          "enum": ["direct", "self_pay", "hybrid_partner_sponsored"]
+        },
+        "active_slots": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "pattern": "^[a-z][a-z0-9_]*:[a-z0-9_:-]+$"
+          }
+        },
+        "issued_at": { "type": "string", "format": "date-time" },
+        "expires_at": { "type": "string", "format": "date-time" },
+        "features": { "type": "object" },
+        "quotas": {
+          "type": "object",
+          "additionalProperties": true,
+          "required": ["max_storage_bytes", "monthly_ai_credits_minor", "storage_gauge"],
+          "properties": {
+            "max_active_orgs": { "type": ["integer", "null"], "minimum": 0, "maximum": 4294967295 },
+            "max_active_venues": { "type": ["integer", "null"], "minimum": 0, "maximum": 4294967295 },
+            "max_concurrent_seats": { "type": ["integer", "null"], "minimum": 0, "maximum": 4294967295 },
+            "occupied_seats": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+            "max_storage_bytes": { "type": "string", "pattern": "^(0|[1-9][0-9]{0,18})$" },
+            "monthly_ai_credits_minor": { "type": "string", "pattern": "^(0|[1-9][0-9]{0,18})$" },
+            "used_storage_bytes": { "type": "string", "pattern": "^(0|[1-9][0-9]{0,18})$" },
+            "remaining_storage_bytes": { "type": "string", "pattern": "^(0|[1-9][0-9]{0,18})$" },
+            "remaining_ai_credits_minor": { "type": "string", "pattern": "^(0|[1-9][0-9]{0,18})$" },
+            "storage_gauge": {
+              "type": "object",
+              "required": ["max_storage_bytes"],
+              "properties": {
+                "max_storage_bytes": { "type": "string", "pattern": "^(0|[1-9][0-9]{0,18})$" },
+                "used_bytes": { "type": "string", "pattern": "^(0|[1-9][0-9]{0,18})$" },
+                "remaining_bytes": { "type": "string", "pattern": "^(0|[1-9][0-9]{0,18})$" }
+              }
+            },
+            "seat_occupancy": {
+              "type": "object",
+              "properties": {
+                "limit": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 },
+                "occupied": { "type": "integer", "minimum": 0, "maximum": 9007199254740991 }
+              }
+            },
+            "finite_grants": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "required": ["limit_minor"],
+                "properties": {
+                  "grant_id": { "type": "string" },
+                  "limit_minor": { "type": "string", "pattern": "^(0|[1-9][0-9]{0,18})$" },
+                  "used_minor": { "type": "string", "pattern": "^(0|[1-9][0-9]{0,18})$" },
+                  "remaining_minor": { "type": "string", "pattern": "^(0|[1-9][0-9]{0,18})$" }
+                }
+              }
+            }
+          }
+        },
+        "policy_content_sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        },
+        "paid_through_period": {
+          "type": "string",
+          "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"
+        },
+        "slot_paid_through": {
+          "type": "object",
+          "additionalProperties": false,
+          "patternProperties": {
+            "^[a-z][a-z0-9_]*:[a-z0-9_:-]+$": {
+              "type": "string",
+              "pattern": "^[0-9]{4}-(0[1-9]|1[0-2])$"
+            }
+          }
+        },
+        "metadata": { "type": "object" },
+        "product_code": {
+          "type": "string",
+          "pattern": "^[a-z][a-z0-9_-]{1,31}$"
+        },
+        "edition": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope_key": {
+          "type": "string",
+          "minLength": 1
+        },
+        "scope_attrs": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        },
+        "airgap_local_ai_ed25519_pub": {
+          "type": ["string", "null"],
+          "pattern": "^[A-Za-z0-9+/]{43}=$"
+        }
+      }
+    }
+  }
+}
