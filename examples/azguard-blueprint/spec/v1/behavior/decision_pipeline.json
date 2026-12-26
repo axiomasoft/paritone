@@ -1,0 +1,230 @@
+[
+  {
+    "operation": "decision_pipeline",
+    "description": "Panel isolation, wildcards (single- vs multi-segment), scope inheritance, expiry, and policy veto.",
+    "clock": "2026-12-26T12:00:00Z",
+    "id_seed": "azg",
+    "initialState": {
+      "panel_epoch": 1,
+      "panels": {
+        "admin": {
+          "permissions": {
+            "posts.view": "requires_grant",
+            "posts.edit": "requires_grant",
+            "posts.comments.delete": "requires_grant",
+            "audit.read": "policy_only",
+            "profile.self": "granted_to_all"
+          },
+          "roles": {
+            "editor": ["posts.*"],
+            "moderator": ["posts.**"]
+          }
+        },
+        "billing": {
+          "permissions": {
+            "invoices.read": "requires_grant"
+          },
+          "roles": {
+            "viewer": ["invoices.read"]
+          }
+        }
+      },
+      "grants": [
+        {
+          "id": "g1",
+          "panel": "admin",
+          "subject": "usr_1",
+          "role": "editor",
+          "scope": "org:1",
+          "expires_at": "2026-12-31T00:00:00Z",
+          "revoked": false
+        },
+        {
+          "id": "g2",
+          "panel": "admin",
+          "subject": "usr_2",
+          "role": "moderator",
+          "scope": "org:1/team:10",
+          "expires_at": "2026-12-26T12:00:00Z",
+          "revoked": false
+        },
+        {
+          "id": "g3",
+          "panel": "admin",
+          "subject": "usr_3",
+          "role": "moderator",
+          "scope": "org:1",
+          "expires_at": null,
+          "revoked": false
+        }
+      ]
+    },
+    "commands": [
+      {
+        "op": "check",
+        "panel": "admin",
+        "subject": "usr_1",
+        "permission": "posts.edit",
+        "scope": "org:1/team:10/project:100",
+        "policy": "allow"
+      },
+      {
+        "op": "check",
+        "panel": "admin",
+        "subject": "usr_1",
+        "permission": "posts.comments.delete",
+        "scope": "org:1/team:10",
+        "policy": "allow"
+      },
+      {
+        "op": "check",
+        "panel": "admin",
+        "subject": "usr_1",
+        "permission": "posts.edit",
+        "scope": "org:1/team:10",
+        "policy": "deny"
+      },
+      {
+        "op": "check",
+        "panel": "admin",
+        "subject": "usr_2",
+        "permission": "posts.comments.delete",
+        "scope": "org:1/team:10",
+        "policy": "allow"
+      },
+      {
+        "op": "check",
+        "panel": "admin",
+        "subject": "usr_3",
+        "permission": "posts.comments.delete",
+        "scope": "org:1/team:20",
+        "policy": "allow"
+      },
+      {
+        "op": "check",
+        "panel": "admin",
+        "subject": "usr_99",
+        "permission": "audit.read",
+        "scope": "org:1",
+        "policy": "allow"
+      },
+      {
+        "op": "check",
+        "panel": "admin",
+        "subject": "usr_99",
+        "permission": "profile.self",
+        "scope": "org:1",
+        "policy": "allow"
+      },
+      {
+        "op": "check",
+        "panel": "billing",
+        "subject": "usr_3",
+        "permission": "invoices.read",
+        "scope": "org:1",
+        "policy": "allow"
+      }
+    ],
+    "expectedResults": [
+      "allow",
+      "deny",
+      "deny",
+      "deny",
+      "allow",
+      "allow",
+      "allow",
+      "deny"
+    ],
+    "expectedNormalizedState": {
+      "panel_epoch": 1,
+      "grant_count": 3
+    },
+    "expectedEvents": [
+      { "allowed": true, "authority": "requires_grant", "matchedGrant": "g1", "panel": "admin", "permission": "posts.edit", "reason": "grant_matched" },
+      { "allowed": false, "authority": "requires_grant", "matchedGrant": null, "panel": "admin", "permission": "posts.comments.delete", "reason": "missing_grant" },
+      { "allowed": false, "authority": "requires_grant", "matchedGrant": "g1", "panel": "admin", "permission": "posts.edit", "reason": "policy_veto" },
+      { "allowed": false, "authority": "requires_grant", "matchedGrant": null, "panel": "admin", "permission": "posts.comments.delete", "reason": "missing_grant" },
+      { "allowed": true, "authority": "requires_grant", "matchedGrant": "g3", "panel": "admin", "permission": "posts.comments.delete", "reason": "grant_matched" },
+      { "allowed": true, "authority": "policy_only", "matchedGrant": null, "panel": "admin", "permission": "audit.read", "reason": "policy_allowed" },
+      { "allowed": true, "authority": "granted_to_all", "matchedGrant": null, "panel": "admin", "permission": "profile.self", "reason": "granted_to_all" },
+      { "allowed": false, "authority": "requires_grant", "matchedGrant": null, "panel": "billing", "permission": "invoices.read", "reason": "missing_grant" }
+    ],
+    "expectedErrorCodes": []
+  },
+  {
+    "operation": "decision_pipeline",
+    "description": "Fail-closed handling for unknown panel, unknown permission, and bare wildcard denial.",
+    "clock": "2026-12-26T12:00:00Z",
+    "id_seed": "azg",
+    "initialState": {
+      "panel_epoch": 1,
+      "panels": {
+        "admin": {
+          "permissions": {
+            "posts.view": "requires_grant"
+          },
+          "roles": {
+            "bad_wildcard": ["*"]
+          }
+        }
+      },
+      "grants": [
+        {
+          "id": "g_wild",
+          "panel": "admin",
+          "subject": "usr_1",
+          "role": "bad_wildcard",
+          "scope": "org:1",
+          "expires_at": null,
+          "revoked": false
+        }
+      ]
+    },
+    "commands": [
+      {
+        "op": "check",
+        "panel": "unknown",
+        "subject": "usr_1",
+        "permission": "posts.view",
+        "scope": "org:1",
+        "policy": "allow"
+      },
+      {
+        "op": "check",
+        "panel": "admin",
+        "subject": "usr_1",
+        "permission": "posts.delete",
+        "scope": "org:1",
+        "policy": "allow"
+      },
+      {
+        "op": "check",
+        "panel": "admin",
+        "subject": "usr_1",
+        "permission": "posts.view",
+        "scope": "org:1",
+        "policy": "allow"
+      },
+      {
+        "op": "check",
+        "panel": "admin",
+        "subject": "usr_1",
+        "permission": "posts.view",
+        "scope": "org:2",
+        "policy": "allow"
+      }
+    ],
+    "expectedResults": ["reject", "reject", "deny", "deny"],
+    "expectedNormalizedState": {
+      "panel_epoch": 1,
+      "grant_count": 1
+    },
+    "expectedEvents": [
+      { "allowed": false, "authority": "unknown", "matchedGrant": null, "panel": "unknown", "permission": "posts.view", "reason": "unknown_panel" },
+      { "allowed": false, "authority": "unknown", "matchedGrant": null, "panel": "admin", "permission": "posts.delete", "reason": "unknown_permission" },
+      { "allowed": false, "authority": "requires_grant", "matchedGrant": null, "panel": "admin", "permission": "posts.view", "reason": "invalid_wildcard" },
+      { "allowed": false, "authority": "requires_grant", "matchedGrant": null, "panel": "admin", "permission": "posts.view", "reason": "invalid_wildcard" }
+    ],
+    "expectedErrorCodes": ["UNKNOWN_PANEL", "UNKNOWN_PERMISSION"]
+  }
+]

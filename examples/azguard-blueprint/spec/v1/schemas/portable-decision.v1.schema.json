@@ -1,0 +1,30 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.axioma.dev/azguard/portable-decision.v1.schema.json",
+  "title": "AzGuard Portable Decision & Explain Contract v1",
+  "description": "Language-neutral authorization decision output shared between PHP PAP and Rust PDP.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["allowed", "reason", "panel", "permission", "authority"],
+  "properties": {
+    "allowed": { "type": "boolean" },
+    "reason": {
+      "enum": [
+        "grant_matched",
+        "granted_to_all",
+        "policy_allowed",
+        "policy_veto",
+        "missing_grant",
+        "unknown_panel",
+        "unknown_permission",
+        "invalid_wildcard"
+      ]
+    },
+    "panel": { "type": "string", "minLength": 1 },
+    "permission": { "type": "string", "minLength": 1 },
+    "authority": {
+      "enum": ["requires_grant", "policy_only", "granted_to_all", "unknown"]
+    },
+    "matchedGrant": { "type": ["string", "null"] }
+  }
+}

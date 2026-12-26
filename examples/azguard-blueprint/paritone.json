@@ -1,0 +1,18 @@
+{
+  "$schema": "../../schemas/paritone.schema.json",
+  "package": "axiomasoft/azguard-blueprint",
+  "version": "v1",
+  "languages": ["php", "rust"],
+  "migrations": "migrations/manifest.json",
+  "adapters": {
+    "php": ["php", "php/adapter.php"],
+    "rust": ["cargo", "run", "--quiet", "--manifest-path", "rust/Cargo.toml"]
+  },
+  "suites": {
+    "behavior": "spec/v1/behavior"
+  },
+  "fixtures": {
+    "decision_pipeline": 2,
+    "grant_lifecycle": 1
+  }
+}

@@ -1,0 +1,17 @@
+{
+  "format": "paritone-migrations.v1",
+  "package_name": "axiomasoft/azguard-blueprint",
+  "schema_namespace": "public",
+  "dialect": "pg19",
+  "owned_prefixes": ["azg_"],
+  "owner_runtime": "php",
+  "min_reader_version": "0.1.0",
+  "min_writer_version": "0.1.0",
+  "migrations": [
+    {
+      "version": 1,
+      "file": "0001_azg_grants.sql",
+      "sha256": "f057729b86852220895e55177cd626619feb63092486c4fe28b3126607da4d9b"
+    }
+  ]
+}

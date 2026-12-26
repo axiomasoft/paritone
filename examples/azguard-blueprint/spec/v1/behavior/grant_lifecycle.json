@@ -1,0 +1,70 @@
+[
+  {
+    "operation": "grant_lifecycle",
+    "description": "Grant, idempotent replay, stale panel_epoch CAS rejection, and revoke lifecycle.",
+    "clock": "2026-12-26T12:00:00Z",
+    "id_seed": "azg",
+    "initialState": {
+      "panel_epoch": 1,
+      "panels": {
+        "admin": {
+          "permissions": {
+            "posts.edit": "requires_grant"
+          },
+          "roles": {
+            "editor": ["posts.edit"]
+          }
+        }
+      },
+      "grants": []
+    },
+    "commands": [
+      {
+        "op": "grant",
+        "op_key": "k1",
+        "expected_epoch": 1,
+        "panel": "admin",
+        "subject": "usr_1",
+        "role": "editor",
+        "scope": "org:1",
+        "expires_at": null
+      },
+      {
+        "op": "grant",
+        "op_key": "k1",
+        "expected_epoch": 1,
+        "panel": "admin",
+        "subject": "usr_1",
+        "role": "editor",
+        "scope": "org:1",
+        "expires_at": null
+      },
+      {
+        "op": "grant",
+        "op_key": "k2",
+        "expected_epoch": 1,
+        "panel": "admin",
+        "subject": "usr_2",
+        "role": "editor",
+        "scope": "org:1",
+        "expires_at": null
+      },
+      {
+        "op": "revoke",
+        "op_key": "k3",
+        "expected_epoch": 2,
+        "grant_id": "azg-1"
+      }
+    ],
+    "expectedResults": ["succeeded", "noop", "reject", "succeeded"],
+    "expectedNormalizedState": {
+      "panel_epoch": 3,
+      "active_grant_ids": []
+    },
+    "expectedEvents": [
+      { "at": "2026-12-26T12:00:00Z", "grant_id": "azg-1", "panel_epoch": 2, "type": "grant.created" },
+      { "at": "2026-12-26T12:00:00Z", "grant_id": "azg-1", "panel_epoch": 3, "type": "grant.revoked" }
+    ],
+    "expectedErrorCodes": ["STALE_PANEL_EPOCH"]
+  }
+]
