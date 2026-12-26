@@ -1,0 +1,27 @@
+[package]
+name = "paritone-conformance"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "Cross-language conformance runner, package verifier, differential fuzzer, and scaffolder for Paritone."
+
+[dependencies]
+anyhow = { workspace = true }
+axioma-paritone-migrate = { workspace = true, features = ["pg19"] }
+hex = { workspace = true }
+jsonschema = { workspace = true }
+paritone-core = { workspace = true }
+regex = { workspace = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+sqlx = { workspace = true }
+tokio = { workspace = true }
+url = { workspace = true }
+
+[dev-dependencies]
+tempfile = { workspace = true }
+
+[lints]
+workspace = true
