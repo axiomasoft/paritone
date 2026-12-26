@@ -1,0 +1,30 @@
+[package]
+name = "axioma-paritone-migrate"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+description = "Paritone Migrations v1 runner for PostgreSQL 19 and SQLite3MC."
+
+[features]
+default = ["pg19", "sqlite3mc"]
+pg19 = ["dep:sqlx"]
+sqlite3mc = ["dep:rusqlite"]
+bundled-sqlite = ["sqlite3mc", "rusqlite/bundled"]
+
+[dependencies]
+anyhow = { workspace = true }
+hex = { workspace = true }
+regex = { workspace = true }
+rusqlite = { workspace = true, optional = true }
+serde = { workspace = true }
+serde_json = { workspace = true }
+sha2 = { workspace = true }
+sqlx = { workspace = true, optional = true }
+
+[dev-dependencies]
+rusqlite = { version = "=0.43.0", default-features = false, features = ["bundled"] }
+tempfile = { workspace = true }
+
+[lints]
+workspace = true

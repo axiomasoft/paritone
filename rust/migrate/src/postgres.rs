@@ -1,9 +1,15 @@
-use super::{DRIFT, HISTORY, Plan, RECORD, sha, validate_prefixes};
+//! PostgreSQL 19 migration execution backend.
+
 use anyhow::{Result, ensure};
 use sqlx::{AssertSqlSafe, Connection, PgConnection, query, query_as, query_scalar, raw_sql};
 
+use crate::manifest::{DRIFT, HISTORY, Plan, RECORD, sha256_hex};
+use crate::prefix::validate_prefixes;
+
 impl Plan {
-    /// Dedicated direct connection. Dropping it releases session locks on all exits.
+    /// Applies pending `pg19` migrations over a dedicated direct connection.
+    ///
+    /// Dropping the connection releases session advisory locks on all exit paths.
     pub async fn apply_pg(&self, dsn: &str) -> Result<usize> {
         let m = &self.0;
         ensure!(m.dialect == "pg19", "WRONG_DIALECT");
@@ -15,10 +21,11 @@ impl Plan {
         );
         let direct: bool = query_scalar(
             "SELECT current_user='ax_migrator' AND current_setting('server_version_num')::int / 10000 = 19
-             AND has_schema_privilege($1::text, 'USAGE')"
+             AND has_schema_privilege($1::text, 'USAGE')",
         )
-            .bind(&m.schema_namespace)
-            .fetch_one(&mut db).await?;
+        .bind(&m.schema_namespace)
+        .fetch_one(&mut db)
+        .await?;
         ensure!(direct, "PG19_MIGRATOR_REQUIRED");
         let (ns, pkg) = (&m.schema_namespace, &m.package_name);
         query("SELECT pg_advisory_lock(hashtextextended('ax_mig:' || $1 || ':' || $2,0))")
@@ -31,10 +38,10 @@ impl Plan {
             .execute(&mut *tx)
             .await?;
         raw_sql("SET search_path=public").execute(&mut *tx).await?;
-        raw_sql(include_str!("../../sql/ax_schema_migrations.pg19.sql"))
+        raw_sql(include_str!("../../../sql/ax_schema_migrations.pg19.sql"))
             .execute(&mut *tx)
             .await?;
-        raw_sql(include_str!("../../sql/ax_schema_fingerprint.sql"))
+        raw_sql(include_str!("../../../sql/ax_schema_fingerprint.sql"))
             .execute(&mut *tx)
             .await?;
         let others = query_scalar(
@@ -91,7 +98,7 @@ impl Plan {
                 .bind(&m.dialect)
                 .bind(s.version.to_string())
                 .bind(&s.sha256)
-                .bind(sha(&s.sql))
+                .bind(sha256_hex(&s.sql))
                 .bind(&m.owner_runtime)
                 .bind(&m.min_reader_version)
                 .bind(&m.min_writer_version)
