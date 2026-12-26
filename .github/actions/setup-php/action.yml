@@ -1,0 +1,35 @@
+name: Set up PHP
+description: Installs PHP with required extensions and restores Composer cache.
+
+inputs:
+  php-version:
+    description: PHP version to install (e.g. 8.4, 8.5, 8.6).
+    required: true
+  extensions:
+    description: Comma-separated PHP extensions.
+    default: "mbstring, sodium, pdo, pdo_pgsql"
+
+runs:
+  using: composite
+  steps:
+    - name: Install PHP ${{ inputs.php-version }}
+      uses: shivammathur/setup-php@eb7c497e18156a6bbabfef1d3a82760b9eda3962 # 2.40.0
+      with:
+        php-version: ${{ inputs.php-version }}
+        extensions: ${{ inputs.extensions }}
+        tools: composer:v2
+        coverage: none
+
+    - name: Get Composer cache directory
+      id: composer-cache
+      shell: bash
+      run: echo "dir=$(composer config cache-files-dir)" >> "$GITHUB_OUTPUT"
+
+    - name: Restore Composer cache
+      uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+      with:
+        path: ${{ steps.composer-cache.outputs.dir }}
+        key: composer-${{ runner.os }}-php${{ inputs.php-version }}-${{ hashFiles('composer.json', 'php/*/composer.json') }}
+        restore-keys: |
+          composer-${{ runner.os }}-php${{ inputs.php-version }}-
+          composer-${{ runner.os }}-

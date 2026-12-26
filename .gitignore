@@ -1,6 +1,9 @@
-vendor/
+/vendor/
+/php/*/vendor/
 composer.lock
-Cargo.lock
-target/
+/php/*/composer.lock
+/target/
 .conformance-cache/
-conformance/erp-sdk
+.install.*/
+.phpunit.result.cache
+*.tmp
