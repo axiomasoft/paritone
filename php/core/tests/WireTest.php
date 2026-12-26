@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 use Paritone\Core\{Wire, Jcs};
@@ -8,11 +9,13 @@ final class WireTest extends TestCase
 {
     public function testRegistryHasUniqueDomainsAndExactMoney(): void
     {
-        $wire = new Wire(__DIR__.'/../../../spec/v1');
+        $wire = new Wire(__DIR__ . '/../../../spec/v1');
         $registry = $wire->registry('identifier-registry.v1');
         self::assertCount(count($registry), array_unique($registry));
-        self::assertSame('{"currency":"USD","minor":"9007199254740993"}',
-            $wire->money(['minor'=>'9007199254740993','currency'=>'USD']));
+        self::assertSame(
+            '{"currency":"USD","minor":"9007199254740993"}',
+            $wire->money(['minor' => '9007199254740993','currency' => 'USD']),
+        );
         self::assertSame(-2, Wire::divide('HALF_EVEN', -5, 2));
 
         $expectedPrefixes = [
@@ -23,7 +26,7 @@ final class WireTest extends TestCase
         ];
         foreach ($expectedPrefixes as $prefix) {
             self::assertArrayHasKey($prefix, $registry);
-            self::assertSame($registry[$prefix], $wire->identifier($prefix.'01ARZ3NDEKTSV4RRFFQ69G5FAV'));
+            self::assertSame($registry[$prefix], $wire->identifier($prefix . '01ARZ3NDEKTSV4RRFFQ69G5FAV'));
         }
 
         $guc = $wire->registry('tenant-guc.v1');
@@ -48,7 +51,7 @@ final class WireTest extends TestCase
                 self::assertSame($registry[$linkKey], $linkTypes[$linkKey]['registry_domain'] ?? null);
                 self::assertSame(
                     $registry[$linkKey],
-                    $wire->identifier($linkKey.'01ARZ3NDEKTSV4RRFFQ69G5FAV')
+                    $wire->identifier($linkKey . '01ARZ3NDEKTSV4RRFFQ69G5FAV'),
                 );
             }
         }
@@ -93,7 +96,7 @@ final class WireTest extends TestCase
         self::assertFalse($snapCompat['allow_silent_profile_fallback'] ?? true);
         self::assertFalse($snapCompat['compatibility_declared_before_s04'] ?? true);
         self::assertSame('reject_fail_closed', $snapCompat['unknown_format_policy'] ?? null);
-        $closedSchemaRaw = file_get_contents(__DIR__.'/../../../spec/v1/entitlement-snapshot.v1.json');
+        $closedSchemaRaw = file_get_contents(__DIR__ . '/../../../spec/v1/entitlement-snapshot.v1.json');
         self::assertIsString($closedSchemaRaw);
         self::assertSame(hash('sha256', $closedSchemaRaw), $snapCompat['closed_schema_sha256'] ?? null);
         $closedSchema = json_decode($closedSchemaRaw, true, 512, JSON_THROW_ON_ERROR);

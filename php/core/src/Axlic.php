@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Paritone\Core;
@@ -193,7 +194,7 @@ final class Axlic
                 'monotonicClockAnchorEpochSec',
                 'hwBinding',
             ],
-            ['paidThroughPeriod', 'onlineLeaseUntil', 'activationHoldUntil', 'rebindLineageParent', 'hubIdentityPubKey']
+            ['paidThroughPeriod', 'onlineLeaseUntil', 'activationHoldUntil', 'rebindLineageParent', 'hubIdentityPubKey'],
         );
 
         $contour = $a['contour'] ?? null;
@@ -303,7 +304,7 @@ final class Axlic
                 'airgapLocalAiEd25519Pub',
                 'quotas',
             ],
-            ['slotPaidThrough', 'scopeKey', 'scopeAttrs']
+            ['slotPaidThrough', 'scopeKey', 'scopeAttrs'],
         );
 
         $slots = $c['activeSlots'] ?? null;
@@ -337,7 +338,7 @@ final class Axlic
                 throw new DomainException('INVALID_AXLIC');
             }
             foreach ($c['slotPaidThrough'] as $slotKey => $ym) {
-                if (!self::matches((string)$slotKey, '^[a-z][a-z0-9_]*:[a-z0-9_:-]+$')
+                if (!self::matches((string) $slotKey, '^[a-z][a-z0-9_]*:[a-z0-9_:-]+$')
                     || !self::matches($ym, '^[0-9]{4}-(0[1-9]|1[0-2])$')
                 ) {
                     throw new DomainException('INVALID_AXLIC');
@@ -442,6 +443,6 @@ final class Axlic
 
     private static function matches(mixed $v, string $pattern): bool
     {
-        return is_string($v) && preg_match('/'.$pattern.'/D', $v) === 1;
+        return is_string($v) && preg_match('/' . $pattern . '/D', $v) === 1;
     }
 }

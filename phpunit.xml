@@ -1,6 +1,21 @@
-<phpunit bootstrap="php/core/tests/bootstrap.php" cacheDirectory=".conformance-cache/phpunit" failOnEmptyTestSuite="true">
-  <testsuites>
-    <testsuite name="wire"><directory>php/core/tests</directory></testsuite>
-    <testsuite name="migration"><directory>migrate-php/tests</directory></testsuite>
-  </testsuites>
+<?xml version="1.0" encoding="UTF-8"?>
+<phpunit
+    bootstrap="vendor/autoload.php"
+    cacheDirectory=".conformance-cache/phpunit"
+    failOnEmptyTestSuite="true"
+    failOnWarning="true"
+    failOnRisky="true"
+    failOnSkipped="true"
+>
+    <testsuites>
+        <testsuite name="core">
+            <directory>php/core/tests</directory>
+        </testsuite>
+        <testsuite name="migrate">
+            <directory>php/migrate/tests</directory>
+        </testsuite>
+        <testsuite name="azguard-blueprint">
+            <directory>examples/azguard-blueprint/php/tests</directory>
+        </testsuite>
+    </testsuites>
 </phpunit>

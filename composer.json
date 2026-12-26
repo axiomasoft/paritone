@@ -1,0 +1,63 @@
+{
+    "name": "axiomasoft/paritone-monorepo",
+    "description": "Development workspace for Paritone polyglot Layer-0 contracts, PHP/Rust SDKs, migration runners, and conformance suite.",
+    "license": "proprietary",
+    "type": "project",
+    "require": {
+        "php": "^8.4",
+        "ext-mbstring": "*",
+        "ext-pdo_pgsql": "*",
+        "ext-sodium": "*",
+        "axiomasoft/paritone-migrate-php": "^0.2",
+        "axiomasoft/paritone-php": "^0.2"
+    },
+    "require-dev": {
+        "laravel/pint": "^1.20",
+        "phpstan/phpstan": "^2.1",
+        "phpstan/phpstan-strict-rules": "^2.0",
+        "phpunit/phpunit": "^12.0"
+    },
+    "repositories": [
+        {
+            "type": "path",
+            "url": "php/core",
+            "options": {
+                "symlink": true,
+                "versions": {
+                    "axiomasoft/paritone-php": "0.2.0"
+                }
+            }
+        },
+        {
+            "type": "path",
+            "url": "php/migrate",
+            "options": {
+                "symlink": true,
+                "versions": {
+                    "axiomasoft/paritone-migrate-php": "0.2.0"
+                }
+            }
+        }
+    ],
+    "autoload-dev": {
+        "psr-4": {
+            "Paritone\\Examples\\AzGuardBlueprint\\": "examples/azguard-blueprint/php/src/"
+        }
+    },
+    "minimum-stability": "dev",
+    "prefer-stable": true,
+    "config": {
+        "sort-packages": true
+    },
+    "scripts": {
+        "lint": "vendor/bin/pint",
+        "lint:check": "vendor/bin/pint --test",
+        "analyse": "vendor/bin/phpstan analyse --no-progress",
+        "test": "vendor/bin/phpunit",
+        "check": [
+            "@lint:check",
+            "@analyse",
+            "@test"
+        ]
+    }
+}

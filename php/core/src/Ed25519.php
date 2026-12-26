@@ -1,4 +1,5 @@
 <?php
+
 declare(strict_types=1);
 
 namespace Paritone\Core;
@@ -18,7 +19,7 @@ final class Ed25519
     {
         $point[31] = $point[31] & "\x7f";
         return !in_array(bin2hex($point), self::SMALL, true)
-            && sodium_compare($point, sodium_hex2bin('ed'.str_repeat('ff', 30).'7f')) < 0;
+            && sodium_compare($point, sodium_hex2bin('ed' . str_repeat('ff', 30) . '7f')) < 0;
     }
 
     public static function verify(string $key, string $message, string $signature): bool
@@ -26,7 +27,7 @@ final class Ed25519
         return strlen($key) === 32 && strlen($signature) === 64
             && self::admitted($key) && self::admitted(substr($signature, 0, 32))
             && sodium_compare(substr($signature, 32), sodium_hex2bin(
-                'edd3f55c1a631258d69cf7a2def9de1400000000000000000000000000000010'
+                'edd3f55c1a631258d69cf7a2def9de1400000000000000000000000000000010',
             )) < 0
             && sodium_crypto_sign_verify_detached($signature, $message, $key);
     }
