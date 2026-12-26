@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.axioma.dev/paritone/behavior-generic.v1.schema.json",
+  "title": "Paritone Generic Behavior Scenario v1",
+  "description": "Language-neutral deterministic behavior scenario for dual-language PHP and Rust packages verified through paritone-conformance verify-package.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "clock",
+    "id_seed",
+    "initialState",
+    "commands",
+    "expectedResults",
+    "expectedNormalizedState",
+    "expectedEvents",
+    "expectedErrorCodes"
+  ],
+  "properties": {
+    "operation": {
+      "type": "string",
+      "minLength": 1
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1
+    },
+    "clock": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "id_seed": {
+      "type": "string",
+      "minLength": 1
+    },
+    "initialState": {
+      "type": "object"
+    },
+    "commands": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "object" }
+    },
+    "expectedResults": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "type": "string", "minLength": 1 }
+    },
+    "expectedNormalizedState": {
+      "type": "object"
+    },
+    "expectedEvents": {
+      "type": "array",
+      "items": { "type": "object" }
+    },
+    "expectedErrorCodes": {
+      "type": "array",
+      "items": { "type": "string", "minLength": 1 }
+    }
+  }
+}

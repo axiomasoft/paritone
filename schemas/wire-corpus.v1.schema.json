@@ -1,0 +1,18 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.axioma.dev/paritone/wire-corpus.v1.schema.json",
+  "title": "Paritone Wire Corpus v1",
+  "description": "Schema for wire conformance vector files: non-empty array of [case_id, input, expected] tuples.",
+  "type": "array",
+  "minItems": 1,
+  "items": {
+    "type": "array",
+    "minItems": 3,
+    "maxItems": 3,
+    "prefixItems": [
+      { "type": "string", "minLength": 1 },
+      {},
+      {}
+    ]
+  }
+}

@@ -2,6 +2,15 @@
   "$schema": "schemas/paritone.schema.json",
   "package": "axiomasoft/paritone",
   "version": "v1",
+  "languages": ["php", "rust"],
+  "adapters": {
+    "php": ["php", "php/conformance/adapter.php"]
+  },
+  "suites": {
+    "wire": "fixtures/v1/wire",
+    "behavior": "fixtures/v1/behavior",
+    "v2_wire": "fixtures/v2/wire"
+  },
   "fixtures": {
     "WireMoney": 19,
     "PrefixedUlid": 22,
@@ -13,5 +22,10 @@
     "EventEnvelope": 6,
     "AxlicV11": 33,
     "EnvelopeSequence": 1
+  },
+  "v2_fixtures": {
+    "WireMoney": 240,
+    "Rfc8785Jcs": 240,
+    "RoundingMode": 200
   }
 }
