@@ -7,6 +7,13 @@
     "package":{"type":"string","minLength":1},
     "version":{"const":"v1"},
     "fixtures":{"type":"object","minProperties":1,"additionalProperties":{"type":"integer","minimum":1}},
-    "migrations":{"type":"string","minLength":1}
+    "migrations":{"type":"string","minLength":1},
+    "format":{"type":"string","minLength":1},
+    "sql_dir":{"type":"string","minLength":1},
+    "schema":{"type":"string","minLength":1},
+    "conformance":{"type":"string","minLength":1},
+    "crates":{"type":"string","minLength":1},
+    "php":{"type":"string","minLength":1},
+    "php_only_migrations":{"type":"array","items":{"type":"string","minLength":1}}
   }
 }
