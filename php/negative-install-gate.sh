@@ -7,7 +7,7 @@ cat > "$tmp/composer.json" <<JSON
 {
   "repositories": [
     {"type":"path","url":"../php/core","options":{"symlink":true}},
-    {"type":"path","url":"../migrate-php","options":{"symlink":true}},
+    {"type":"path","url":"../php/migrate","options":{"symlink":true}},
     {"packagist.org":false}
   ],
   "minimum-stability":"dev",
@@ -18,4 +18,4 @@ JSON
 composer --working-dir="$tmp" install --no-interaction --no-plugins --no-scripts --no-progress
 if grep -Ei '"name": "(illuminate|laravel|symfony)/' "$tmp/composer.lock"; then exit 1; fi
 if composer --working-dir="$tmp" why 'illuminate/*' 2>/dev/null; then exit 1; fi
-if grep -riEn 'pdo_sqlite|sqlite:' "$root/migrate-php/src" "$root/migrate-php/composer.json"; then exit 1; fi
+if grep -riEn 'pdo_sqlite|sqlite:' "$root/php/migrate/src" "$root/php/migrate/composer.json"; then exit 1; fi

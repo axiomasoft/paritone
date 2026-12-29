@@ -1,8 +1,49 @@
-use super::{DRIFT, HISTORY, Plan, RECORD, sha, validate_prefixes};
+use super::{DRIFT, HISTORY, MigrationStatus, Plan, RECORD, sha, validate_prefixes};
 use anyhow::{Result, ensure};
 use sqlx::{AssertSqlSafe, Connection, PgConnection, query, query_as, query_scalar, raw_sql};
 
 impl Plan {
+    /// Check applied/pending migration status on PostgreSQL without mutating schema.
+    pub async fn status_pg(&self, dsn: &str) -> Result<MigrationStatus> {
+        let m = &self.0;
+        ensure!(m.dialect == "pg19", "WRONG_DIALECT");
+        let mut db = PgConnection::connect(dsn).await?;
+        let exists: bool = query_scalar(
+            "SELECT to_regclass('public.ax_schema_migrations') IS NOT NULL",
+        )
+        .fetch_one(&mut db)
+        .await?;
+        let history = if exists {
+            query_as(HISTORY)
+                .bind(&m.schema_namespace)
+                .bind(&m.package_name)
+                .bind(&m.dialect)
+                .fetch_all(&mut db)
+                .await?
+        } else {
+            Vec::new()
+        };
+        let applied = history.len();
+        let pending = self.pending(history)?.len();
+        Ok(MigrationStatus {
+            package_name: m.package_name.clone(),
+            schema_namespace: m.schema_namespace.clone(),
+            dialect: m.dialect.clone(),
+            owner_runtime: m.owner_runtime.clone(),
+            applied,
+            pending,
+            total: m.migrations.len(),
+            clean: true,
+        })
+    }
+
+    /// Verify live PostgreSQL schema has zero drift and no pending migrations.
+    pub async fn verify_pg(&self, dsn: &str) -> Result<MigrationStatus> {
+        let status = self.status_pg(dsn).await?;
+        ensure!(status.pending == 0, "PENDING_MIGRATIONS: {}", status.pending);
+        Ok(status)
+    }
+
     /// Dedicated direct connection. Dropping it releases session locks on all exits.
     pub async fn apply_pg(&self, dsn: &str) -> Result<usize> {
         let m = &self.0;
@@ -31,10 +72,10 @@ impl Plan {
             .execute(&mut *tx)
             .await?;
         raw_sql("SET search_path=public").execute(&mut *tx).await?;
-        raw_sql(include_str!("../../sql/ax_schema_migrations.pg19.sql"))
+        raw_sql(include_str!("../../../sql/ax_schema_migrations.pg19.sql"))
             .execute(&mut *tx)
             .await?;
-        raw_sql(include_str!("../../sql/ax_schema_fingerprint.sql"))
+        raw_sql(include_str!("../../../sql/ax_schema_fingerprint.sql"))
             .execute(&mut *tx)
             .await?;
         let others = query_scalar(

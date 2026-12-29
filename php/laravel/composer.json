@@ -1,0 +1,23 @@
+{
+  "name": "axiomasoft/paritone-laravel",
+  "description": "Laravel integration for Paritone universal migrations (paritone-migrations.v1).",
+  "license": "proprietary",
+  "require": {
+    "php": "^8.5",
+    "axioma/paritone-migrate-php": "^0.1",
+    "illuminate/console": "^13.0",
+    "illuminate/support": "^13.0"
+  },
+  "autoload": {
+    "psr-4": {
+      "Paritone\\Laravel\\": "src/"
+    }
+  },
+  "extra": {
+    "laravel": {
+      "providers": [
+        "Paritone\\Laravel\\ParitoneServiceProvider"
+      ]
+    }
+  }
+}

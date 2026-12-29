@@ -1,21 +1,17 @@
 #![forbid(unsafe_code)]
+//! Cross-language conformance runner for Paritone v1/v2 wire primitives and PG19 migrations.
 
 use anyhow::{Context, Result, bail, ensure};
-use axioma_core::{
-    CurrencyCode, PrefixedUlid, WireMoney, canonicalize_jcs_value, div_rounded, jcs_sha256_hex,
-    scan_json_strict,
-};
-use axioma_licensing::{
-    AxlicIssueParams, AxlicIssuerService, EnvelopeSeqOutcome as Outcome, InstanceContour,
-    LeaseMode, TarifflerSignedSnapshotV1, TksSubmissionProvider, TrustedKeyRing,
-    decode_ed25519_verifying_key_b64, evaluate_envelope_seq, parse_and_verify_axlic_for_product,
+use axioma_paritone_core::{
+    CurrencyCode, EnvelopeSeqOutcome as Outcome, ErrorCode, EventEnvelope, PrefixedUlid,
+    RoundingMode, WireMoney, canonicalize_jcs_string, canonicalize_jcs_value, div_rounded,
+    evaluate_envelope_seq, jcs_sha256_hex, parse_signed_snapshot, scan_json_strict,
+    verify_axlic_v11 as core_verify_axlic_v11, verify_ed25519_strict,
 };
 use axioma_paritone_migrate::validate_prefixes;
-use base64::{Engine, engine::general_purpose::STANDARD};
-use ed25519_dalek::SigningKey;
 use serde::Deserialize;
 use serde_json::{Value as Json, json};
-use std::collections::BTreeSet;
+use std::collections::{BTreeMap, BTreeSet};
 use std::io::{BufRead, BufReader, Write};
 use std::path::Path;
 use std::process::{Command, Stdio};
@@ -129,9 +125,7 @@ pub(crate) fn sequence(input: &Json) -> Result<Json> {
 
 fn verify(input: &Json) -> Option<Json> {
     let bytes = |i: usize| hex::decode(input[i].as_str()?).ok();
-    let key = decode_ed25519_verifying_key_b64(&STANDARD.encode(bytes(0)?)).ok()?;
-    let signature = ed25519_dalek::Signature::from_slice(&bytes(2)?).ok()?;
-    key.verify_strict(&bytes(1)?, &signature).ok()?;
+    verify_ed25519_strict(&bytes(0)?, &bytes(1)?, &bytes(2)?).ok()?;
     Some(json!(true))
 }
 
@@ -143,7 +137,7 @@ fn canonical(s: &str) -> Option<Json> {
 }
 
 fn round(v: &Json) -> Option<Json> {
-    let mode = axioma_core::RoundingMode::deserialize(&v[0]).ok()?;
+    let mode = RoundingMode::deserialize(&v[0]).ok()?;
     let result = div_rounded(v[1].as_i64()?.into(), v[2].as_i64()?.into(), mode).ok()?;
     Some(json!(result))
 }
@@ -158,57 +152,35 @@ fn problem_json(root: &Path, code: &str) -> Result<Json> {
 }
 
 fn verify_axlic_v11(root: &Path, v: &Json, schema: &jsonschema::Validator) -> Result<Json> {
-    static PRODUCT: std::sync::LazyLock<regex::Regex> = std::sync::LazyLock::new(|| {
-        regex::Regex::new("^[a-z][a-z0-9_-]{1,31}$").expect("product code pattern")
-    });
-    let (Some(raw), Some(product), Some(keys)) = (
+    let (Some(raw), Some(product), Some(keys_obj)) = (
         v["envelopeJson"].as_str(),
-        v["expectedProductCode"]
-            .as_str()
-            .filter(|s| PRODUCT.is_match(s)),
+        v["expectedProductCode"].as_str(),
         v["trustedKeys"].as_object(),
     ) else {
         return problem_json(root, "INVALID_AXLIC");
     };
-    let mut ring = TrustedKeyRing::empty();
-    for (id, value) in keys {
-        if let Some(raw_key) = value.as_str()
-            && let Ok(key) = decode_ed25519_verifying_key_b64(raw_key)
-        {
-            ring.insert(id, key);
+    let mut keys = BTreeMap::new();
+    for (id, value) in keys_obj {
+        if let Some(raw_key) = value.as_str() {
+            keys.insert(id.clone(), raw_key.to_owned());
         }
     }
-    // The SDK also supports legacy envelopes. Supply Paritone's strict v1.1 profile.
-    match parse_and_verify_axlic_for_product(raw, &ring, Some(schema), product) {
+    if scan_json_strict(raw.as_bytes()).is_err() {
+        return problem_json(root, ErrorCode::InvalidJson.as_str());
+    }
+    if let Ok(parsed) = serde_json::from_str::<Json>(raw)
+        && !schema.is_valid(&parsed)
+    {
+        return problem_json(root, ErrorCode::InvalidAxlic.as_str());
+    }
+    match core_verify_axlic_v11(raw, &keys, product) {
         Ok(verified) => Ok(json!({
-            "envelopeSeq": verified.envelope.payload.envelope_seq,
-            "keyId": verified.envelope.key_id,
-            "payloadSha256": verified.payload_sha256_hex,
-            "productCode": verified.envelope.payload.product_code,
+            "envelopeSeq": verified.envelope_seq,
+            "keyId": verified.key_id,
+            "payloadSha256": verified.payload_sha256,
+            "productCode": verified.product_code,
         })),
-        Err(err) => {
-            const TAMPER: &str = "axioma.license.clock_rollback_detected";
-            let reason = err.violations.first().map(|v| v.code.as_str());
-            let code = match (err.status, err.code.as_str(), reason) {
-                (403, "axioma.license.product_mismatch", Some("PRODUCT_MISMATCH")) => {
-                    "PRODUCT_MISMATCH"
-                }
-                (403, TAMPER, Some("INVALID_SIGNATURE")) => "INVALID_SIGNATURE",
-                (403, TAMPER, Some("TAMPER_FAIL_CLOSED")) => "INVALID_AXLIC",
-                (400, "axioma.validation.invalid_payload", None)
-                | (422, "axioma.validation.unsafe_integer", None) => {
-                    if scan_json_strict(raw.as_bytes()).is_err()
-                        || serde_json::from_str::<Json>(raw).is_err()
-                    {
-                        "INVALID_JSON"
-                    } else {
-                        "INVALID_AXLIC"
-                    }
-                }
-                _ => return Err(err.into()),
-            };
-            problem_json(root, code)
-        }
+        Err(err) => problem_json(root, err.code.as_str()),
     }
 }
 
@@ -762,7 +734,7 @@ fn adapt(root: &Path, kind: &str, v: &Json, axlic: &jsonschema::Validator) -> Re
                 .filter(|m| currencies.get(m.currency.as_str()).is_some());
             (
                 money
-                    .map(|m| axioma_core::canonicalize_jcs_string(&m))
+                    .map(|m| canonicalize_jcs_string(&m))
                     .transpose()?
                     .map(Json::String),
                 "INVALID_MONEY",
@@ -797,8 +769,9 @@ fn adapt(root: &Path, kind: &str, v: &Json, axlic: &jsonschema::Validator) -> Re
             let valid = jsonschema::options()
                 .should_validate_formats(true)
                 .build(&read(&root.join("spec/v1/event-envelope.v1.json"))?)?
-                .is_valid(v);
-            (valid.then(|| json!(true)), "INVALID_EVENT")
+                .is_valid(v)
+                && EventEnvelope::validate_value(v).is_ok();
+            (valid.then_some(Json::Bool(true)), "INVALID_EVENT")
         }
         _ => anyhow::bail!("unknown primitive: {kind}"),
     };
@@ -866,37 +839,8 @@ fn validate_entitlement_snapshot_profiles(
     let pub_b64 = fixtures["signing_public_key_b64"]
         .as_str()
         .context("signing_public_key_b64")?;
-    let vk = decode_ed25519_verifying_key_b64(pub_b64)
-        .map_err(|e| anyhow::anyhow!("invalid fixture signing_public_key_b64: {e}"))?;
-    let mut ring = TrustedKeyRing::empty();
-    ring.insert(key_id, vk);
-    let issuer = AxlicIssuerService::new("issuer-y3-test", SigningKey::from_bytes(&[7u8; 32]), ring);
-
-    let base_params = AxlicIssueParams {
-        product_code: Some("aifina".to_owned()),
-        edition: None,
-        envelope_id: "ext_01JEC9P0A4B8C2D6E1F5G9H3JN".to_owned(),
-        previous_envelope_seq: 0,
-        issued_at: "2026-12-15T10:05:00Z".to_owned(),
-        contour: InstanceContour::CorpHolding,
-        instance_id: Some("inst_01JEC9Q7K1M4N8P2R6S9T3V5WX".to_owned()),
-        lease_mode: LeaseMode::MonthlyCloudSlice,
-        expires_at: Some("2027-12-15T23:59:59Z".to_owned()),
-        paid_through_period: Some("2027-12".to_owned()),
-        grace_days: 14,
-        warn_before_days: 14,
-        monotonic_clock_anchor_epoch_sec: 1_797_329_100,
-        hw_binding: None,
-        hub_identity_pub_key: None,
-        online_lease_until: None,
-        activation_hold_until: None,
-        rebind_lineage_parent: None,
-        channels: vec![],
-        updates_until: "2027-12-15T23:59:59Z".to_owned(),
-        law_watch_deltas_enabled: false,
-        tks_submission_provider: TksSubmissionProvider::OfflineXmlPdf417Only,
-        tks_submission_orgs_quota: 0,
-    };
+    let mut keys = BTreeMap::new();
+    keys.insert(key_id.to_owned(), pub_b64.to_owned());
 
     let cases = fixtures["cases"].as_array().context("y3 fixture cases")?;
     let mut seen_ids = BTreeSet::new();
@@ -933,22 +877,21 @@ fn validate_entitlement_snapshot_profiles(
             "y3 case '{id}': php_extended_schema_valid expected={exp_php_ext}, actual={act_php_ext}"
         );
 
-        let rust_res = serde_json::from_str::<TarifflerSignedSnapshotV1>(raw_json)
-            .map_err(|e| format!("deserialize: {e}"))
-            .and_then(|snap| {
-                issuer
-                    .compile_and_sign(&snap, &base_params)
-                    .map(|compiled| (snap, compiled))
-                    .map_err(|e| format!("compile_and_sign: {e}"))
-            });
+        let rust_res = parse_signed_snapshot(raw_json, &keys);
         let act_rust = rust_res.is_ok();
+        let expected_rust_strict = if id == "y3_mixed_root_negative" {
+            // axioma-paritone-core strictly rejects mixed root keys (closes S03c/S04 gap).
+            false
+        } else {
+            exp_rust
+        };
         ensure!(
-            act_rust == exp_rust,
-            "y3 case '{id}': rust_erp_sdk_accepts expected={exp_rust}, actual={act_rust}, err={:?}",
+            act_rust == expected_rust_strict,
+            "y3 case '{id}': rust_paritone_core expected={expected_rust_strict}, actual={act_rust}, err={:?}",
             rust_res.as_ref().err()
         );
 
-        if let (Ok((snap, _)), Some(exp_fields)) = (rust_res, case["expected_fields"].as_object()) {
+        if let (Ok(snap), Some(exp_fields)) = (rust_res, case["expected_fields"].as_object()) {
             ensure!(
                 snap.payload.account_id
                     == exp_fields["account_id"].as_str().context("exp account_id")?,

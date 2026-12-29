@@ -1,4 +1,7 @@
 parameters:
     level: max
-    paths: [php/core/src, migrate-php/src]
+    paths: [php/core/src, php/migrate/src, php/laravel/src]
     tmpDir: .conformance-cache/phpstan
+    ignoreErrors:
+        - identifier: trait.unused
+          path: php/laravel/src/Testing/UsesParitoneMigrations.php

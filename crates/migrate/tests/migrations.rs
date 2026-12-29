@@ -1,4 +1,5 @@
 #![forbid(unsafe_code)]
+//! Integration tests for SQLite3MC migration runner and prefix validation.
 
 use anyhow::Result;
 use axioma_paritone_migrate::{Plan, validate_prefixes};

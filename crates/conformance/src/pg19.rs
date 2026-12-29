@@ -1,5 +1,5 @@
 use anyhow::{Context, Result, bail, ensure};
-use axioma_core::{canonicalize_jcs_value, scan_json_strict};
+use axioma_paritone_core::{canonicalize_jcs_value, scan_json_strict};
 use axioma_paritone_migrate::{Plan, validate_prefixes};
 use regex::Regex;
 use serde_json::{Value as Json, json};
@@ -75,7 +75,8 @@ pub fn resolve_paritone_root() -> Result<PathBuf> {
     }
     Ok(Path::new(env!("CARGO_MANIFEST_DIR"))
         .parent()
-        .context("conformance crate missing parent paritone root")?
+        .and_then(Path::parent)
+        .context("conformance crate missing paritone root")?
         .to_path_buf())
 }
 

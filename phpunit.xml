@@ -1,6 +1,7 @@
-<phpunit bootstrap="php/core/tests/bootstrap.php" cacheDirectory=".conformance-cache/phpunit" failOnEmptyTestSuite="true">
+<phpunit bootstrap="vendor/autoload.php" cacheDirectory=".conformance-cache/phpunit" failOnEmptyTestSuite="true">
   <testsuites>
     <testsuite name="wire"><directory>php/core/tests</directory></testsuite>
-    <testsuite name="migration"><directory>migrate-php/tests</directory></testsuite>
+    <testsuite name="migration"><directory>php/migrate/tests</directory></testsuite>
+    <testsuite name="laravel"><directory>php/laravel/tests</directory></testsuite>
   </testsuites>
 </phpunit>

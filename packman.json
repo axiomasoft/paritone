@@ -1,0 +1,33 @@
+{
+    "schema_version": 1,
+    "name": "axiomasoft/paritone-monorepo",
+    "profile": "modular-platform",
+    "php": ">=8.5 <8.7",
+    "phpstan_level": "max",
+    "packages": [
+        {
+            "name": "axiomasoft/paritone-php",
+            "path": "php/core",
+            "namespace": "Paritone\\Core\\",
+            "profile": "php-library",
+            "layer": "L0",
+            "type": "contracts"
+        },
+        {
+            "name": "axioma/paritone-migrate-php",
+            "path": "php/migrate",
+            "namespace": "Paritone\\Migration\\",
+            "profile": "php-library",
+            "layer": "L0",
+            "type": "contracts"
+        },
+        {
+            "name": "axiomasoft/paritone-laravel",
+            "path": "php/laravel",
+            "namespace": "Paritone\\Laravel\\",
+            "profile": "laravel-package",
+            "layer": "L1",
+            "type": "integration"
+        }
+    ]
+}

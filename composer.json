@@ -1,0 +1,50 @@
+{
+  "name": "axiomasoft/paritone-monorepo",
+  "description": "Development monorepo for Paritone — cross-language wire contracts, conformance vectors, universal migrations, and Laravel integration.",
+  "license": "proprietary",
+  "type": "project",
+  "repositories": [
+    {
+      "type": "path",
+      "url": "php/*",
+      "options": {
+        "symlink": true,
+        "reference": "config",
+        "versions": {
+          "axiomasoft/paritone-php": "0.1.0",
+          "axioma/paritone-migrate-php": "0.1.0",
+          "axiomasoft/paritone-laravel": "0.1.0"
+        }
+      }
+    }
+  ],
+  "require": {
+    "php": "^8.5",
+    "ext-mbstring": "*",
+    "ext-pdo_pgsql": "*",
+    "ext-sodium": "*",
+    "axioma/paritone-migrate-php": "0.1.0",
+    "axiomasoft/paritone-php": "0.1.0"
+  },
+  "require-dev": {
+    "axiomasoft/paritone-laravel": "0.1.0",
+    "orchestra/testbench": "^11.3",
+    "phpstan/phpstan": "^2.1",
+    "phpunit/phpunit": "^12.0"
+  },
+  "autoload-dev": {
+    "psr-4": {
+      "Paritone\\Core\\Tests\\": "php/core/tests/",
+      "Paritone\\Migration\\Tests\\": "php/migrate/tests/",
+      "Paritone\\Laravel\\Tests\\": "php/laravel/tests/"
+    }
+  },
+  "minimum-stability": "dev",
+  "prefer-stable": true,
+  "scripts": {
+    "test:core": "php/core/vendor/bin/phpunit php/core/tests",
+    "test:migrate": "php/migrate/vendor/bin/phpunit php/migrate/tests",
+    "test:laravel": "vendor/bin/phpunit php/laravel/tests",
+    "analyse": "vendor/bin/phpstan analyse --no-progress"
+  }
+}

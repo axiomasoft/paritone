@@ -66,11 +66,5 @@ if [[ $saw_pg19 -eq 0 && -n $packages ]]; then
   exit 2
 fi
 
-sdk=${ERP_SDK_DIR:-../erp-sdk}
-if [[ ! -d $sdk && -d ../packages/erp-sdk ]]; then sdk=../packages/erp-sdk; fi
-if [[ ! -d conformance/erp-sdk || -L conformance/erp-sdk ]]; then
-    ln -sfn "$(realpath -e "$sdk")" conformance/erp-sdk
-fi
-
 export PARITONE_CALLER_PWD="${PARITONE_CALLER_PWD:-$caller_pwd}"
-exec cargo run --quiet --manifest-path conformance/Cargo.toml ${cargo_offline[@]+"${cargo_offline[@]}"} -- "$@"
+exec cargo run --quiet -p axioma-paritone-conformance ${cargo_offline[@]+"${cargo_offline[@]}"} -- "$@"

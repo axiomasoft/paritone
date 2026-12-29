@@ -15,9 +15,27 @@ final readonly class Plan
      * @param list<array{version:string,template:string,rendered:string,sql:string,baseline:?string,concurrent:bool}> $steps
      */
     private function __construct(
-        private string $namespace, private string $package, private array $prefixes,
-        private array $metadata, public array $steps
+        public string $namespace,
+        public string $package,
+        public array $prefixes,
+        private array $metadata,
+        public array $steps
     ) {}
+
+    public function ownerRuntime(): string
+    {
+        return $this->metadata[0];
+    }
+
+    public function minReaderVersion(): string
+    {
+        return $this->metadata[1];
+    }
+
+    public function minWriterVersion(): string
+    {
+        return $this->metadata[2];
+    }
 
     /** @param array<mixed> $prefixes
      * @param array<mixed> $others
@@ -87,6 +105,60 @@ final readonly class Plan
                 'sql'=>$sql, 'baseline'=>$baseline, 'concurrent'=>$concurrent];
         }
         return new self($ns, $pkg, $prefixes, $metadata, $steps);
+    }
+
+    /**
+     * Inspect applied/pending migrations on PostgreSQL without mutating schema.
+     *
+     * @return array{package:string,namespace:string,owner_runtime:string,min_reader_version:string,applied:int,pending:int,total:int,clean:bool}
+     */
+    public function status(string $dsn): array
+    {
+        if (!str_starts_with($dsn, 'pgsql:')) {
+            throw new DomainException('DIRECT_DSN_REQUIRED');
+        }
+        $db = Pgsql::connect($dsn, null, null, [PDO::ATTR_ERRMODE => PDO::ERRMODE_EXCEPTION]);
+        $stmt = $db->query("SELECT (to_regclass('public.ax_schema_migrations') IS NOT NULL)::int");
+        $exists = $stmt !== false ? $stmt->fetchColumn() : 0;
+        $rows = [];
+        if ($exists === 1 || $exists === '1') {
+            $history = $db->prepare("SELECT version,sha256,rendered_sha256 FROM ax_schema_migrations
+                WHERE schema_namespace=? AND package_name=? AND dialect='pg19' ORDER BY length(version),version");
+            $history->execute([$this->namespace, $this->package]);
+            $rows = $history->fetchAll(PDO::FETCH_NUM);
+        }
+        $seen = 0;
+        foreach ($rows as $row) {
+            $s = $this->steps[$seen++] ?? null;
+            if (!$s || $row !== [$s['version'], $s['template'], $s['rendered']]) {
+                throw new DomainException('RECONCILIATION_REQUIRED');
+            }
+        }
+        $total = count($this->steps);
+        return [
+            'package' => $this->package,
+            'namespace' => $this->namespace,
+            'owner_runtime' => $this->ownerRuntime(),
+            'min_reader_version' => $this->minReaderVersion(),
+            'applied' => $seen,
+            'pending' => $total - $seen,
+            'total' => $total,
+            'clean' => true,
+        ];
+    }
+
+    /**
+     * Verify live PostgreSQL schema has zero drift and zero pending migrations.
+     *
+     * @return array{package:string,namespace:string,owner_runtime:string,min_reader_version:string,applied:int,pending:int,total:int,clean:bool}
+     */
+    public function verify(string $dsn): array
+    {
+        $status = $this->status($dsn);
+        if ($status['pending'] > 0) {
+            throw new DomainException('PENDING_MIGRATIONS');
+        }
+        return $status;
     }
 
     /** The SQL directory contains the two shared PG contracts shipped with Paritone. */

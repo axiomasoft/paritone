@@ -1,0 +1,33 @@
+[package]
+name = "axioma-paritone-conformance"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish.workspace = true
+
+[[bin]]
+name = "paritone-conformance"
+path = "src/main.rs"
+
+[lints]
+workspace = true
+
+[dependencies]
+anyhow.workspace = true
+axioma-paritone-core = { path = "../core" }
+axioma-paritone-migrate = { path = "../migrate" }
+base64.workspace = true
+ed25519-dalek.workspace = true
+hex.workspace = true
+jsonschema.workspace = true
+regex.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+serde_json_canonicalizer.workspace = true
+sha2.workspace = true
+sqlx.workspace = true
+tokio.workspace = true
+url.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true
